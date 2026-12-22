@@ -175,7 +175,7 @@ offsets are 0, 8, 16 and 24.
 4. If a strip doesn't move at all, check the ULN2003 IN1–IN4 order: the half-step
    sequence is direction-sensitive and a swapped pair makes the motor buzz without
    turning.
-5. Once homed, set the time (v2: over USB serial, see its guide).
+5. Once homed, [set the time](#setting-the-time).
 
 ### Calibrating the digit offset
 
@@ -187,6 +187,58 @@ axis's offset only:
 - **v2** — `HOME_OFFSET[]` in `StepperClockESP32.ino` (values are half-steps: 160, 240, 240, 80)
 
 One cycle in v1 equals 8 half-steps in v2, equals about 0.125 mm of strip travel.
+
+---
+
+## Setting the time
+
+**There is no web interface and no app.** Neither version has one.
+
+### v2 — over USB serial
+
+You only need to do this once; the RTC's cell keeps time across power cuts.
+
+1. Connect the ESP32-S2 to USB with the **5 V supply switched off** (the S2 Mini
+   has no isolation diode on its 5 V pin — don't run both at once).
+2. Open the Arduino IDE Serial Monitor at **115200 baud**.
+3. Set the line ending to **Newline**. The sketch reads up to `\n`, so with
+   "No line ending" it never sees a complete command.
+4. Send the time in this exact format:
+
+   ```
+   T 2026-12-22 22:15:00
+   ```
+
+   It answers `RTC set.` Anything it can't parse gets
+   `Use: T YYYY-MM-DD HH:MM:SS`.
+
+The DS3231 stores this as **local standard time** — set your winter/standard
+time here, not the current clock-on-the-wall time if daylight saving is active.
+
+**Daylight saving** is a separate flag: **hold SW2 down while powering on** to
+toggle the +1 h offset. It is kept in NVS, so it survives a power cut, and the
+current setting is printed over serial at every boot.
+
+On later boots the sketch just reads the RTC and says nothing. If the backup cell
+has gone flat it detects that, falls back to the sketch's build time — close, but
+wrong by however long ago you compiled it — and prints a warning telling you to
+set it again. A clock that is wrong by hours after a power cut means the cell,
+not the firmware.
+
+### v1 — nothing to set
+
+v1 has no time setting at all. It reads `$GPRMC` sentences from the GPS and
+applies a fixed offset: **UTC+1**, or **UTC+2 if SW2 is held down at power-on**.
+It needs a view of the sky, a cold fix can take several minutes, and until it
+gets one the display shows nothing useful.
+
+### Adding NTP
+
+The ESP32-S2 has WiFi, so NTP and a configuration page are both possible — they
+are simply not implemented. If you add them, keep all network work off the
+stepping path: the motor timing is a `micros()` loop in `loop()`, and a blocking
+HTTP or WiFi call will show up as a visible stutter in a moving digit. On an
+ESP32-S3 the clean answer is to pin the stepper task to the second core.
 
 ---
 
