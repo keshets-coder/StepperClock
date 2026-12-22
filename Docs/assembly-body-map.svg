@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 960" width="1340" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>
+ .h1{font-size:28px;font-weight:700;fill:#14181d}
+ .h2{font-size:14px;fill:#707a86}
+ .t{font-size:13px;font-weight:700;fill:#14181d}
+ .s{font-size:11.5px;fill:#44515e}
+ .n{font-size:12px;fill:#44515e}
+ .d{font-size:10.5px;fill:#8b96a2}
+ .cap{font-size:11px;font-weight:700;fill:#707a86;letter-spacing:.09em}
+ .bn{font-size:12px;font-weight:700}
+ .w{font-size:11.5px;font-weight:700;fill:#d7263d}
+</style>
+<rect width="1340" height="960" fill="#ffffff"/>
+<text x="40.0" y="48.0" text-anchor="start" class="h1">Inside one Body — looking into the open front</text>
+<text x="40.0" y="72.0" text-anchor="start" class="h2">Coordinates in mm from the centre of the body.  Measured from Body.stl, Gear.stl, Plate1.stl and plateHolder.stl.</text>
+<rect x="183.2" y="140.0" width="293.7" height="602.0" rx="0" fill="#f3f8fc" stroke="#1b6ca8" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="199.7" y="140.0" width="43.0" height="602.0" rx="0" fill="#cfe2f0" stroke="#1b6ca8" stroke-width="1.2"/>
+<path d="M242.7 150.0 L247.7 150.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 181.0 L247.7 181.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 212.0 L247.7 212.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 243.0 L247.7 243.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 274.0 L247.7 274.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 305.0 L247.7 305.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 336.0 L247.7 336.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 367.0 L247.7 367.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 398.0 L247.7 398.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 429.0 L247.7 429.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 460.0 L247.7 460.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 491.0 L247.7 491.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 522.0 L247.7 522.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 553.0 L247.7 553.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 584.0 L247.7 584.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 615.0 L247.7 615.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 646.0 L247.7 646.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 677.0 L247.7 677.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 708.0 L247.7 708.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.7 739.0 L247.7 739.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330.0" y="130.0" text-anchor="middle" class="s" fill="#1b6ca8">digit strip, 44.5 wide</text>
+<rect x="158.4" y="195.9" width="343.2" height="508.2" rx="5" fill="none" stroke="#44515e" stroke-width="2.4"/>
+<rect x="178.2" y="215.7" width="303.6" height="468.6" rx="0" fill="none" stroke="#44515e" stroke-width="1.6"/>
+<rect x="188.2" y="441.2" width="283.6" height="160.6" rx="0" fill="#ffffff" stroke="#707a86" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="330.0" y="525.3" text-anchor="middle" class="d" fill="#707a86">rear opening 43 × 24</text>
+<rect x="158.4" y="663.2" width="343.2" height="46.2" rx="0" fill="#ffffff" stroke="#707a86" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="330.0" y="690.3" text-anchor="middle" class="d" fill="#707a86">cable slot</text>
+<circle cx="330.0" cy="357.6" r="92.4" fill="none" stroke="#c77914" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="214.5" cy="337.8" r="23.1" fill="none" stroke="#c77914" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="214.5" cy="337.8" r="16.5" fill="#f7e3c6" stroke="#44515e" stroke-width="1.8"/>
+<circle cx="445.5" cy="337.8" r="23.1" fill="none" stroke="#c77914" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="445.5" cy="337.8" r="16.5" fill="#f7e3c6" stroke="#44515e" stroke-width="1.8"/>
+<text x="330.0" y="248.7" text-anchor="middle" class="d" fill="#c77914">28BYJ-48 can ⌀28</text>
+<circle cx="170.1" cy="647.4" r="6.6" fill="#ffffff" stroke="#44515e" stroke-width="1.6"/>
+<circle cx="170.1" cy="252.6" r="6.6" fill="#ffffff" stroke="#44515e" stroke-width="1.6"/>
+<circle cx="489.9" cy="647.4" r="6.6" fill="#ffffff" stroke="#44515e" stroke-width="1.6"/>
+<circle cx="489.9" cy="252.6" r="6.6" fill="#ffffff" stroke="#44515e" stroke-width="1.6"/>
+<circle cx="247.7" cy="253.0" r="19.8" fill="#efe4fa" stroke="#7b2cbf" stroke-width="1.8"/>
+<circle cx="247.7" cy="253.0" r="6.6" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.4"/>
+<circle cx="412.0" cy="417.3" r="19.8" fill="#efe4fa" stroke="#7b2cbf" stroke-width="1.8"/>
+<circle cx="412.0" cy="417.3" r="6.6" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.4"/>
+<rect x="158.4" y="242.1" width="19.8" height="46.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="158.4" y="611.7" width="19.8" height="46.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="481.8" y="242.1" width="19.8" height="46.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="481.8" y="611.7" width="19.8" height="46.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="292.7" cy="372.3" r="67.9" fill="#d8efe9" stroke="#1f8a7a" stroke-width="2.2"/>
+<circle cx="292.7" cy="372.3" r="58.1" fill="none" stroke="#1f8a7a" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="292.7" cy="372.3" r="16.5" fill="#ffffff" stroke="#1f8a7a" stroke-width="1.6"/>
+<circle cx="330.0" cy="285.0" r="67.9" fill="none" stroke="#d7263d" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="330.0" cy="285.0" r="16.5" fill="none" stroke="#d7263d" stroke-width="1.4"/>
+<path d="M214.5 337.8 L120.0 186.0" fill="none" stroke="#c77914" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="186.0" r="12.0" fill="#ffffff" stroke="#c77914" stroke-width="1.8"/>
+<text x="120.0" y="190.0" text-anchor="middle" class="bn" fill="#c77914">1</text>
+<circle cx="712.0" cy="186.0" r="12.0" fill="#ffffff" stroke="#c77914" stroke-width="1.8"/>
+<text x="712.0" y="190.0" text-anchor="middle" class="bn" fill="#c77914">1</text>
+<text x="734.0" y="182.0" text-anchor="start" class="s">2× ⌀5.0 holes in the back wall at x = ±17.5, y = +17.0 —</text>
+<text x="734.0" y="198.0" text-anchor="start" class="s">35.0 apart, which is the 28BYJ-48 ear spacing.</text>
+<path d="M170.1 252.6 L120.0 250.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="250.0" r="12.0" fill="#ffffff" stroke="#44515e" stroke-width="1.8"/>
+<text x="120.0" y="254.0" text-anchor="middle" class="bn" fill="#44515e">2</text>
+<circle cx="712.0" cy="250.0" r="12.0" fill="#ffffff" stroke="#44515e" stroke-width="1.8"/>
+<text x="712.0" y="254.0" text-anchor="middle" class="bn" fill="#44515e">2</text>
+<text x="734.0" y="246.0" text-anchor="start" class="s">4× ⌀2.0, 4 mm deep, at ±24.23, ±29.92.</text>
+<text x="734.0" y="262.0" text-anchor="start" class="s">The front plate screws into these.</text>
+<path d="M247.7 253.0 L120.0 314.0" fill="none" stroke="#7b2cbf" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="314.0" r="12.0" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.8"/>
+<text x="120.0" y="318.0" text-anchor="middle" class="bn" fill="#7b2cbf">3</text>
+<circle cx="712.0" cy="314.0" r="12.0" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.8"/>
+<text x="712.0" y="318.0" text-anchor="middle" class="bn" fill="#7b2cbf">3</text>
+<text x="734.0" y="310.0" text-anchor="start" class="s">⌀6 post with a ⌀2 pilot hole at −12.47, +29.85.</text>
+<text x="734.0" y="326.0" text-anchor="start" class="s">Put the homing microswitch here.</text>
+<path d="M330.0 285.0 L120.0 378.0" fill="none" stroke="#d7263d" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="378.0" r="12.0" fill="#ffffff" stroke="#d7263d" stroke-width="1.8"/>
+<text x="120.0" y="382.0" text-anchor="middle" class="bn" fill="#d7263d">4</text>
+<circle cx="712.0" cy="378.0" r="12.0" fill="#ffffff" stroke="#d7263d" stroke-width="1.8"/>
+<text x="712.0" y="382.0" text-anchor="middle" class="bn" fill="#d7263d">4</text>
+<text x="734.0" y="374.0" text-anchor="start" class="s">Where the shaft lands if you bolt the motor flat through the</text>
+<text x="734.0" y="390.0" text-anchor="start" class="s">two holes: x = 0.  Its tooth tips stop at x = −10.28.</text>
+<path d="M292.7 372.3 L120.0 442.0" fill="none" stroke="#1f8a7a" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="442.0" r="12.0" fill="#ffffff" stroke="#1f8a7a" stroke-width="1.8"/>
+<text x="120.0" y="446.0" text-anchor="middle" class="bn" fill="#1f8a7a">5</text>
+<circle cx="712.0" cy="442.0" r="12.0" fill="#ffffff" stroke="#1f8a7a" stroke-width="1.8"/>
+<text x="712.0" y="446.0" text-anchor="middle" class="bn" fill="#1f8a7a">5</text>
+<text x="734.0" y="438.0" text-anchor="start" class="s">Where Gear.stl sits in the model: centre x = −5.65.  That is the</text>
+<text x="734.0" y="454.0" text-anchor="start" class="s">only place a ⌀20.56 pinion can reach the rack.</text>
+<path d="M412.0 417.3 L120.0 506.0" fill="none" stroke="#7b2cbf" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="506.0" r="12.0" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.8"/>
+<text x="120.0" y="510.0" text-anchor="middle" class="bn" fill="#7b2cbf">6</text>
+<circle cx="712.0" cy="506.0" r="12.0" fill="#ffffff" stroke="#7b2cbf" stroke-width="1.8"/>
+<text x="712.0" y="510.0" text-anchor="middle" class="bn" fill="#7b2cbf">6</text>
+<text x="734.0" y="502.0" text-anchor="start" class="s">⌀6 post with a ⌀2 pilot hole at +12.42, +4.96.</text>
+<text x="734.0" y="518.0" text-anchor="start" class="s">Put the WS2812B here, facing forward.</text>
+<path d="M168.3 634.8 L120.0 570.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="570.0" r="12.0" fill="#ffffff" stroke="#44515e" stroke-width="1.8"/>
+<text x="120.0" y="574.0" text-anchor="middle" class="bn" fill="#44515e">7</text>
+<circle cx="712.0" cy="570.0" r="12.0" fill="#ffffff" stroke="#44515e" stroke-width="1.8"/>
+<text x="712.0" y="574.0" text-anchor="middle" class="bn" fill="#44515e">7</text>
+<text x="734.0" y="566.0" text-anchor="start" class="s">7 × 5 slot through each side wall, four per body, at y = ±28</text>
+<text x="734.0" y="582.0" text-anchor="start" class="s">and hard against the back.  The connector keys live here.</text>
+<path d="M221.1 608.4 L120.0 634.0" fill="none" stroke="#1b6ca8" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="120.0" cy="634.0" r="12.0" fill="#ffffff" stroke="#1b6ca8" stroke-width="1.8"/>
+<text x="120.0" y="638.0" text-anchor="middle" class="bn" fill="#1b6ca8">8</text>
+<circle cx="712.0" cy="634.0" r="12.0" fill="#ffffff" stroke="#1b6ca8" stroke-width="1.8"/>
+<text x="712.0" y="638.0" text-anchor="middle" class="bn" fill="#1b6ca8">8</text>
+<text x="734.0" y="630.0" text-anchor="start" class="s">Rack rib: 6.5 wide, 3 proud of the back of the strip, tips at</text>
+<text x="734.0" y="646.0" text-anchor="start" class="s">x = −13.23.  Pitch 4.61 mm, 12 teeth per turn of the pinion.</text>
+<rect x="700.0" y="700.0" width="600.0" height="150.0" rx="6" fill="#fdf2f3" stroke="#d7263d" stroke-width="1.7"/>
+<text x="718.0" y="726.0" text-anchor="start" class="cap" fill="#d7263d">CHECK THIS BEFORE YOU PRINT FOUR OF THEM</text>
+<text x="718.0" y="750.0" text-anchor="start" class="s">Tags 4 and 5 are 5.65 mm apart.  Bolt a 28BYJ-48 flat through the two ⌀5 holes and its</text>
+<text x="718.0" y="767.0" text-anchor="start" class="s">pinion stops 2.95 mm short of the rack: 13.23 − 10.28.  Build one axis and turn the shaft</text>
+<text x="718.0" y="784.0" text-anchor="start" class="s">by hand before you commit.  If it does not bite, move the motor about 6 mm towards the</text>
+<text x="718.0" y="801.0" text-anchor="start" class="s">rack and fix it there — see Docs/assembly.md.</text>
+<text x="60.0" y="912.0" text-anchor="start" class="cap">KEY</text>
+<rect x="112" y="902" width="13" height="13" rx="2" fill="#e8edf2" stroke="#44515e" stroke-width="1.2"/>
+<text x="132.0" y="913.0" text-anchor="start" class="s">printed part</text>
+<rect x="217.6" y="902" width="13" height="13" rx="2" fill="#f7e3c6" stroke="#44515e" stroke-width="1.2"/>
+<text x="237.6" y="913.0" text-anchor="start" class="s">28BYJ-48, ghosted in</text>
+<rect x="373.6" y="902" width="13" height="13" rx="2" fill="#d8efe9" stroke="#44515e" stroke-width="1.2"/>
+<text x="393.6" y="913.0" text-anchor="start" class="s">pinion</text>
+<rect x="441.40000000000003" y="902" width="13" height="13" rx="2" fill="#cfe2f0" stroke="#44515e" stroke-width="1.2"/>
+<text x="461.4" y="913.0" text-anchor="start" class="s">rack rib on the strip</text>
+<rect x="603.7" y="902" width="13" height="13" rx="2" fill="#efe4fa" stroke="#44515e" stroke-width="1.2"/>
+<text x="623.7" y="913.0" text-anchor="start" class="s">post for an electronic part</text>
+</svg>

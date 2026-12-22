@@ -88,10 +88,10 @@ Correct sizes after scaling:
 | `Plate2.stl` | 4 | 44.5 × 175 × 6 | Digit strip, lower half |
 | `PlateConnector.stl` | 4 | 20 × 6 × 2 | Splice joining the two halves |
 | `Gear.stl` | 4 | 20.6 × 20.6 × 3 | Pinion on the motor shaft |
-| `plateHolder.stl` | 8 | 52 × 77 × 3 | Bracket / digit window, 2 per strip |
-| `connectorSmall.stl` | 4 | 17 × 6.5 × 4.5 | Joins adjacent cases |
-| `connectorLarge.stl` | 2 | 32 × 6.5 × 4.5 | Joins the hour and minute pairs |
-| `Bracket2.stl` | — | 52 × 77 × 3 | Not in the original parts list; an alternative bracket |
+| `plateHolder.stl` | 4 | 52 × 77 × 3 | Front plate / digit window, one per case |
+| `Bracket2.stl` | — | 52 × 77 × 3 | Alternative front plate, solid above and below the window — print this *or* `plateHolder`, not both |
+| `connectorLarge.stl` | 6 | 32 × 6.5 × 4.5 | Key bridging two adjacent cases, 2 per joint |
+| `connectorSmall.stl` | 4 | 17 × 6.5 × 4.5 | Key for the four outermost slots |
 
 `Models/FullClock.blend` is the Blender source for all of the above.
 
@@ -100,11 +100,52 @@ the only parts where accuracy matters — print those at a fine layer height and
 check the gear turns freely in the rack before assembly. The strips are long and
 thin; print them flat and watch for warping.
 
+> [!IMPORTANT]
+> Build **one** axis and check the pinion meshes with the rack before you print
+> the other three. On the files as published it does not — the two motor holes
+> in `Body.stl` put the shaft about 5.7 mm too far from the rack. The
+> [assembly guide](Docs/assembly.md#the-one-thing-that-does-not-add-up) has the
+> measurements and the fix.
+
 ### The backing
 
 Both articles show the clock mounted on a **wooden cutting board**. That is the
 whole frame — the printed connectors hold the four cases in a row and the assembly
 is fixed to the board. Any flat board of about 400 × 200 mm works.
+
+Leave room for the strips. Four cases side by side are only 208 × 77 mm, but the
+strips sweep a **620 mm tall envelope** as they move between 0 and 9 — 310 mm
+above and 310 mm below the cases. Either leave that clear or cut a slot for each
+strip.
+
+---
+
+## Putting it together
+
+Full step-by-step build, with drawings: **[Docs/assembly.md](Docs/assembly.md)**.
+
+| | |
+|---|---|
+| **[One digit axis, back to front](Docs/assembly-stack.svg)** | What goes where through the depth of one case |
+| **[Inside one Body](Docs/assembly-body-map.svg)** | Every hole, post and slot, dimensioned |
+| **[The whole clock](Docs/assembly-layout.svg)** | All four axes to scale, and where the electronics mount |
+
+![One digit axis, back to front](Docs/assembly-stack.svg)
+
+The short version:
+
+1. Splice each pair of strip halves with `PlateConnector.stl` and clamp them flat.
+2. Stand the motor's can on the back wall of the case and bolt its ears down
+   through the two ⌀5 holes — they finish 19 mm clear, so each screw needs a
+   19 mm spacer.
+3. Press the pinion onto the shaft flats until it lines up with the rack rib.
+4. Drop the strip in, rack rib inwards and to the left, digit 0 at the top.
+5. **Turn the shaft by hand and check the pinion drives the strip** before you
+   build the other three.
+6. Screw the front plate on with four M2.5 self-tappers.
+7. Microswitch on the post at the top of the case, WS2812B on the post behind
+   the window.
+8. Gang the four cases with `connectorLarge.stl` through the side-wall slots.
 
 ---
 
@@ -186,7 +227,7 @@ axis's offset only:
 - **v1** — `MOTORS[x][2]` in `ArduinoCode.ino` (values are 8-step cycles: 20, 30, 30, 10)
 - **v2** — `HOME_OFFSET[]` in `StepperClockESP32.ino` (values are half-steps: 160, 240, 240, 80)
 
-One cycle in v1 equals 8 half-steps in v2, equals about 0.125 mm of strip travel.
+One cycle in v1 equals 8 half-steps in v2, equals about 0.11 mm of strip travel.
 
 ---
 
@@ -249,6 +290,10 @@ ArduinoCode/            v1 firmware (unchanged from upstream)
 StepperClockESP32/      v2 firmware
 Models/                 printed parts + Blender source (shared, see scale warning)
 Docs/
+  assembly.md           how the printed parts go together
+  assembly-stack.svg      one axis, exploded back to front
+  assembly-body-map.svg   the inside of one case, dimensioned
+  assembly-layout.svg     all four axes and the electronics
   v1-nano-gps.md        v1 build guide
   v1-wiring-diagram.svg
   v2-esp32s2-rtc.md     v2 build guide
