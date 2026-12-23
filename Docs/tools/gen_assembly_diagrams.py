@@ -183,10 +183,10 @@ def inside():
         s.path([m(px, py - 1.5), m(px, py + 1.5)], C_EDGE, 1.4)
     poly(s, m, [(3.4, -3.5), (13.8, -13.9), (17.2, -10.6), (6.8, -0.2)], C_LEAD)
     # light box
-    box(s, m, -21, 26.5, 21, 34.5, C_WHITE)
+    box(s, m, -22.15, 26.5, 22.15, 34.5, C_WHITE)
     poly(s, m, [(-12.2, 34.5), (12.2, 34.5), (12.2, 10.8), (9.7, 10.8), (9.7, -12), (-9.7, -12), (-9.7, 10.8), (-12.2, 10.8)], C_WHITE, sw=2)
-    for x in (-17.2, 17.2):
-        s.circle(*m(x, 30.5), 1.6 * k, "#e9ecef", sw=1.2)
+    for x in (-19.9, 19.9):
+        s.circle(*m(x, 30.5), 1.4 * k, "#e9ecef", sw=1.2)
     box(s, m, -10.5, 12.6, 10.5, 32.6, C_LOGIC)
     box(s, m, -9.7, 19.3, 9.7, 25.7, C_SW)
     box(s, m, -8.5, -10.8, 8.5, 10.8, "#f3f1e6", sw=1.4)
@@ -210,7 +210,7 @@ def inside():
     s.path([m(-26, 0), m(-22.6, 0)], C_WARN, 2)
     s.path([m(22.6, 0), m(26, 0)], C_WARN, 2)
     R, Lx = 900, 340
-    call(s, m(19, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top posts."])
+    call(s, m(19.9, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top brackets."])
     call(s, m(6, 22.5), R, 260, "Shift register (74HC595)", ["21 x 20 mm piece of perfboard,", "on the shelf of the light box."])
     call(s, m(2.5, 1.2), R, 350, "LED (WS2812B)", ["One pixel from a 60/m strip, in the", "exact centre. Or two, see the guide."])
     call(s, m(7.2, -2), R, 440, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")

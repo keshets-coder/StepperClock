@@ -37,10 +37,10 @@
 <path d="M720.1 754.0 L747.7 754.0" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M733.9 767.8 L733.9 740.2" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M651.3 512.2 L747.0 607.9 L778.2 577.5 L682.6 481.8 Z" fill="#2a6fb8" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="426.8" y="162.6" width="386.4" height="73.6" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="1.4"/>
+<rect x="416.2" y="162.6" width="407.6" height="73.6" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="1.4"/>
 <path d="M507.8 162.6 L732.2 162.6 L732.2 380.6 L709.2 380.6 L709.2 590.4 L530.8 590.4 L530.8 380.6 L507.8 380.6 Z" fill="#fbfbf7" stroke="#44515e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="461.8" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
-<circle cx="778.2" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="436.9" cy="199.4" r="12.9" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="803.1" cy="199.4" r="12.9" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
 <rect x="523.4" y="180.1" width="193.2" height="184.0" rx="0" fill="#b48a45" stroke="#44515e" stroke-width="1.4"/>
 <rect x="530.8" y="243.6" width="178.5" height="58.9" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="541.8" y="380.6" width="156.4" height="198.7" rx="0" fill="#f3f1e6" stroke="#44515e" stroke-width="1.4"/>
@@ -53,11 +53,11 @@
 <ellipse cx="620.0" cy="480.0" rx="68.1" ry="94.3" fill="none" stroke="#d7263d" stroke-width="2.2" stroke-dasharray="7 5"/>
 <path d="M380.8 480.0 L412.1 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M827.9 480.0 L859.2 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M892.0 166.0 L794.8 199.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="794.8" cy="199.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<path d="M892.0 166.0 L803.1 199.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="803.1" cy="199.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="900.0" y="170.0" text-anchor="start" class="t">Light box</text>
 <text x="900.0" y="186.0" text-anchor="start" class="s">White print, lifts out in one piece.</text>
-<text x="900.0" y="201.0" text-anchor="start" class="s">2 screws into the top posts.</text>
+<text x="900.0" y="201.0" text-anchor="start" class="s">2 screws into the top brackets.</text>
 <path d="M892.0 256.0 L675.2 273.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="675.2" cy="273.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="900.0" y="260.0" text-anchor="start" class="t">Shift register (74HC595)</text>

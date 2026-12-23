@@ -66,13 +66,13 @@ screw. Keep the inside white.
 | Part | Must fit |
 |---|---|
 | 28BYJ-48 motor, 5 V | |
-| ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. **Measure yours first**, they vary |
+| ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. **Measure yours first**, they vary. The case has 0.4 mm of room on each side |
 | Lever microswitch | 12.8 x 5.8 x 6.5 mm body (D2F or KW10 style) |
 | One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | 74HC595, 100 nF capacitor | On a 21 x 20 mm piece of perfboard |
 | 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less**, and up to 7 mm high |
-| 2 x M3 x 6 self-tapping screws, with thin washers | Light box. Without a washer they touch the bottom of the hole |
-| 2 x M2.5 x 6 self-tapping screws | Driver board |
+| 2 x M2.5 x 6 self-tapping screws | Light box. Heads 5 mm wide or less, no washers |
+| 2 x M3 x 6 self-tapping screws | Driver board |
 | 4 x M2.5 x 6 self-tapping screws | Front cover. Longer ones hit the bottom of the hole |
 | 2 wood screws, up to 4.5 mm | Case to the backing board |
 
@@ -130,12 +130,10 @@ The order matters: each part blocks the screws of the one before.
 3. **Motor.** Shaft at the lower left, blue lead block at the upper right. The
    ears sit directly on the two posts. **No washers:** they would push the shaft
    into the strip.
-4. **Driver board.** The motor socket goes to the top. The board does not go
-   straight in, because the two light box brackets are in the way. Tilt it steeply,
-   slide its upper edge in under the brackets, then swing the lower edge down until
-   the board rests on the ledge and the two posts. Fix the lower edge with two
-   screws. Do not force it: there is very little room while it swings. Plug in the
-   motor and coil the spare cable beside the board, away from the gear.
+4. **Driver board.** Motor socket to the top. Hold the motor cable out of the way and
+   lower the board straight in, between the two brackets. Its upper edge rests on the
+   ledge, its lower corners on two posts. Fix the lower corners with two screws. Plug
+   in the motor and coil the spare cable beside the board, away from the gear.
 5. **Light box.** Fit the LED first (see below), then the shift register board on
    the shelf. Lower the box in, beside the upper left motor screw, and fix it with
    its two screws. The motor plug sits behind the window in the shelf. If the box

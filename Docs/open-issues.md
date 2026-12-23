@@ -13,6 +13,7 @@ page.
 | No holder for the homing switch | Holder in the lower right corner |
 | Square bump could catch on the lever | Ramps at both ends |
 | Strip could run out of the gear and fall | A stop at each end, 2 mm past `0` and `9` |
+| Light box brackets were in the way of the driver board | Moved outwards, the board goes straight in |
 | No place for the electronics | Driver and shift register inside each case, controller behind the board |
 | Closed back wall | 18 x 13 mm cable opening |
 | Cover touched the strip | 0.3 mm of space |
@@ -33,9 +34,6 @@ See the [assembly guide](assembly.md) for all of these.
 5. **Little room for the switch at the top stop.** Its lever has 0.15 to 0.5 mm left
    there. Measure your switch, and test it by hand.
 6. **No box for the controller yet.**
-7. **The driver board is hard to fit.** The light box brackets overhang it, so it has
-   to go in tilted, with about 0.15 mm to spare. Moving the brackets outwards would
-   let it drop straight in. That changes `case.stl` and `light_box.stl`.
 
 ## Still open: firmware (on hold)
 
