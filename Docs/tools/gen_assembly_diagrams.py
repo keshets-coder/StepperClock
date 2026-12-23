@@ -219,7 +219,7 @@ def inside():
     call(s, m(19.5, -28), R, 715, "Homing switch", ["Lower right corner, lever facing you,", "hinge at the top. The bump on the", "strip slides down onto it."])
     call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
     call(s, m(-15.5, 15), Lx, 270, "Driver board (ULN2003)", ["On the case floor, behind the light box.", "Motor socket towards the top."], "l")
-    call(s, m(-15, 5), Lx, 370, "Driver screws", ["Two, lower edge. The top edge", "slides under a ledge."], "l")
+    call(s, m(-15, 5), Lx, 370, "Driver screws", ["Two, lower edge. The top edge", "rests on a ledge."], "l")
     call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Head at most", "5.5 mm wide: the light box passes", "right beside it."], "l")
     call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
     call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")

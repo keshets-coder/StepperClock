@@ -24,7 +24,7 @@ size stays the same.
 | Homing switch | Glued in the corner | Own holder, same corner |
 | Homing bump | Square ends | Ramped ends, same place |
 | End stops | None, the strip can fall out | A lip at each end of the strip |
-| Driver board | Loose | Two screws and a ledge |
+| Driver board | Loose | Two screws, resting on a ledge |
 | Wires | No way out through the back | 18 x 13 mm opening |
 | Front cover | Touches the strip | 0.3 mm of space |
 
@@ -55,9 +55,11 @@ closes the back of every digit and is the diffuser. The rack and the bump above
 it come out white too, which you never see. For more light, go thinner, but not
 below 0.2 mm.
 
-**Stop stray light.** The light box walls are thin and will glow. Cover their
-outside with black or aluminium tape, or paint them black, so the digits above
-and below stay dark. Keep the inside white.
+**Stop stray light.** The light box walls are thin and will glow. Cover the outside
+of the four walls around the LED with **one** layer of thin black or aluminium tape
+(0.15 mm at most), so the digits above and below stay dark. Leave the back bare: it
+sits 0.2 mm in front of the motor, and the left wall passes 0.3 mm from a motor
+screw. Keep the inside white.
 
 ## 2. Buy, for each digit
 
@@ -69,9 +71,9 @@ and below stay dark. Keep the inside white.
 | One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | 74HC595, 100 nF capacitor | On a 21 x 20 mm piece of perfboard |
 | 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less**, and up to 7 mm high |
-| 2 x M3 x 8 self-tapping screws | Light box |
+| 2 x M3 x 6 self-tapping screws, with thin washers | Light box. Without a washer they touch the bottom of the hole |
 | 2 x M2.5 x 6 self-tapping screws | Driver board |
-| 4 x M2.5 x 8 self-tapping screws | Front cover |
+| 4 x M2.5 x 6 self-tapping screws | Front cover. Longer ones hit the bottom of the hole |
 | 2 wood screws, up to 4.5 mm | Case to the backing board |
 
 Test every screw in a printed case before you fit the electronics.
@@ -128,8 +130,11 @@ The order matters: each part blocks the screws of the one before.
 3. **Motor.** Shaft at the lower left, blue lead block at the upper right. The
    ears sit directly on the two posts. **No washers:** they would push the shaft
    into the strip.
-4. **Driver board.** Slide its upper edge under the ledge at the top and fix the
-   lower edge with two screws. The motor socket goes to the top. Plug in the
+4. **Driver board.** The motor socket goes to the top. The board does not go
+   straight in, because the two light box brackets are in the way. Tilt it steeply,
+   slide its upper edge in under the brackets, then swing the lower edge down until
+   the board rests on the ledge and the two posts. Fix the lower edge with two
+   screws. Do not force it: there is very little room while it swings. Plug in the
    motor and coil the spare cable beside the board, away from the gear.
 5. **Light box.** Fit the LED first (see below), then the shift register board on
    the shelf. Lower the box in, beside the upper left motor screw, and fix it with
@@ -151,7 +156,8 @@ Start with one if you like. If the middle of the digit looks too bright, change 
 two. All four digits need the same number, and the firmware has to be told.
 
 Thread and solder the wires **before** you stick the pixel down: it has only
-0.2 mm of room at each end. Outside the box, keep the wires low and close to the
+0.2 mm of room at each end. Hold the shift register board with two small dabs of glue: nothing else keeps it on
+the shelf. Outside the box, keep the wires low and close to the
 wall, because the rack passes on the left.
 
 **Leave the gear off for now.** The motor can hardly be turned from its shaft, so
@@ -189,7 +195,8 @@ must land on the case about 2 mm further on.
 
 ## 7. Full-travel test, then the gear
 
-1. Screw on the cover, just tight enough to hold. The strip must slide freely
+1. Screw on the cover, just tight enough to hold. Press it against the case while
+   you turn the screws, because they also bite into the cover. The strip must slide freely
    by hand from `0` to `9` and back, also where the two halves meet. If it rubs,
    find the spot and sand it.
 2. Take off the cover and the strip.

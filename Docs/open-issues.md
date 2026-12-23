@@ -33,6 +33,9 @@ See the [assembly guide](assembly.md) for all of these.
 5. **Little room for the switch at the top stop.** Its lever has 0.15 to 0.5 mm left
    there. Measure your switch, and test it by hand.
 6. **No box for the controller yet.**
+7. **The driver board is hard to fit.** The light box brackets overhang it, so it has
+   to go in tilted, with about 0.15 mm to spare. Moving the brackets outwards would
+   let it drop straight in. That changes `case.stl` and `light_box.stl`.
 
 ## Still open: firmware (on hold)
 
