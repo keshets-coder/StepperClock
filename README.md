@@ -59,20 +59,28 @@ Each of the four digit positions is an independent axis:
 The strips move slowly and deliberately — that is the point of the design. A change
 from `19:59` to `20:00` moves three strips a long way and takes well over a minute.
 
-### The step maths, and why it is slightly out
+### The step maths, and why v1's number is wrong
 
-The firmware moves **2240 half-steps per digit**. A 28BYJ-48 is 4096 half-steps per
-output revolution, so that is **0.547 of a turn**. The pinion has 12 teeth at a
-measured rack pitch of 4.606 mm, so one turn is **55.27 mm** of strip and 2240
-half-steps is **30.23 mm**.
+v1 moves **2240 half-steps per digit** (280 eight-step cycles). Two things make
+that too many, and they compound:
 
-The digit pitch on the strip is exactly **30.00 mm**. So each digit overshoots by
-about **0.23 mm**, which accumulates to roughly **2 mm between digit 0 and digit 9**
-— enough to see as the lower digits sitting high in the window.
+- The pinion has 12 teeth at a measured rack pitch of **4.608 mm**, so one output
+  revolution is **55.30 mm** of strip.
+- A 28BYJ-48's gearbox is **not 1:64**. Teardowns put the real train at
+  **63.68395:1**, so one revolution is **4075.8 half-steps**, not the 4096 that
+  nearly every tutorial quotes.
 
-About **2222** would be the right figure, but the two halves of the strip do not
-quite agree with each other, so it is worth measuring your own. The
-[assembly guide](Docs/assembly.md#a-note-on-the-step-count) has the numbers.
+Together those make 2240 half-steps **30.39 mm** against a digit pitch of exactly
+**30.00 mm** — **0.39 mm long per digit, about 3.5 mm by the time it reaches
+digit 9**. That shows as the low digits sitting high in the window.
+
+v2 computes the figure instead of inheriting it, and comes out at **2211**. The
+constants it derives that from (`RACK_PITCH_MM`, `PINION_TEETH`, `GEARBOX_RATIO`,
+`DIGIT_PITCH_MM`) are all at the top of `StepperClockESP32.ino`, with the
+arithmetic to trim it against a built axis. v1 is left as published.
+
+The [assembly guide](Docs/assembly.md#a-note-on-the-step-count) has the
+per-half measurements.
 
 ---
 

@@ -22,8 +22,13 @@
  *   - The temperature colour thresholds are compared in whole degrees. v1
  *     compared a value scaled by 100 against 15/20/25, so they never matched.
  *
+ *   - The half-steps per digit are worked out from the measured rack pitch
+ *     and the 28BYJ-48's real gear ratio instead of being copied from v1.
+ *     See the mechanics block below; v1's 2240 is about 3.5 mm long over the
+ *     full 0-to-9 travel.
+ *
  * Unchanged from v1: the 4x 74HC595 chain, the ULN2003 boards, the half-step
- * sequence, the 2240 half-steps per digit, and the per-digit homing offsets.
+ * sequence, and the per-digit homing offsets.
  *
  * Libraries: RTClib (Adafruit) + Adafruit BusIO, Adafruit NeoPixel.
  * Board:     any ESP32-S2. Pins below are for a LOLIN S2 Mini.
@@ -49,9 +54,54 @@ static const uint8_t NUM_DIGITS = 4;
 static const uint8_t PIN_HOME[NUM_DIGITS] = { 5, 6, 12, 13 };   // each to GND
 
 // ------------------------------------------------------------- mechanics
-// v1 moved 280 eight-step cycles per digit, so 2240 half-steps.
-static const uint16_t HALFSTEPS_PER_DIGIT = 2240;
-// v1 calibration offsets were 20/30/30/10 cycles.
+//
+// The rack and the pinion set how far the strip moves; the gearbox sets how
+// many steps that costs. Both halves of that were measured rather than
+// assumed, because the usual assumptions are both slightly wrong.
+//
+//   Rack pitch       4.6059 mm on Plate1, 4.6098 on Plate2, measured over
+//                    33 and 36 tooth intervals off the published meshes.
+//   Pinion           12 teeth (Gear.stl), so one output turn is ~55.3 mm.
+//   Digit pitch      exactly 30.00 mm along the strip.
+//
+// The gearbox is NOT 1:64. Teardowns of the 28BYJ-48 put the real train at
+// 63.68395:1 - (32/9) x (22/11) x (26/9) x (31/10) x (32/9) - so one output
+// revolution is 64 x 63.68395 = 4075.8 half-steps, not the 4096 that nearly
+// every tutorial quotes. It is only 0.5%, but over the 270 mm from digit 0
+// to digit 9 that is about 1.3 mm.
+//
+// Together those give 2211 half-steps per digit. v1 used 2240 (280 eight-step
+// cycles), which runs about 0.39 mm long per digit and roughly 3.5 mm by the
+// time it reaches digit 9 - the low digits sit high in the window.
+//
+// To trim it for your own prints: home an axis, drive it from digit 0 to
+// digit 9, measure how far past the window the digit sits, and
+//
+//     HALFSTEPS_PER_DIGIT -= lround(error_mm / 9.0 / MM_PER_HALFSTEP);
+//
+// A negative error (the digit falling short) means adding instead.
+//
+static constexpr float   RACK_PITCH_MM     = 4.608f;    // mean of the halves
+static constexpr uint8_t PINION_TEETH      = 12;
+static constexpr float   DIGIT_PITCH_MM    = 30.0f;
+static constexpr float   GEARBOX_RATIO     = 63.68395f; // not 64
+static constexpr float   HALFSTEPS_PER_REV = 64.0f * GEARBOX_RATIO;  // 4075.8
+
+static constexpr float MM_PER_REV      = RACK_PITCH_MM * PINION_TEETH;
+static constexpr float MM_PER_HALFSTEP = MM_PER_REV / HALFSTEPS_PER_REV;
+
+static constexpr uint16_t HALFSTEPS_PER_DIGIT =
+    (uint16_t)(DIGIT_PITCH_MM / MM_PER_HALFSTEP + 0.5f);
+
+// If a change to the figures above moves this, it was deliberate - but say so
+// here, because the homing offsets and the travel timing both lean on it.
+static_assert(HALFSTEPS_PER_DIGIT == 2211,
+              "step count moved; recheck HOME_OFFSET and the homing timeout");
+
+// Per-axis homing offsets, in half-steps from the switch to digit 0. These
+// are absolute, so they do not scale with the figure above - but they were
+// inherited from v1 and have never been checked against a built clock.
+// Expect to set them yourself. v1's offsets were 20/30/30/10 cycles.
 static const uint16_t HOME_OFFSET[NUM_DIGITS] = { 160, 240, 240, 80 };
 // A 28BYJ-48 will not reliably follow much faster than ~1000 half-steps/s.
 static const uint32_t STEP_PERIOD_US = 1200;

@@ -326,28 +326,45 @@ backing board covers the panel itself.
 
 ## A note on the step count
 
-The firmware moves **2240 half-steps** per digit. Measured off the racks, that
-is not quite right:
+v1 moves **2240 half-steps** per digit. Two separate things make that too
+many.
+
+**The racks.** Measured over 33 and 36 tooth intervals:
 
 | | `Plate1` | `Plate2` |
 |---|---|---|
 | Rack pitch | 4.6059 mm | 4.6098 mm |
-| Travel per motor revolution (12 teeth) | 55.271 mm | 55.317 mm |
-| Travel per half-step (4096 per rev) | 0.013494 mm | 0.013505 mm |
-| **Travel per 2240 half-steps** | **30.226 mm** | **30.252 mm** |
-| Half-steps for exactly 30.00 mm | 2223 | 2221 |
+| Travel per motor revolution (12 teeth) | 55.271 mm | 55.318 mm |
 
-The digit pitch is exactly 30.00 mm, so 2240 half-steps overshoots by about
-**0.23 mm per digit** — roughly **2 mm by the time you get from 0 to 9**. That
-is about two-thirds of a millimetre inside a 20.6 mm digit window, so it shows
-as the bottom digits sitting slightly high.
+**The gearbox.** A 28BYJ-48 is almost universally described as 1:64, and that
+is where the familiar 4096 half-steps per revolution comes from. The real gear
+train is **63.68395:1** — (32/9) × (22/11) × (26/9) × (31/10) × (32/9) — so a
+revolution is **4075.8 half-steps**. It is only 0.5%, but it pushes in the same
+direction as the rack error rather than cancelling it.
 
-Changing `HALFSTEPS_PER_DIGIT` to around **2222** should take most of it out,
-but the two halves of the strip do not quite agree with each other, so the
-honest approach is to home an axis, step it to digit 9, measure the error and
-divide. The README's
+Putting both in:
+
+| | `Plate1` | `Plate2` |
+|---|---|---|
+| Travel per half-step | 0.013561 mm | 0.013572 mm |
+| **Travel per 2240 half-steps** | **30.376 mm** | **30.402 mm** |
+| Half-steps for exactly 30.00 mm | 2212 | 2210 |
+
+The digit pitch is exactly 30.00 mm, so 2240 overshoots by about **0.39 mm per
+digit** — roughly **3.5 mm between digit 0 and digit 9**. Against a 20.6 mm
+digit that is a sixth of the glyph, and it reads as the low digits sitting high
+in the window.
+
+**v2 uses 2211**, computed from the figures above rather than written in by
+hand; the constants are at the top of `StepperClockESP32.ino`. The residual is
+0.03 mm over the whole travel, which is well under what the printing
+tolerances will do. v1 is left as published.
+
+The two halves of the strip still disagree by about 0.04 mm per digit, so if
+you want it exact, home an axis, drive it to digit 9, measure the error and
+apply the adjustment given in the firmware comment. The README's
 [Calibrating the digit offset](../README.md#calibrating-the-digit-offset)
-section covers the per-axis offsets.
+section covers the per-axis offsets, which are a separate matter.
 
 ---
 
@@ -403,7 +420,9 @@ the 28BYJ-48 come from the Kiatronics datasheet, not from a part in hand.
 | Front plate window | **33.14** wide (39.14 over y 10–24) |
 | `Bracket2` window height | 49.18 |
 | Travel per motor revolution | 55.27 to 55.32 |
-| Travel per 2240 half-steps | 30.23 to 30.25 |
+| Gearbox ratio (28BYJ-48, real) | 63.68395:1 → 4075.8 half-steps/rev |
+| Travel per 2240 half-steps (v1) | 30.38 to 30.40 |
+| Half-steps for a 30.00 mm digit | **2211** |
 | Total travel, 0 to 9 | 270 |
 | Swept height | 620 |
 | Four bodies ganged | 208 wide |
