@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>
+ .h1{font-size:28px;font-weight:700;fill:#14181d}
+ .h2{font-size:14px;fill:#707a86}
+ .t{font-size:13px;font-weight:700;fill:#14181d}
+ .s{font-size:11.5px;fill:#44515e}
+ .n{font-size:12px;fill:#44515e}
+ .d{font-size:10.5px;fill:#8b96a2}
+ .cap{font-size:11px;font-weight:700;fill:#707a86;letter-spacing:.09em}
+ .bn{font-size:12px;font-weight:700}
+ .w{font-size:11.5px;font-weight:700;fill:#d7263d}
+</style>
+<rect width="1240" height="900" fill="#ffffff"/>
+<text x="40.0" y="48.0" text-anchor="start" class="h1">Inside one case, seen from the front</text>
+<text x="40.0" y="72.0" text-anchor="start" class="h2">Strip and cover removed. To scale. The dashed 0 shows where the displayed digit sits: dead centre, over the LED, clear of the gear.</text>
+<rect x="380.8" y="125.8" width="478.4" height="708.4" rx="64.39999999999999" fill="#cfd5db" stroke="#44515e" stroke-width="2"/>
+<rect x="412.8" y="156.2" width="414.4" height="647.7" rx="0" fill="#eef1f4" stroke="#44515e" stroke-width="1.4"/>
+<rect x="434.4" y="125.8" width="66.2" height="30.4" rx="0" fill="#9aa5b0" stroke="#44515e" stroke-width="1"/>
+<rect x="434.4" y="803.8" width="66.2" height="30.4" rx="0" fill="#9aa5b0" stroke="#44515e" stroke-width="1"/>
+<rect x="767.0" y="125.8" width="59.8" height="30.4" rx="0" fill="#9aa5b0" stroke="#44515e" stroke-width="1"/>
+<rect x="767.0" y="803.8" width="59.8" height="30.4" rx="0" fill="#9aa5b0" stroke="#44515e" stroke-width="1"/>
+<circle cx="397.1" cy="755.2" r="9.2" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="397.1" cy="204.8" r="9.2" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="842.9" cy="755.2" r="9.2" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="842.9" cy="204.8" r="9.2" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<rect x="537.2" y="369.6" width="165.6" height="119.6" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="459.0" y="162.6" width="322.0" height="294.4" rx="0" fill="#1d7a45" stroke="#44515e" stroke-width="1.4"/>
+<circle cx="482.0" cy="434.0" r="13.8" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="758.0" cy="434.0" r="13.8" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="620.1" cy="640.1" r="128.8" fill="#b7bdc4" stroke="#44515e" stroke-width="1.8"/>
+<circle cx="506.2" cy="526.3" r="32.2" fill="#b7bdc4" stroke="#44515e" stroke-width="1.8"/>
+<circle cx="506.2" cy="526.3" r="23.9" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<path d="M492.4 526.3 L520.0 526.3" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M506.2 540.1 L506.2 512.5" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="733.9" cy="754.0" r="32.2" fill="#b7bdc4" stroke="#44515e" stroke-width="1.8"/>
+<circle cx="733.9" cy="754.0" r="23.9" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<path d="M720.1 754.0 L747.7 754.0" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M733.9 767.8 L733.9 740.2" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M651.3 512.2 L747.0 607.9 L778.2 577.5 L682.6 481.8 Z" fill="#2a6fb8" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="426.8" y="162.6" width="386.4" height="73.6" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="1.4"/>
+<rect x="507.8" y="162.6" width="224.5" height="427.8" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="2"/>
+<circle cx="461.8" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<circle cx="778.2" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
+<rect x="523.4" y="180.1" width="193.2" height="184.0" rx="0" fill="#b48a45" stroke="#44515e" stroke-width="1.4"/>
+<rect x="530.8" y="243.6" width="178.5" height="58.9" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="518.8" y="380.6" width="202.4" height="198.7" rx="0" fill="#f3f1e6" stroke="#44515e" stroke-width="1.4"/>
+<rect x="543.6" y="394.4" width="152.7" height="68.1" rx="0" fill="#d9dbd6" stroke="#44515e" stroke-width="1.4"/>
+<rect x="597.0" y="415.6" width="46.0" height="40.5" rx="0" fill="#ffd9a8" stroke="#d7263d" stroke-width="1.8"/>
+<path d="M662.4 698.4 L662.4 686.0 L634.1 679.1 L631.8 670.5 L652.9 650.4 L646.7 639.6 L618.7 647.8 L612.4 641.6 L620.6 613.6 L609.9 607.4 L589.7 628.4 L581.2 626.1 L574.2 597.8 L561.8 597.8 L554.9 626.1 L546.4 628.4 L526.2 607.4 L515.5 613.6 L523.6 641.6 L517.4 647.8 L489.4 639.6 L483.2 650.4 L504.3 670.5 L502.0 679.1 L473.7 686.0 L473.7 698.4 L502.0 705.3 L504.3 713.8 L483.2 734.0 L489.4 744.7 L517.4 736.6 L523.6 742.8 L515.5 770.8 L526.2 777.0 L546.4 756.0 L554.9 758.2 L561.8 786.6 L574.2 786.6 L581.2 758.2 L589.7 756.0 L609.9 777.0 L620.6 770.8 L612.4 742.8 L618.7 736.6 L646.7 744.7 L652.9 734.0 L631.8 713.8 L634.1 705.3 Z" fill="#1f8a7a" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="568.0" cy="692.2" r="23.0" fill="#d8b25a" stroke="#44515e" stroke-width="1.2"/>
+<rect x="772.7" y="683.3" width="53.4" height="117.8" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="781.9" y="689.8" width="35.0" height="108.6" rx="0" fill="#d9dde1" stroke="#44515e" stroke-width="1.4"/>
+<ellipse cx="620.0" cy="480.0" rx="68.1" ry="94.3" fill="none" stroke="#d7263d" stroke-width="2.2" stroke-dasharray="7 5"/>
+<path d="M380.8 480.0 L412.1 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M827.9 480.0 L859.2 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M892.0 166.0 L794.8 199.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="794.8" cy="199.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="170.0" text-anchor="start" class="t">Light box</text>
+<text x="900.0" y="186.0" text-anchor="start" class="s">White print, lifts out in one piece.</text>
+<text x="900.0" y="201.0" text-anchor="start" class="s">2 screws into the top posts.</text>
+<path d="M892.0 256.0 L675.2 273.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="675.2" cy="273.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="260.0" text-anchor="start" class="t">Shift register (74HC595)</text>
+<text x="900.0" y="276.0" text-anchor="start" class="s">21 x 20 mm piece of perfboard,</text>
+<text x="900.0" y="291.0" text-anchor="start" class="s">on the shelf of the light box.</text>
+<path d="M892.0 346.0 L643.0 434.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="643.0" cy="434.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="350.0" text-anchor="start" class="t">LED (WS2812B)</text>
+<text x="900.0" y="366.0" text-anchor="start" class="s">One pixel cut from a 60/m strip,</text>
+<text x="900.0" y="381.0" text-anchor="start" class="s">stuck to the sloped face, y +4.5.</text>
+<path d="M892.0 436.0 L686.2 498.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="686.2" cy="498.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="440.0" text-anchor="start" class="t">Displayed digit (dashed)</text>
+<text x="900.0" y="456.0" text-anchor="start" class="s">Centred on the notches of the cover.</text>
+<path d="M892.0 526.0 L712.0 664.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="712.0" cy="664.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="530.0" text-anchor="start" class="t">Motor (28BYJ-48)</text>
+<text x="900.0" y="546.0" text-anchor="start" class="s">Lower half, shaft at the bottom left,</text>
+<text x="900.0" y="561.0" text-anchor="start" class="s">blue lead block at the top right.</text>
+<path d="M892.0 621.0 L733.9 754.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="733.9" cy="754.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="625.0" text-anchor="start" class="t">Motor screw</text>
+<text x="900.0" y="641.0" text-anchor="start" class="s">Lower right post.</text>
+<path d="M892.0 711.0 L799.4 737.6" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="799.4" cy="737.6" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="715.0" text-anchor="start" class="t">Homing switch</text>
+<text x="900.0" y="731.0" text-anchor="start" class="s">Lower right corner, lever facing you,</text>
+<text x="900.0" y="746.0" text-anchor="start" class="s">hinge at the top. The bump on the</text>
+<text x="900.0" y="761.0" text-anchor="start" class="s">strip slides down onto it.</text>
+<path d="M348.0 166.0 L445.2 139.6" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="445.2" cy="139.6" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="340.0" y="170.0" text-anchor="end" class="t">Slot for the rack</text>
+<text x="340.0" y="186.0" text-anchor="end" class="s">Left side, top and bottom.</text>
+<path d="M348.0 266.0 L477.4 342.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="477.4" cy="342.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="340.0" y="270.0" text-anchor="end" class="t">Driver board (ULN2003)</text>
+<text x="340.0" y="286.0" text-anchor="end" class="s">On the case floor, behind the light box.</text>
+<text x="340.0" y="301.0" text-anchor="end" class="s">Motor socket towards the top.</text>
+<path d="M348.0 366.0 L482.0 434.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="482.0" cy="434.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="340.0" y="370.0" text-anchor="end" class="t">Driver screws</text>
+<text x="340.0" y="386.0" text-anchor="end" class="s">Two, lower edge. The top edge</text>
+<text x="340.0" y="401.0" text-anchor="end" class="s">slides under a ledge.</text>
+<path d="M348.0 466.0 L506.2 526.3" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="506.2" cy="526.3" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="340.0" y="470.0" text-anchor="end" class="t">Motor screw</text>
+<text x="340.0" y="486.0" text-anchor="end" class="s">Upper left post. Low head,</text>
+<text x="340.0" y="501.0" text-anchor="end" class="s">2.4 mm or less: the light box</text>
+<text x="340.0" y="516.0" text-anchor="end" class="s">passes just in front of it.</text>
+<path d="M348.0 616.0 L537.2 700.8" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="537.2" cy="700.8" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="340.0" y="620.0" text-anchor="end" class="t">Gear</text>
+<text x="340.0" y="636.0" text-anchor="end" class="s">On the motor shaft, flush with its tip.</text>
+<text x="340.0" y="651.0" text-anchor="end" class="s">Meshes with the rack on the left.</text>
+<path d="M892.0 116.0 L790.2 139.6" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790.2" cy="139.6" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="900.0" y="120.0" text-anchor="start" class="t">Slot for the homing bump</text>
+<text x="620.0" y="870.0" text-anchor="middle" class="s">52 mm wide, 77 mm tall. The cable opening (18 x 13 mm) is in the back wall, behind the LED.</text>
+</svg>

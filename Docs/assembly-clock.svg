@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1000" width="1240" height="1000" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<style>
+ .h1{font-size:28px;font-weight:700;fill:#14181d}
+ .h2{font-size:14px;fill:#707a86}
+ .t{font-size:13px;font-weight:700;fill:#14181d}
+ .s{font-size:11.5px;fill:#44515e}
+ .n{font-size:12px;fill:#44515e}
+ .d{font-size:10.5px;fill:#8b96a2}
+ .cap{font-size:11px;font-weight:700;fill:#707a86;letter-spacing:.09em}
+ .bn{font-size:12px;font-weight:700}
+ .w{font-size:11.5px;font-weight:700;fill:#d7263d}
+</style>
+<rect width="1240" height="1000" fill="#ffffff"/>
+<text x="40.0" y="48.0" text-anchor="start" class="h1">The whole clock</text>
+<text x="40.0" y="72.0" text-anchor="start" class="h2">Four cases side by side, showing 12:34. To scale. The strips run in front of the backing board, so it needs no slots.</text>
+<rect x="408.8" y="388.0" width="422.4" height="264.0" rx="10" fill="#ead9bd" stroke="#b89b6a" stroke-width="2"/>
+<rect x="482.7" y="111.5" width="274.6" height="818.4" rx="0" fill="none" stroke="#8b96a2" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="482.7" y="469.2" width="68.6" height="101.6" rx="9" fill="#cfd5db" stroke="#44515e" stroke-width="1.6"/>
+<rect x="487.7" y="428.3" width="58.7" height="462.0" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.2"/>
+<text x="517.0" y="494.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">0</text>
+<text x="517.0" y="533.9" text-anchor="middle" font-size="37" font-weight="700" fill="#ff9a3c">1</text>
+<text x="517.0" y="573.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">2</text>
+<text x="517.0" y="613.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">3</text>
+<text x="517.0" y="652.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">4</text>
+<text x="517.0" y="692.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">5</text>
+<text x="517.0" y="731.9" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">6</text>
+<text x="517.0" y="771.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">7</text>
+<text x="517.0" y="811.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">8</text>
+<text x="517.0" y="850.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">9</text>
+<path fill-rule="evenodd" fill="#e4e8ec" stroke="#44515e" stroke-width="1.4" d="M482.7 469.2h68.6v101.6h-68.6Z M491.2 487.5V514.1L495.2 520.0L491.2 525.9V552.5H542.9V525.9L538.9 520.0L542.9 514.1V487.5Z"/>
+<rect x="551.4" y="469.2" width="68.6" height="101.6" rx="9" fill="#cfd5db" stroke="#44515e" stroke-width="1.6"/>
+<rect x="556.3" y="388.7" width="58.7" height="462.0" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.2"/>
+<text x="585.7" y="454.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">0</text>
+<text x="585.7" y="494.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">1</text>
+<text x="585.7" y="533.9" text-anchor="middle" font-size="37" font-weight="700" fill="#ff9a3c">2</text>
+<text x="585.7" y="573.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">3</text>
+<text x="585.7" y="613.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">4</text>
+<text x="585.7" y="652.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">5</text>
+<text x="585.7" y="692.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">6</text>
+<text x="585.7" y="731.9" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">7</text>
+<text x="585.7" y="771.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">8</text>
+<text x="585.7" y="811.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">9</text>
+<path fill-rule="evenodd" fill="#e4e8ec" stroke="#44515e" stroke-width="1.4" d="M551.4 469.2h68.6v101.6h-68.6Z M559.8 487.5V514.1L563.8 520.0L559.8 525.9V552.5H611.5V525.9L607.6 520.0L611.5 514.1V487.5Z"/>
+<rect x="620.0" y="469.2" width="68.6" height="101.6" rx="9" fill="#cfd5db" stroke="#44515e" stroke-width="1.6"/>
+<rect x="625.0" y="349.1" width="58.7" height="462.0" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.2"/>
+<text x="654.3" y="415.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">0</text>
+<text x="654.3" y="454.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">1</text>
+<text x="654.3" y="494.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">2</text>
+<text x="654.3" y="533.9" text-anchor="middle" font-size="37" font-weight="700" fill="#ff9a3c">3</text>
+<text x="654.3" y="573.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">4</text>
+<text x="654.3" y="613.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">5</text>
+<text x="654.3" y="652.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">6</text>
+<text x="654.3" y="692.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">7</text>
+<text x="654.3" y="731.9" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">8</text>
+<text x="654.3" y="771.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">9</text>
+<path fill-rule="evenodd" fill="#e4e8ec" stroke="#44515e" stroke-width="1.4" d="M620.0 469.2h68.6v101.6h-68.6Z M628.5 487.5V514.1L632.4 520.0L628.5 525.9V552.5H680.2V525.9L676.2 520.0L680.2 514.1V487.5Z"/>
+<rect x="688.6" y="469.2" width="68.6" height="101.6" rx="9" fill="#cfd5db" stroke="#44515e" stroke-width="1.6"/>
+<rect x="693.6" y="309.5" width="58.7" height="462.0" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.2"/>
+<text x="723.0" y="375.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">0</text>
+<text x="723.0" y="415.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">1</text>
+<text x="723.0" y="454.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">2</text>
+<text x="723.0" y="494.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">3</text>
+<text x="723.0" y="533.9" text-anchor="middle" font-size="37" font-weight="700" fill="#ff9a3c">4</text>
+<text x="723.0" y="573.5" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">5</text>
+<text x="723.0" y="613.1" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">6</text>
+<text x="723.0" y="652.7" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">7</text>
+<text x="723.0" y="692.3" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">8</text>
+<text x="723.0" y="731.9" text-anchor="middle" font-size="37" font-weight="700" fill="#c9ccd0">9</text>
+<path fill-rule="evenodd" fill="#e4e8ec" stroke="#44515e" stroke-width="1.4" d="M688.6 469.2h68.6v101.6h-68.6Z M697.1 487.5V514.1L701.1 520.0L697.1 525.9V552.5H748.8V525.9L744.8 520.0L748.8 514.1V487.5Z"/>
+<rect x="540.8" y="582.0" width="158.4" height="55.4" rx="5" fill="none" stroke="#b57bea" stroke-width="2.6" stroke-dasharray="7 4"/>
+<path d="M387.7 111.5 L397.7 111.5" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M387.7 929.9 L397.7 929.9" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M392.7 111.5 L392.7 929.9" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="387.7" y="520.7" text-anchor="middle" class="d" fill="#8b96a2" transform="rotate(-90 387.7 520.7)">strips sweep 620 mm between 0 and 9</text>
+<path d="M447.7 469.2 L457.7 469.2" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M447.7 570.8 L457.7 570.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452.7 469.2 L452.7 570.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="447.7" y="520.0" text-anchor="middle" class="d" fill="#8b96a2" transform="rotate(-90 447.7 520.0)">77</text>
+<path d="M882.0 166.0 L757.3 171.5" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="757.3" cy="171.5" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="890.0" y="170.0" text-anchor="start" class="t">Keep this area clear</text>
+<text x="890.0" y="186.0" text-anchor="start" class="s">Dashed outline. Nothing may stick out</text>
+<text x="890.0" y="201.0" text-anchor="start" class="s">of the board here in front of its face</text>
+<text x="890.0" y="216.0" text-anchor="start" class="s">by more than about 25 mm.</text>
+<path d="M882.0 416.0 L746.7 520.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="746.7" cy="520.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="890.0" y="420.0" text-anchor="start" class="t">Four identical cases</text>
+<text x="890.0" y="436.0" text-anchor="start" class="s">208 mm wide when they touch.</text>
+<text x="890.0" y="451.0" text-anchor="start" class="s">Upper keys 32 mm, lower keys 17 mm.</text>
+<path d="M882.0 536.0 L818.0 546.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="818.0" cy="546.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="890.0" y="540.0" text-anchor="start" class="t">Backing board</text>
+<text x="890.0" y="556.0" text-anchor="start" class="s">About 320 x 200 mm. Each case is</text>
+<text x="890.0" y="571.0" text-anchor="start" class="s">screwed to it through two holes.</text>
+<path d="M882.0 656.0 L699.2 623.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="699.2" cy="623.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="890.0" y="660.0" text-anchor="start" class="t">Controller, behind the board</text>
+<text x="890.0" y="676.0" text-anchor="start" class="s">Purple dashes: ESP32-S2, clock module,</text>
+<text x="890.0" y="691.0" text-anchor="start" class="s">level shifter, on the back of the board.</text>
+<text x="890.0" y="706.0" text-anchor="start" class="s">One hole through the board behind</text>
+<text x="890.0" y="721.0" text-anchor="start" class="s">each case brings the wires here.</text>
+</svg>

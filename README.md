@@ -25,13 +25,15 @@ Covered in the press:
 | 74HC595 supply | 5 V | 3.3 V (or use 74HCT595 at 5 V) |
 | LED data | direct from D3 | via a 74AHCT125 level shifter |
 | Needs a sky view | yes | no |
+| Printed parts | [`Models/`](Models/) (original) | [`Models/v2/`](Models/v2/) |
+| Lit digit | the one below the middle | the middle one |
 | Firmware | [`ArduinoCode/`](ArduinoCode/) | [`StepperClockESP32/`](StepperClockESP32/) |
 | Build guide | **[Docs/v1-nano-gps.md](Docs/v1-nano-gps.md)** | **[Docs/v2-esp32s2-rtc.md](Docs/v2-esp32s2-rtc.md)** |
 
 v1 is the original design, documented as it was built. v2 is the one to build if
 you want a clock that keeps time indoors and starts the moment you switch it on.
-The mechanics, the printed parts and the shift-register/motor wiring are identical
-between them — only the controller and the time source change.
+The shift-register and motor wiring is the same in both. The controller, the time
+source and the inside of the printed case differ.
 
 ### v2 wiring diagram
 
@@ -49,46 +51,39 @@ Each of the four digit positions is an independent axis:
 
 - A **28BYJ-48** geared stepper turns a printed **pinion** (`Gear.stl`, 20.6 mm OD).
 - The pinion meshes with a **rack moulded into the back of the digit strip**.
-- The strip is `Plate1.stl` + `Plate2.stl` joined end to end by `PlateConnector.stl`,
-  making one strip **350 mm long carrying ten digits at a 35 mm pitch**.
-- Two `plateHolder.stl` brackets hold each strip against the case and define the
-  window you read the digit through.
-- A **WS2812B** behind each window lights the active digit.
-- A **microswitch at the bottom of each axis** tells the firmware where zero is.
+- The strip is printed in two halves, joined with a small key. It is **350 mm long
+  and carries ten digits, 30 mm apart**.
+- A front cover holds the strip in the case and frames the digit you read.
+- A **WS2812B** behind the window lights that digit.
+- A **microswitch in each case** tells the firmware where zero is. A bump on the
+  back of the strip presses it when the strip comes down to `0`.
 
-The strips move slowly and deliberately — that is the point of the design. A change
-from `19:59` to `20:00` moves three strips a long way and takes well over a minute.
+The strips move slowly and deliberately — that is the point of the design. In v2
+the longest move, `9` to `0`, takes about 24 seconds.
 
-### The step maths, and why v1's number is wrong
+### The step maths
 
-v1 moves **2240 half-steps per digit** (280 eight-step cycles). Two things make
-that too many, and they compound:
+- The gear has 12 teeth and the rack pitch is **4.6143 mm**, so one motor turn
+  moves the strip **55.37 mm**.
+- The gearbox of a 28BYJ-48 is about **63.684:1**, not 64:1, so one turn is
+  **4075.8 half-steps**, not 4096.
+- One digit is 30.00 mm, which is **2208 half-steps**.
 
-- The pinion has 12 teeth at a measured rack pitch of **4.608 mm**, so one output
-  revolution is **55.30 mm** of strip.
-- A 28BYJ-48's gearbox is **not 1:64**. Teardowns put the real train at
-  **63.68395:1**, so one revolution is **4075.8 half-steps**, not the 4096 that
-  nearly every tutorial quotes.
-
-Together those make 2240 half-steps **30.39 mm** against a digit pitch of exactly
-**30.00 mm** — **0.39 mm long per digit, about 3.5 mm by the time it reaches
-digit 9**. That shows as the low digits sitting high in the window.
-
-v2 computes the figure instead of inheriting it, and comes out at **2211**. The
-constants it derives that from (`RACK_PITCH_MM`, `PINION_TEETH`, `GEARBOX_RATIO`,
-`DIGIT_PITCH_MM`) are all at the top of `StepperClockESP32.ino`, with the
-arithmetic to trim it against a built axis. v1 is left as published.
-
-The [assembly guide](Docs/assembly.md#a-note-on-the-step-count) has the
-per-half measurements.
+v1 uses 2240, which is 0.4 mm too far per digit. The v2 firmware currently uses
+2211, close but not exact. It is on the
+[open issues list](Docs/open-issues.md#still-open-firmware-on-hold).
 
 ---
 
 ## Printing the parts
 
+**Building v2?** Use [`Models/v2/`](Models/v2/) and follow the print table in the
+[assembly guide](Docs/assembly.md#1-print). Those files are in millimetres. The
+rest of this section is about the original v1 files.
+
 > [!IMPORTANT]
-> **The STL files are exported in metres, not millimetres.** Every model in
-> `Models/` is 1000× too small. Loaded straight into a slicer they appear as specks
+> **The STL files are exported in metres, not millimetres.** Every original
+> model in `Models/` is 1000× too small. Loaded straight into a slicer they appear as specks
 > a few hundredths of a millimetre across. **Scale by 100000 % (×1000) on import**,
 > or set your slicer's STL unit to metres. Check `Body.stl` reads 52 × 77 × 36 mm
 > before you slice anything.
@@ -114,56 +109,36 @@ the only parts where accuracy matters — print those at a fine layer height and
 check the gear turns freely in the rack before assembly. The strips are long and
 thin; print them flat and watch for warping.
 
-> [!IMPORTANT]
-> Build **one** axis and run it before you print the other three. The mechanism
-> itself is sound — the pinion meshes with the rack to 0.27 mm — but four things
-> need fixing as you build: the motor shaft barely reaches into the pinion, the
-> back of the case is closed, the front plate lands straight onto the strip, and
-> there is nowhere to mount the homing switch. The assembly guide collects them
-> under [Before you print four of anything](Docs/assembly.md#before-you-print-four-of-anything).
-
 ### The backing
 
 Both articles show the clock mounted on a **wooden cutting board**. That is the
 whole frame — the printed connectors hold the four cases in a row and the assembly
 is fixed to the board. Any flat board of about 400 × 200 mm works.
 
-Leave room for the strips. Four cases side by side are only 208 × 77 mm, but the
-strips sweep a **620 mm tall envelope** as they move between 0 and 9 — 310 mm
-above and 310 mm below the cases. Either leave that clear or cut a slot for each
-strip.
+Four cases side by side are 208 × 77 mm. The strips move **310 mm above and
+below** the centre, so keep that area clear. They run about 29 mm in front of the
+board, so the board needs no slots, and the electronics can go on its back.
 
 ---
 
 ## Putting it together
 
-Full step-by-step build, with drawings: **[Docs/assembly.md](Docs/assembly.md)**.
-Everything still unresolved — the homing switch, the pixel, the electronics, and
-why the digit does not sit in the middle of the window — is in
-**[Docs/open-issues.md](Docs/open-issues.md)**.
+Step-by-step guide for v2, with drawings: **[Docs/assembly.md](Docs/assembly.md)**.
+What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
+
+![Inside one case](Docs/assembly-inside.svg)
 
 | | |
 |---|---|
-| **[One digit axis, back to front](Docs/assembly-stack.svg)** | What goes where through the depth of one case |
-| **[Inside one Body](Docs/assembly-body-map.svg)** | Every hole, post and channel, dimensioned |
-| **[The whole clock](Docs/assembly-layout.svg)** | All four axes to scale, and where the electronics mount |
+| **[Inside one case](Docs/assembly-inside.svg)** | Where every part sits, from the front |
+| **[Cut from the side](Docs/assembly-side.svg)** | How the parts stack, and the light path |
+| **[Homing switch and bump](Docs/assembly-homing.svg)** | How a strip finds its zero |
+| **[The whole clock](Docs/assembly-clock.svg)** | Four digits, the board and the controller |
 
-![One digit axis, back to front](Docs/assembly-stack.svg)
-
-The short version:
-
-1. Splice each pair of strip halves with `PlateConnector.stl` and clamp them flat.
-2. Bolt the motor to the **two ⌀6 posts inside the case** — not to the ⌀5 holes
-   in the back wall. The posts are 35.2 mm apart on a 45° line, which is what puts
-   the shaft where the pinion needs it. Put **2 mm of washer under each ear**.
-3. Press the pinion onto the shaft flats until it lines up with the rack rib.
-4. Drop the strip in, rack rib inwards and to the left, digit 0 at the top.
-5. **Turn the shaft by hand and check the pinion drives the strip** before you
-   build the other three.
-6. Screw the front plate on with four M2.5 self-tappers.
-7. Improvise mounts for the microswitch and the WS2812B — the case provides
-   none. Do it before you close the box up.
-8. Gang the four cases with `connectorLarge.stl` through the side-wall slots.
+> [!IMPORTANT]
+> Build and run **one** digit before you print the other three. The design has
+> been checked in 3D but not built. The v2 firmware still has to be updated for
+> the new mechanics.
 
 ---
 
@@ -176,8 +151,8 @@ The short version:
 | 4 | 28BYJ-48 stepper, 5 V | The usual blue geared unipolar motor |
 | 4 | ULN2003 driver board | The board these motors are normally sold with |
 | 4 | 74HC595 shift register | DIP-16. See each guide for the supply voltage |
-| 4 | WS2812B LED | Single LEDs, or a strip cut into four |
-| **4** | **Microswitch** | **Homing. Missing from the original parts list** |
+| 4 | WS2812B LED | v2: four single pixels cut from a 60 LEDs/m strip |
+| **4** | **Microswitch** | **Homing. v2: 12.8 × 5.8 × 6.5 mm lever type. Missing from the original parts list** |
 | **2** | **Momentary pushbutton** | **Mode and DST. Missing from the original list** |
 | 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A |
 | 1 | 1000 µF electrolytic | Across the 5 V rail |
@@ -185,7 +160,7 @@ The short version:
 | 1 | 330 Ω resistor | In series with the WS2812B data line |
 | — | Perfboard, header, wire | |
 | 1 | Wooden cutting board | ~400 × 200 mm backing |
-| — | M3 screws and heat-set inserts | For the cases and brackets |
+| — | Self-tapping screws, M2.5 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
 
 ### Version-specific
 
@@ -306,12 +281,15 @@ ESP32-S3 the clean answer is to pin the stepper task to the second core.
 ```
 ArduinoCode/            v1 firmware (unchanged from upstream)
 StepperClockESP32/      v2 firmware
-Models/                 printed parts + Blender source (shared, see scale warning)
+Models/                 original printed parts + Blender source (see scale warning)
+Models/v2/              v2 printed parts, in millimetres
 Docs/
-  assembly.md           how the printed parts go together
-  assembly-stack.svg      one axis, exploded back to front
-  assembly-body-map.svg   the inside of one case, dimensioned
-  assembly-layout.svg     all four axes and the electronics
+  assembly.md           how to build v2, step by step
+  assembly-inside.svg     inside one case, from the front
+  assembly-side.svg       cut from the side
+  assembly-homing.svg     homing switch and bump
+  assembly-clock.svg      all four digits
+  open-issues.md        what is solved and what is left
   v1-nano-gps.md        v1 build guide
   v1-wiring-diagram.svg
   v2-esp32s2-rtc.md     v2 build guide

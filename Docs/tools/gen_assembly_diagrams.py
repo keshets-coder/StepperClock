@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""StepperClock assembly diagrams.
+"""StepperClock v2 assembly diagrams.
 
-Writes three SVGs into Docs/:
+Writes four SVGs into Docs/:
 
-  assembly-stack.svg     the depth stack of one digit axis, exploded
-  assembly-body-map.svg  the inside of one Body, dimensioned
-  assembly-layout.svg    all four axes and where the electronics go
+  assembly-inside.svg   the open case from the front, strip and cover removed
+  assembly-side.svg     a cut through the middle of the case, seen from the side
+  assembly-homing.svg   the bump and the homing switch, in three positions
+  assembly-clock.svg    all four digits, the board and the wiring route
 
-Every dimension in here was measured off the meshes in Models/.  Those are
-exported in metres, so each figure below is the raw STL value x1000.
+Coordinates are millimetres in the frame of the 3D model: x right, y up,
+z towards the viewer, origin in the middle of the window.
 """
 import math
 import os
@@ -124,421 +125,243 @@ def swatch_key(s, x, y, items, title="KEY"):
         s.text(x + 21, yy + 1, txt, "s")
 
 
-# ===================================================================== 1 ===
-def stack():
-    W, H = 1500, 1000
-    s = Svg(W, H, "One digit axis \u2014 what goes where, back to front",
-            "Exploded along the depth axis.  Heights are to scale, the gaps "
-            "between parts are not.  Z is measured from the model origin.")
-
-    SY = 4.9
-    CY = 345
-    def my(v):
-        return CY - v * SY
-
-    cols = [140, 330, 530, 700, 870, 1070, 1280]
-    names = ["Body", "washers", "motor", "pinion", "strip", "front plate",
-             "screws"]
-
-    def head(x, t, sub):
-        s.text(x, 118, t, "t", "middle")
-        s.text(x, 134, sub, "d", "middle")
-
-    NOTE_Y = 660
-
-    def note(x, lines, color=C_NOTE):
-        for i, ln in enumerate(lines):
-            s.text(x, NOTE_Y + i * 16, ln, "s", "middle", color)
-
-    # 1 Body -----------------------------------------------------------------
-    x = cols[0]
-    s.rect(x - 38, my(38.5), 76, 77 * SY, C_PLA, C_EDGE, 2)
-    s.rect(x - 38, my(38.5), 76, 3 * SY, "#cdd7e0", C_EDGE, 1.2)
-    s.rect(x - 38, my(-35.5), 76, 3 * SY, "#cdd7e0", C_EDGE, 1.2)
-    head(x, "Body.stl", "52 \u00d7 77 \u00d7 36, 3 mm walls")
-    s.text(x, my(4), "open", "s", "middle", C_NOTE)
-    s.text(x, my(0), "front", "s", "middle", C_NOTE)
-    note(x, ["An open-fronted shell with", "two motor posts moulded in.",
-             "Print it mouth-up,", "no supports."])
-    s.dim_v(my(38.5), my(-38.5), x - 52, "77")
-
-    # 2 washers --------------------------------------------------------------
-    x = cols[1]
-    for yv in (26, 8):
-        s.rect(x - 26, my(yv) - 5, 52, 10, "#dfe6ec", C_EDGE, 1.5, rx=2)
-        s.circle(x, my(yv), 4, "#ffffff", C_EDGE, 1.3)
-    head(x, "2\u00d7 M3 washer, 2 mm", "or a 2 mm printed shim")
-    note(x, ["The posts are 1.0 mm too", "short for the shaft to fill",
-             "the pinion. 2 mm of washer", "under each ear fixes it."],
-         C_WARN)
-
-    # 3 motor ----------------------------------------------------------------
-    x = cols[2]
-    s.rect(x - 48, my(31.4), 96, 28 * SY, "#f7e3c6", C_MOTOR, 2, rx=4)
-    s.rect(x - 56, my(21), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
-    s.rect(x - 56, my(0), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
-    s.rect(x + 48, my(20), 22, 4 * SY, "#f7e3c6", C_MOTOR, 1.6, rx=2)
-    head(x, "28BYJ-48", "can \u230028, 17 deep behind the ears")
-    s.text(x, my(-3.5), "hangs 0.8 mm clear", "s", "middle", C_MOTOR)
-    s.text(x, my(-7.5), "of the cavity floor", "s", "middle", C_MOTOR)
-    s.text(x + 74, my(22), "shaft", "s", "start", C_MOTOR)
-    s.text(x - 60, my(11), "ears, 35 apart,", "s", "end", C_NOTE)
-    s.text(x - 60, my(7), "at 45\u00b0 to the case", "s", "end", C_NOTE)
-    note(x, ["Bolts to the two posts, not", "to the back wall. Wires leave",
-             "the side of the can and exit", "through the rear pocket."],
-         C_MOTOR)
-
-    # 4 pinion ---------------------------------------------------------------
-    x = cols[3]
-    s.rect(x - 9, my(36), 18, 20.6 * SY, "#d8efe9", C_GEAR, 2, rx=2)
-    for i in range(7):
-        yy = my(36) + 6 + i * 14
-        s.path([(x - 9, yy), (x - 15, yy)], C_GEAR, 1.4)
-    head(x, "Gear.stl", "12 teeth, \u230020.56")
-    note(x, ["Double-D bore: 5 mm on", "the round, 3 across the",
-             "flats. Press it fully home", "against the shaft boss."], C_GEAR)
-
-    # 5 strip ----------------------------------------------------------------
-    x = cols[4]
-    s.rect(x - 8, my(38.5), 16, 77 * SY, "#d7e6f2", C_STRIP, 2)
-    s.rect(x - 24, my(38.5), 16, 77 * SY, "#bcd6ea", C_STRIP, 1.6)
-    for i in range(14):
-        yy = my(38.5) + 8 + i * 26
-        s.path([(x - 24, yy), (x - 30, yy)], C_STRIP, 1.3)
-    head(x, "Plate2 + Plate1", "44.5 wide, 5.95 thick")
-    s.text(x - 38, my(30), "rack rib,", "s", "end", C_STRIP)
-    s.text(x - 38, my(26), "3 mm proud", "s", "end", C_STRIP)
-    s.text(x + 16, my(30), "3 mm face sheet,", "s", "start", C_STRIP)
-    s.text(x + 16, my(26), "digits cut through", "s", "start", C_STRIP)
-    note(x, ["Two halves joined by", "PlateConnector.stl.",
-             "Digits 0-4 on Plate1,", "5-9 on Plate2."], C_STRIP)
-
-    # 6 front plate ----------------------------------------------------------
-    x = cols[5]
-    s.rect(x - 8, my(38.5), 16, 77 * SY, C_PLA, C_EDGE, 2)
-    s.rect(x - 8, my(24.59), 16, 49.18 * SY, "#ffffff", C_EDGE, 1.2, dash="4 3")
-    head(x, "plateHolder.stl", "or Bracket2.stl, 3 mm")
-    note(x, ["Window 33.1 wide. It lands",
-             "0.01 mm onto the strip, so", "expect to sand the rails or",
-             "the strip's front face."])
-
-    # 7 screws ---------------------------------------------------------------
-    x = cols[6]
-    for yv in (29.9, -29.9):
-        s.path([(x - 30, my(yv)), (x + 4, my(yv))], C_EDGE, 2.4)
-        s.circle(x + 8, my(yv), 5, "#dfe6ec", C_EDGE, 1.5)
-    head(x, "4\u00d7 M2.5 \u00d7 10", "self-tapping")
-    note(x, ["Into the \u23002.0 bores at", "\u00b124.23, \u00b129.92. They",
-             "self-tap into the PLA."])
-
-    # assembly line ----------------------------------------------------------
-    ly = 566
-    s.path([(100, ly), (1400, ly)], C_NOTE, 1.3, dash="7 5")
-    for i, c in enumerate(cols):
-        s.circle(c, ly, 3.4, C_NOTE, C_NOTE, 0)
-        s.text(c, ly + 19, names[i], "d", "middle")
-    s.arrow(100, ly + 46, 1400, ly + 46, C_NOTE, 1.7)
-    s.text(750, ly + 38, "back of the clock   \u2192   front of the clock",
-           "cap", "middle", C_NOTE)
-
-    # depth ruler ------------------------------------------------------------
-    ry = 890
-    s.text(40, 752, "WHERE EACH PART ENDS UP IN DEPTH \u2014 Z in mm, "
-                    "from the model origin", "cap")
-    x0, x1 = 90, 1400
-    lo, hi = -21, 22
-    def mz(v):
-        return x0 + (v - lo) / (hi - lo) * (x1 - x0)
-
-    s.rect(mz(-19.05), ry - 96, mz(-18.65) - mz(-19.05), 24, C_WARN, C_WARN, 1)
-    s.text(mz(-18.85), ry - 103, "0.4 skin", "d", "middle", C_WARN)
-    s.rect(mz(-18.65), ry - 96, mz(-16.03) - mz(-18.65), 24,
-           "#ffffff", C_NOTE, 1.3, dash="3 3")
-    s.rect(mz(-16.03), ry - 96, mz(1.73) - mz(-16.03), 24, C_PLA, C_EDGE, 1.1,
-           dash="3 3")
-    s.text((mz(-16.03) + mz(1.73)) / 2, ry - 103, "posts, 17.8 tall",
-           "d", "middle")
-    s.rect(mz(-15.27), ry - 68, mz(1.73) - mz(-15.27), 24, "#f7e3c6",
-           C_MOTOR, 1.4)
-    s.text((mz(-15.27) + mz(1.73)) / 2, ry - 51, "motor can, 17 deep",
-           "d", "middle")
-    s.rect(mz(10.81), ry - 96, mz(13.82) - mz(10.81), 24, "#d8efe9", C_GEAR, 1.4)
-    s.text(mz(12.3), ry - 103, "pinion", "d", "middle")
-    s.rect(mz(10.94), ry - 68, mz(16.9) - mz(10.94), 24, "#d7e6f2", C_STRIP, 1.4)
-    s.text((mz(10.94) + mz(16.9)) / 2, ry - 51, "strip, 5.95", "d", "middle")
-    s.rect(mz(16.89), ry - 96, mz(19.89) - mz(16.89), 24, C_PLA, C_EDGE, 1.4)
-    s.text(mz(18.4), ry - 103, "plate", "d", "middle")
-
-    s.path([(x0, ry), (x1, ry)], C_EDGE, 1.6)
-    for v, t in [(-19.05, "back face"), (-16.03, "cavity floor"),
-                 (1.73, "post tops"), (10.81, "pinion back"),
-                 (13.82, "pinion front"), (16.90, "strip front"),
-                 (19.89, "plate face")]:
-        s.path([(mz(v), ry - 7), (mz(v), ry + 7)], C_EDGE, 1.4)
-        s.text(mz(v), ry - 12, f"{v:g}", "d", "middle")
-        s.text(mz(v), ry + 22, t, "d", "middle")
-
-    s.text(40, 958, "The pinion has to sit in the same 3 mm band as the rack "
-                    "rib, Z 10.8 to 13.8.  Bolted straight onto the posts a "
-                    "28BYJ-48 shaft tip reaches only Z 11.7, so just 0.9 mm "
-                    "of the 3 mm pinion", "s")
-    s.text(40, 974, "is on the shaft.  Two millimetres of washer under each "
-                    "ear takes that to 2.9 mm and still stops 0.2 mm short of "
-                    "the strip.  2.2 mm is the most that will fit.", "s")
-    s.save("assembly-stack.svg")
+C_CASE  = "#cfd5db"
+C_WHITE = "#fbfbf7"
+C_BLACK = "#2a2c2f"
+C_PCB   = "#1d7a45"
+C_LEAD  = "#2a6fb8"
+C_LOGIC = "#b48a45"
+C_SW    = "#3a3d42"
 
 
-# ===================================================================== 2 ===
-def body_map():
-    W, H = 1340, 1000
-    s = Svg(W, H, "Inside one Body \u2014 looking into the open front",
-            "Coordinates in mm from the centre of the body.  Measured from "
-            "Body.stl, Gear.stl, Plate1.stl and plateHolder.stl.")
-
-    S, OX, OY = 6.6, 330, 450
-    def P(x, y):
-        return OX + x * S, OY - y * S
-
-    top, bot = 140, 742
-
-    # strip envelope + rack
-    a = P(-22.25, 0); b = P(22.25, 0)
-    s.rect(a[0], top, b[0] - a[0], bot - top, "#f3f8fc", C_STRIP, 1.3, dash="6 4")
-    r0, r1 = P(-19.75, 0)[0], P(-13.23, 0)[0]
-    s.rect(r0, top, r1 - r0, bot - top, "#cfe2f0", C_STRIP, 1.2)
-    for i in range(20):
-        yy = top + 10 + i * 31
-        s.path([(r1, yy), (r1 + 5, yy)], C_STRIP, 1.1)
-    s.text(P(0, 0)[0], top - 10, "digit strip, 44.5 wide", "s", "middle", C_STRIP)
-
-    # body
-    s.rect(P(-26, 38.5)[0], P(-26, 38.5)[1], 52 * S, 77 * S, "none", C_EDGE, 2.4, rx=5)
-    s.rect(P(-22.52, 35.5)[0], P(-22.52, 35.5)[1], 45.04 * S, 71 * S,
-           "none", C_EDGE, 1.6)
-
-    # rear pocket + cable slot
-    o = P(-21.49, 1.33)
-    s.rect(o[0], o[1], 42.97 * S, 24.33 * S, "#fdf2f3", C_WARN, 1.4, dash="5 4")
-    s.text(P(0, -8.0)[0], P(0, -8.0)[1], "rear pocket 43 \u00d7 24",
-           "d", "middle", C_WARN)
-    s.text(P(0, -12.0)[0], P(0, -12.0)[1], "does NOT go through",
-           "d", "middle", C_WARN)
-
-    # key channels, right across the body and out through both side walls
-    for sy in (28, -28):
-        q = P(-26, sy + 3.5)
-        s.rect(q[0], q[1], 52 * S, 7 * S, "#ffffff", C_EDGE, 1.5, dash="3 3")
-        lx = 2.0 if sy > 0 else -20.5
-        s.text(P(lx, sy)[0], P(0, sy)[1] + 4, "key channel, 7 wide",
-               "d", "start", C_EDGE)
-
-    # motor, bolted to the posts at 45 degrees
-    POSTS = ((12.419, 4.957), (-12.474, 29.851))
-    c = P(0.01, 17.43)
-    s.circle(c[0], c[1], 14 * S, "#fdf1e1", C_MOTOR, 1.6, dash="6 4")
-    s.path([P(*POSTS[0]), P(*POSTS[1])], C_MOTOR, 1.4, dash="5 4")
-    s.path([(P(14.0, 17.43)[0], P(0, 17.43)[1]), (515, P(0, 17.43)[1])],
-           C_MOTOR, 1.1, dash="3 3")
-    s.text(522, P(0, 17.43)[1] - 4, "28BYJ-48 can \u230028",
-           "d", "start", C_MOTOR)
-    s.text(522, P(0, 17.43)[1] + 12,
-           "2.6 mm in front of the key channels", "d", "start", C_MOTOR)
-
-    # front plate bores
-    for sx in (-24.231, 24.231):
-        for sy in (-29.915, 29.915):
-            p = P(sx, sy)
-            s.circle(p[0], p[1], 1 * S, "#ffffff", C_EDGE, 1.6)
-
-    # back-wall through holes
-    for hx in (-17.5, 17.5):
-        p = P(hx, 17.0)
-        s.circle(p[0], p[1], 2.5 * S, "#ffffff", C_NOTE, 1.6, dash="4 3")
-
-    # motor posts
-    for px, py in POSTS:
-        p = P(px, py)
-        s.circle(p[0], p[1], 3 * S, "#f7e3c6", C_MOTOR, 2.0)
-        s.circle(p[0], p[1], 1 * S, "#ffffff", C_MOTOR, 1.4)
+def poly(s, m, pts, fill, stroke=C_EDGE, sw=1.4, dash=None):
+    s.path([m(*q) for q in pts], stroke, sw, fill, dash, True)
 
 
-    # pinion, in mesh
-    g = P(-5.649, 11.776)
-    s.circle(g[0], g[1], 10.281 * S, "#d8efe9", C_GEAR, 2.2)
-    s.circle(g[0], g[1], 8.81 * S, "none", C_GEAR, 1.1, dash="4 3")
-    s.circle(g[0], g[1], 2.5 * S, "#ffffff", C_GEAR, 1.6)
-
-    # balloons
-    KX = 700
-    tags = [
-        (12.419, 4.957, C_MOTOR,
-         ["\u23006 posts with \u23002 pilot holes, at +12.42, +4.96 and",
-          "\u221212.47, +29.85.  35.2 apart \u2014 the 28BYJ-48 ear pitch."]),
-        (-12.474, 29.851, C_MOTOR,
-         ["The ear line runs at 45\u00b0, so the motor sits turned,",
-          "not square to the case.  Tops at Z +1.73."]),
-        (-5.649, 11.776, C_GEAR,
-         ["The shaft lands at \u22125.68, +11.75.  Gear.stl's centre is",
-          "\u22125.65, +11.78 \u2014 0.04 mm out, and in mesh by 0.27 mm."]),
-        (-17.5, 17.0, C_NOTE,
-         ["2\u00d7 \u23005.0 right through the back wall, 35.0 apart.",
-          "Not the motor mount \u2014 they take mounting screws."]),
-        (-24.231, 29.915, C_EDGE,
-         ["4\u00d7 \u23002.0, 4 mm deep, at \u00b124.23, \u00b129.92.",
-          "The front plate screws into these."]),
-        (-10.0, -10.8, C_WARN,
-         ["The rear pocket stops 0.40 mm short of the outside.",
-          "Cut or drill it open or the wiring has no way out."]),
-        (-24.5, -28.0, C_EDGE,
-         ["Two 7 \u00d7 5 channels at y = \u00b128 run the full width and "
-          "open",
-          "through both side walls.  The connector keys live here."]),
-        (-16.5, -24.0, C_STRIP,
-         ["Rack rib: 6.5 wide, 3 proud of the back of the strip, tips at",
-          "x = \u221213.23.  Pitch 4.60 mm, 12 teeth per turn of the pinion."]),
-    ]
-    for i, (px, py, col, lines) in enumerate(tags, 1):
-        by = 186 + (i - 1) * 64
-        p = P(px, py)
-        s.path([(p[0], p[1]), (120, by)], col, 1.1, dash="3 3")
-        s.circle(120, by, 12, "#ffffff", col, 1.8)
-        s.text(120, by + 4, str(i), "bn", "middle", col)
-        s.circle(KX + 12, by, 12, "#ffffff", col, 1.8)
-        s.text(KX + 12, by + 4, str(i), "bn", "middle", col)
-        for j, ln in enumerate(lines):
-            s.text(KX + 34, by - 4 + j * 16, ln, "s")
-
-    # what the case does not give you
-    s.rect(KX, 700, 600, 132, "#fdf2f3", C_WARN, 1.7, rx=6)
-    s.text(KX + 18, 726, "WHAT THE CASE DOES NOT GIVE YOU", "cap",
-           color=C_WARN)
-    for i, ln in enumerate([
-        "There is no boss, clip or pocket anywhere inside for the homing",
-        "microswitch, the WS2812B or the cabling \u2014 the two motor posts "
-        "are the only",
-        "features in the cavity.  Plan on gluing the switch to a side wall "
-        "where the",
-        "end of the strip will trip it, and the pixel behind the window.",
-    ]):
-        s.text(KX + 18, 750 + i * 17, ln, "s")
-
-    swatch_key_h(s, 60, 952, [
-        (C_PLA, "printed part"),
-        ("#f7e3c6", "28BYJ-48 and its posts"),
-        ("#d8efe9", "pinion"),
-        ("#cfe2f0", "rack rib on the strip"),
-        ("#fdf2f3", "needs work before it fits"),
-    ])
-    s.save("assembly-body-map.svg")
+def box(s, m, x0, y0, x1, y1, fill, stroke=C_EDGE, sw=1.4, rx=0, dash=None):
+    (a, b), (c, d) = m(x0, y1), m(x1, y0)
+    s.rect(min(a, c), min(b, d), abs(c - a), abs(d - b), fill, stroke, sw, rx, dash)
 
 
-# ===================================================================== 3 ===
-def layout():
-    W, H = 1500, 890
-    s = Svg(W, H, "The whole clock \u2014 four axes and where the electronics go",
-            "Front elevation to scale, strips drawn at the digit-0 end of "
-            "travel.  Bodies butt together on 52 mm centres.")
+def call(s, pt, tx, ty, title, lines, side="r"):
+    """Numberless callout: a leader from the text to a dot on the part."""
+    anchor = "start" if side == "r" else "end"
+    ex = tx - 8 if side == "r" else tx + 8
+    s.path([(ex, ty - 4), pt], C_EDGE, 1.1)
+    s.circle(pt[0], pt[1], 3, C_EDGE, "#ffffff", 1.2)
+    s.text(tx, ty, title, "t", anchor)
+    for i, l in enumerate(lines):
+        s.text(tx, ty + 16 + i * 15, l, "s", anchor)
 
-    S, OX, OY = 1.04, 430, 470
-    def P(x, y):
-        return OX + x * S, OY - y * S
 
-    labels = ["hour tens", "hour units", "min tens", "min units"]
-    centres = [(i - 1.5) * 52 for i in range(4)]
+# ================================================================= inside ===
+def inside():
+    s = Svg(1240, 900, "Inside one case, seen from the front",
+            "Strip and cover removed. To scale. The dashed 0 shows where the "
+            "displayed digit sits: dead centre, over the LED, clear of the gear.")
+    k, ox, oy = 9.2, 620, 480
+    m = lambda x, y: (ox + x * k, oy - y * k)
+    box(s, m, -26, -38.5, 26, 38.5, C_CASE, rx=7 * k, sw=2)
+    box(s, m, -22.52, -35.2, 22.52, 35.2, "#eef1f4")
+    for x0, x1 in ((-20.17, -12.97), (15.98, 22.48)):      # strip slots
+        for y0, y1 in ((35.2, 38.5), (-38.5, -35.2)):
+            box(s, m, x0, y0, x1, y1, "#9aa5b0", sw=1)
+    for x in (-24.231, 24.231):
+        for y in (-29.915, 29.915):
+            s.circle(*m(x, y), 1.0 * k, "#ffffff", sw=1.2)
+    box(s, m, -9, -1, 9, 12, "#ffffff", dash="5 4")        # cable opening
+    box(s, m, -17.5, 2.5, 17.5, 34.5, C_PCB)               # driver board
+    for x in (-15, 15):
+        s.circle(*m(x, 5), 1.5 * k, "#ffffff", sw=1.2)
+    # motor
+    s.circle(*m(0.008, -17.407), 14 * k, "#b7bdc4")
+    c = math.cos(math.radians(45))
+    for px, py in ((-12.366, -5.032), (12.382, -29.781)):
+        s.circle(*m(px, py), 3.5 * k, "#b7bdc4")
+        s.circle(*m(px, py), 2.6 * k, "#e9ecef", sw=1.2)
+        s.path([m(px - 1.5, py), m(px + 1.5, py)], C_EDGE, 1.4)
+        s.path([m(px, py - 1.5), m(px, py + 1.5)], C_EDGE, 1.4)
+    poly(s, m, [(3.4, -3.5), (13.8, -13.9), (17.2, -10.6), (6.8, -0.2)], C_LEAD)
+    # light box
+    box(s, m, -21, 26.5, 21, 34.5, C_WHITE)
+    box(s, m, -12.2, -12, 12.2, 34.5, C_WHITE, sw=2)
+    for x in (-17.2, 17.2):
+        s.circle(*m(x, 30.5), 1.6 * k, "#e9ecef", sw=1.2)
+    box(s, m, -10.5, 12.6, 10.5, 32.6, C_LOGIC)
+    box(s, m, -9.7, 19.3, 9.7, 25.7, C_SW)
+    box(s, m, -11, -10.8, 11, 10.8, "#f3f1e6", sw=1.4)
+    box(s, m, -8.3, 1.9, 8.3, 9.3, "#d9dbd6")
+    box(s, m, -2.5, 2.6, 2.5, 7.0, "#ffd9a8", C_WARN, 1.8)
+    # gear
+    g = []
+    for i in range(48):
+        r = 10.28 if i % 4 in (0, 1) else 7.32
+        a = math.radians(i * 7.5 - 3.75)
+        g.append((-5.649 + r * math.cos(a), -23.064 + r * math.sin(a)))
+    poly(s, m, g, C_GEAR)
+    s.circle(*m(-5.649, -23.064), 2.5 * k, "#d8b25a", sw=1.2)
+    # switch
+    box(s, m, 16.6, -34.9, 22.4, -22.1, C_SW)
+    box(s, m, 17.6, -34.6, 21.4, -22.8, "#d9dde1")
+    # digit outline
+    x, y = m(0, 0)
+    s.add(f'<ellipse cx="{x}" cy="{y}" rx="{7.4*k:.1f}" ry="{10.25*k:.1f}" fill="none" '
+          f'stroke="{C_WARN}" stroke-width="2.2" stroke-dasharray="7 5"/>')
+    s.path([m(-26, 0), m(-22.6, 0)], C_WARN, 2)
+    s.path([m(22.6, 0), m(26, 0)], C_WARN, 2)
+    R, Lx = 900, 340
+    call(s, m(19, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top posts."])
+    call(s, m(6, 22.5), R, 260, "Shift register (74HC595)", ["21 x 20 mm piece of perfboard,", "on the shelf of the light box."])
+    call(s, m(2.5, 5), R, 350, "LED (WS2812B)", ["One pixel cut from a 60/m strip,", "stuck to the sloped face, y +4.5."])
+    call(s, m(7.2, -2), R, 440, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")
+    call(s, m(10, -20), R, 530, "Motor (28BYJ-48)", ["Lower half, shaft at the bottom left,", "blue lead block at the top right."])
+    call(s, m(12.382, -29.781), R, 625, "Motor screw", ["Lower right post."])
+    call(s, m(19.5, -28), R, 715, "Homing switch", ["Lower right corner, lever facing you,", "hinge at the top. The bump on the", "strip slides down onto it."])
+    call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
+    call(s, m(-15.5, 15), Lx, 270, "Driver board (ULN2003)", ["On the case floor, behind the light box.", "Motor socket towards the top."], "l")
+    call(s, m(-15, 5), Lx, 370, "Driver screws", ["Two, lower edge. The top edge", "slides under a ledge."], "l")
+    call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Low head,", "2.4 mm or less: the light box", "passes just in front of it."], "l")
+    call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
+    call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")
+    s.text(620, 870, "52 mm wide, 77 mm tall. The cable opening (18 x 13 mm) is in the back wall, behind the LED.", "s", "middle")
+    s.save("assembly-inside.svg")
 
-    for cx in centres:                                   # strips first
-        a = P(cx - 22.25, 39.5); b = P(cx + 22.25, -310.5)
-        s.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "#eaf2f8", C_STRIP, 1.2)
-    for i, cx in enumerate(centres):                     # then the bodies
-        c = P(cx - 26, 38.5)
-        s.rect(c[0], c[1], 52 * S, 77 * S, "#ffffff", C_EDGE, 2.2, rx=3)
-        wn = P(cx - 20, 23.3)
-        s.rect(wn[0], wn[1], 40 * S, 46.6 * S, "none", C_EDGE, 1.3)
-        s.text(P(cx, 44)[0], P(cx, 44)[1], labels[i], "d", "middle", C_NOTE)
-    for cx in centres:                                   # digits over the top
-        for d in range(10):
-            p = P(cx, -30 * d)
-            hidden = abs(-30 * d) < 23.3 or abs(-30 * d) > 38.5
-            if -30 * d < 38.5 and -30 * d > -38.5 and abs(-30 * d) > 23.3:
-                s.text(p[0], p[1] + 4, str(d), "s", "middle", "#b9ccdb")
-            else:
-                s.text(p[0], p[1] + 4, str(d), "t" if d == 0 else "s",
-                       "middle", C_STRIP)
-    for cx in centres:                                   # switch and LED
-        sw = P(cx - 12.5, 29.9)
-        s.rect(sw[0] - 7, sw[1] - 5, 14, 10, "#efe4fa", C_ELEC, 1.4)
-        ld = P(cx + 12.4, 5)
-        s.circle(ld[0], ld[1], 5, "#efe4fa", C_ELEC, 1.4)
-    for j in range(3):                                   # connector keys
-        jx = (j - 1) * 52
-        for yv in (28, -28):
-            k = P(jx - 16, yv)
-            s.rect(k[0], k[1] - 3, 32 * S, 6, "#dfe6ec", C_EDGE, 1.3)
-    s.text(P(0, 0)[0], P(0, 34)[1], "", "s", "middle")
 
-    # travel + envelope
-    s.dim_v(P(0, 39.5)[1], P(0, 309.5)[1], P(-26, 0)[0] - 40,
-            "270 mm of travel")
-    for yv, txt in ((309.5, "top of the strip when the clock shows 9"),
-                    (39.5, "top of the strip at 0 \u2014 level with the body top"),
-                    (-40.5, "bottom of the strip when it shows 9"),
-                    (-310.5, "bottom of the strip at 0")):
-        yy = P(0, yv)[1]
-        s.path([(P(-120, 0)[0], yy), (P(120, 0)[0], yy)], C_DIM, 1.1, dash="5 4")
-        s.text(P(120, 0)[0] + 10, yy + 4, txt, "d")
-    s.text(P(-120, 0)[0] - 10, P(0, 332)[1], "you need 620 mm of clear height",
-           "s", "end", C_NOTE)
-    s.text(P(-120, 0)[0] - 10, P(0, 318)[1], "for the strips to sweep through",
-           "s", "end", C_NOTE)
-    s.text(P(-120, 0)[0] - 10, P(0, 10)[1],
-           "greyed digits are behind the body", "d", "end", C_NOTE)
-    s.text(P(-120, 0)[0] - 10, P(0, -2)[1],
-           "at this moment, not visible", "d", "end", C_NOTE)
-    s.text(P(-120, 0)[0] - 10, P(0, -26)[1],
-           "connectorLarge.stl keys,", "d", "end", C_NOTE)
-    s.text(P(-120, 0)[0] - 10, P(0, -38)[1],
-           "two per joint", "d", "end", C_NOTE)
+# =================================================================== side ===
+def side():
+    s = Svg(1240, 900, "Cut through the middle, seen from the side",
+            "Front of the clock on the right. To scale. Shown with digit 0 in the window.")
+    k, ox, oy = 9.2, 590, 480
+    m = lambda z, y: (ox + z * k, oy - y * k)
+    for y0, y1 in ((35.2, 38.5), (-38.5, -35.2)):
+        box(s, m, -19.05, y0, 13.65, y1, C_CASE)
+    box(s, m, -19.05, -35.2, -16.03, -1, C_CASE)
+    box(s, m, -19.05, 12, -16.03, 35.2, C_CASE)
+    # motor, shaft, gear
+    box(s, m, -15.8, -31.4, 3.2, -3.4, "#b7bdc4")
+    box(s, m, 3.2, -27.5, 4.7, -18.5, "#b7bdc4")
+    box(s, m, 4.7, -25.5, 13.2, -20.5, "#d8b25a")
+    box(s, m, 10.35, -33.35, 13.36, -12.78, C_GEAR)
+    # driver
+    box(s, m, -11.5, 2.5, -9.9, 34.5, C_PCB)
+    box(s, m, -9.9, 27, -2.9, 33, "#e8e6dc")
+    box(s, m, -9.9, 13, -2.6, 23, C_SW)
+    box(s, m, -9.9, 5, -5.4, 8, "#d84a3a")
+    # light box
+    poly(s, m, [(1.43, 34.4), (2.7, 34.4), (2.7, 11.9), (13.4, 11.9), (13.4, 10.8), (7.3, 10.8),
+                (-1.4, 2.1), (5.6, 0.3), (13.2, -10.6), (13.4, -12), (11.7, -12), (4.6, -1.0),
+                (-3.2, 1.0), (1.43, 5.7)], C_WHITE, sw=1.8)
+    box(s, m, 4.65, 12.6, 6.25, 32.6, C_LOGIC)
+    box(s, m, 6.25, 19.3, 9.9, 25.7, C_SW)
+    poly(s, m, [(3.0, 6.0), (6.3, 9.3), (6.7, 8.9), (3.4, 5.6)], "#ffd9a8", C_WARN, 1.6)
+    for tx, ty in ((13.6, 9.6), (13.6, 0), (13.6, -9.6)):
+        s.path([m(5.2, 6.8), m(tx, ty)], "#e89b3c", 1.3, dash="6 4")
+    # strip and cover
+    box(s, m, 13.95, -44, 14.35, 41, "#ffffff", C_EDGE, 1.1)
+    box(s, m, 14.35, -44, 16.9, 41, C_BLACK)
+    box(s, m, 14.35, -10.25, 16.9, 10.25, "#f6c98a", C_WARN, 1.6)
+    box(s, m, 17.2, 24.59, 20.2, 38.5, "#e4e8ec")
+    box(s, m, 17.2, -38.5, 20.2, -24.59, "#e4e8ec")
+    R, Lx = 880, 370
+    call(s, m(18.7, 32), R, 150, "Front cover", ["Unchanged: 49.18 mm opening."])
+    call(s, m(15.6, 20), R, 250, "Strip, black front", ["2.55 mm of black.", "The digits are cut through it."])
+    call(s, m(14.15, 14), R, 350, "White layer = the diffuser", ["0.4 mm, printed as part of the strip.", "Closes the back of every digit."])
+    call(s, m(15.6, 0), R, 450, "Displayed digit", ["Centred at y = 0."])
+    call(s, m(12.6, -15), R, 550, "Gear", ["Behind the solid part of the strip,", "2.5 mm below the digit."])
+    call(s, m(-6, 21), Lx, 250, "Driver chip", [], "l")
+    call(s, m(5.4, 30), Lx, 150, "Shift register board", ["In front of the light box shelf."], "l")
+    call(s, m(-10.7, 26), Lx, 200, "Driver board", [], "l")
+    call(s, m(4.6, 7.4), Lx, 330, "LED", ["Tilted 45 degrees at the digit, so its", "light reaches down over the motor."], "l")
+    call(s, m(-17.5, 5.5), Lx, 430, "Cable opening", ["Right through the back wall."], "l")
+    call(s, m(-6, -17), Lx, 560, "Motor", ["Ears screw straight to the posts,", "no washers."], "l")
+    s.text(590, 880, "Case depth 36.25 mm, plus the 3 mm cover.", "s", "middle")
+    s.save("assembly-side.svg")
 
-    # electronics
-    bx, by = 960, 150
-    s.rect(bx, by, 500, 620, "#fbfcfd", C_EDGE, 1.6, rx=8)
-    s.text(bx + 20, by + 30, "ON THE BACKING BOARD, BEHIND THE BODIES", "cap")
-    items = [
-        (C_EDGE, "5 V 3 A supply",
-         "barrel jack, 1000 \u00b5F across the rail"),
-        (C_EDGE, "ESP32-S2 (v2) or Arduino Nano (v1)",
-         "with the DS3231 on I\u00b2C, or the GPS on v1"),
-        (C_ELEC, "4\u00d7 74HC595",
-         "daisy-chained, 100 nF across each one"),
-        (C_ELEC, "4\u00d7 ULN2003 board",
-         "one per motor, mounted as close to it as the wires allow"),
-        (C_ELEC, "4\u00d7 homing microswitch",
-         "on the \u23006 post at the top of each body"),
-        (C_ELEC, "4\u00d7 WS2812B",
-         "on the \u23006 post behind each window"),
-        (C_EDGE, "2\u00d7 pushbutton",
-         "SW1 mode, SW2 held at power-on for summer time"),
-    ]
-    for i, (col, t, sub) in enumerate(items):
-        yy = by + 62 + i * 78
-        s.rect(bx + 20, yy, 460, 60, "#ffffff", col, 1.5, rx=5)
-        s.text(bx + 34, yy + 25, t, "t")
-        s.text(bx + 34, yy + 44, sub, "s", color=C_NOTE)
 
-    s.text(bx, by + 648, "The case has no cable exit as published: open the "
-                         "0.4 mm skin behind the rear", "s")
-    s.text(bx, by + 666, "pocket to get the wiring out.  The circuit itself "
-                         "is in Docs/v1-wiring-diagram.svg and", "s")
-    s.text(bx, by + 684, "Docs/v2-wiring-diagram.svg \u2014 this drawing only "
-                         "says where the parts sit.", "s")
+# ================================================================= homing ===
+def homing():
+    s = Svg(1240, 760, "How the homing switch works",
+            "Lower right corner of the case, seen from the side. The strip moves "
+            "down until the bump on its back presses the lever.")
+    k = 10.5
+    states = [("1  Bump still above the switch", "Any digit from 1 up: lever free,", "switch open.", -1.3, 14.0, "#1f8a7a"),
+              ("2  Switch clicks", "3.3 mm before digit 0 is centred.", "This is the home signal.", -28.0, 6.7, C_WARN),
+              ("3  Digit 0 centred", "The flat of the bump keeps the", "lever pressed.", -31.3, 4.1, "#1f8a7a")]
+    for i, (t, l1, l2, yb, ang, col) in enumerate(states):
+        ox, oy = 110 + i * 400, 255
+        m = lambda z, y, ox=ox, oy=oy: (ox + z * k, oy - (y + 8) * k)
+        s.text(ox, 118, t, "t", "start", col)
+        s.text(ox, 138, l1, "s"); s.text(ox, 154, l2, "s")
+        box(s, m, 0, -38.5, 10.65, -35.2, C_CASE)
+        box(s, m, 0, -35.2, 3.27, -21.5, C_CASE)
+        box(s, m, 3.27, -34.9, 9.77, -22.1, C_SW)
+        top = 4 if i else 8.0
+        # strip, clipped to the drawing
+        box(s, m, 13.95, -42, 14.35, 0.5, "#ffffff", sw=1)
+        box(s, m, 14.35, -42, 16.9, 0.5, C_BLACK)
+        b = [(13.95, yb - 5), (10.97, yb), (10.97, yb + 12), (13.95, yb + 15)]
+        if i == 0:                                   # only the lower end is in view
+            b = [(13.95, -6.3), (10.97, -1.3), (10.97, 0.5), (13.95, 0.5)]
+        poly(s, m, b, C_WHITE, C_WARN, 2)
+        a = math.radians(ang)
+        z0, y0 = 10.05, -22.6
+        s.path([m(z0, y0), m(z0 + 12 * math.sin(a), y0 - 12 * math.cos(a))], "#7d8790", 4)
+        s.circle(*m(z0, y0), 3.2, "#ffffff", C_EDGE, 1.4)
+        s.circle(*m(9.9, -29), 3, C_WARN if i else "#ffffff", C_EDGE, 1.2)
+        s.arrow(ox + 19.5 * k, 330, ox + 19.5 * k, 400)
+        s.text(ox + 20.6 * k, 370, "strip", "s")
+        if i == 0:
+            bx, by = m(11.2, -2.2)
+            s.path([(ox + 52, 205), (bx, by)], C_EDGE, 1.1)
+            s.text(ox + 48, 210, "bump", "t", "end")
+            x, y = m(6.5, -28.5); s.text(x, y, "switch", "bn", "middle", "#ffffff")
+            x, y = m(12.9, -19.2); s.text(x - 14, y, "lever", "s", "end")
+    s.text(110, 640, "The bump: on the back of the upper strip half, right-hand edge (seen from the front), next to digit 1. "
+           "Flat 12 mm long, 3 mm proud, with a 5 mm ramp below and a 3 mm ramp above.", "s")
+    s.text(110, 662, "The switch: 12.8 x 5.8 x 6.5 mm lever type. Lever top about 3.5 mm above the body when free; "
+           "it must not stand more than about 4 mm above it, or it drags on the strip.", "s")
+    s.text(110, 684, "Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done in the firmware offset.", "s")
+    s.save("assembly-homing.svg")
 
-    s.text(40, 850, "Four bodies side by side come to 208 mm wide.  Gang them "
-                    "with connectorLarge.stl through the side-wall slots, then "
-                    "screw the lot to a backing board.", "s")
-    s.save("assembly-layout.svg")
+
+# ================================================================== clock ===
+def clock():
+    s = Svg(1240, 1000, "The whole clock",
+            "Four cases side by side, showing 12:34. To scale. The strips run in "
+            "front of the backing board, so it needs no slots.")
+    k, oy = 1.32, 520
+    x0 = 620 - 104 * k
+    top, bot = oy - 309.5 * k, oy + 310.5 * k
+    s.rect(620 - 160 * k, oy - 100 * k, 320 * k, 200 * k, "#ead9bd", "#b89b6a", 2, 10)
+    s.rect(x0, top, 208 * k, bot - top, "none", C_DIM, 1.3, 0, "6 5")
+    for i, d in enumerate((1, 2, 3, 4)):
+        cx = x0 + (26 + 52 * i) * k
+        ys = oy - (39.5 + 30 * d) * k
+        s.rect(cx - 26 * k, oy - 38.5 * k, 52 * k, 77 * k, C_CASE, C_EDGE, 1.6, 9)
+        s.rect(cx - 22.25 * k, ys, 44.5 * k, 350 * k, C_BLACK, C_EDGE, 1.2)
+        for n in range(10):
+            y = oy + (n - d) * 30 * k
+            lit = n == d
+            s.add(f'<text x="{cx:.1f}" y="{y + 10.5 * k:.1f}" text-anchor="middle" '
+                  f'font-size="{28 * k:.0f}" font-weight="700" fill="{"#ff9a3c" if lit else "#c9ccd0"}">{n}</text>')
+        w, h, wy = 19.57, 24.59, 38.5
+        s.add(f'<path fill-rule="evenodd" fill="#e4e8ec" stroke="{C_EDGE}" stroke-width="1.4" d="'
+              f'M{cx-26*k:.1f} {oy-wy*k:.1f}h{52*k:.1f}v{77*k:.1f}h{-52*k:.1f}Z '
+              f'M{cx-w*k:.1f} {oy-h*k:.1f}V{oy-4.5*k:.1f}L{cx-16.57*k:.1f} {oy:.1f}L{cx-w*k:.1f} {oy+4.5*k:.1f}V{oy+h*k:.1f}'
+              f'H{cx+w*k:.1f}V{oy+4.5*k:.1f}L{cx+16.57*k:.1f} {oy:.1f}L{cx+w*k:.1f} {oy-4.5*k:.1f}V{oy-h*k:.1f}Z"/>')
+    s.rect(620 - 60 * k, oy + 47 * k, 120 * k, 42 * k, "none", "#b57bea", 2.6, 5, "7 4")
+    s.dim_v(top, bot, x0 - 90, "strips sweep 620 mm between 0 and 9")
+    s.dim_v(oy - 38.5 * k, oy + 38.5 * k, x0 - 30, "77")
+    R = 890
+    call(s, (620 + 104 * k, top + 60), R, 170, "Keep this area clear", ["Dashed outline. Nothing may stick out", "of the board here in front of its face", "by more than about 25 mm."])
+    call(s, (620 + 96 * k, oy), R, 420, "Four identical cases", ["208 mm wide when they touch.", "Upper keys 32 mm, lower keys 17 mm."])
+    call(s, (620 + 150 * k, oy + 20 * k), R, 540, "Backing board", ["About 320 x 200 mm. Each case is", "screwed to it through two holes."])
+    call(s, (620 + 60 * k, oy + 78 * k), R, 660, "Controller, behind the board", ["Purple dashes: ESP32-S2, clock module,", "level shifter, on the back of the board.", "One hole through the board behind", "each case brings the wires here."])
+    s.save("assembly-clock.svg")
 
 
 if __name__ == "__main__":
-    stack()
-    body_map()
-    layout()
+    inside()
+    side()
+    homing()
+    clock()
