@@ -12,6 +12,7 @@ page.
 | No diffuser in the published files | 0.4 mm white layer inside the strip |
 | No holder for the homing switch | Holder in the lower right corner |
 | Square bump could catch on the lever | Ramps at both ends |
+| Strip could run out of the gear and fall | A stop at each end, 2 mm past `0` and `9` |
 | No place for the electronics | Driver and shift register inside each case, controller behind the board |
 | Closed back wall | 18 x 13 mm cable opening |
 | Cover touched the strip | 0.3 mm of space |
@@ -26,11 +27,12 @@ See the [assembly guide](assembly.md) for all of these.
 2. **Driver boards vary.** The holes assume 30 x 27 mm. Measure yours before
    printing the case.
 3. **The switch heights are typical values.** Test by hand (step 6 of the guide).
-4. **Light may be uneven.** A rough simulation gives 0.5 to 1.5 times the average
-   brightness across the digit, before the white layer evens it out. If one
-   digit shows a bright spot, make the white layer thicker.
-5. **No end stop below home.** If a switch fails, the strip can run out of the
-   gear and fall.
+4. **The light box may still change.** With one tilted LED, a rough simulation gives
+   a brightest spot about 3 times the dimmest, before the white layer evens it
+   out. Two LEDs around the centre would do better. Do not print
+   `light_box.stl` until this is decided.
+5. **Little room for the switch at the top stop.** Its lever has 0.15 to 0.5 mm left
+   there. Measure your switch, and test it by hand.
 6. **No box for the controller yet.**
 
 ## Still open: firmware (on hold)
@@ -47,8 +49,8 @@ first powered run:
    firmware can only move up.
 3. **Steps per digit** should be 2208, not 2211. The rack pitch is 4.6143 mm.
 4. **The mode button loses the position** when pressed while a strip is moving.
-5. **The homing time limit is too long.** With a broken switch it would drive the
-   strip right out of the gear.
+5. **The homing time limit is too long.** With a broken switch the motor would push
+   against the end stop for three full sweeps before giving up.
 6. **One failed digit turns off the light** of the other three.
 
 ## Still open: electronics

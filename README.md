@@ -51,12 +51,14 @@ Each of the four digit positions is an independent axis:
 
 - A **28BYJ-48** geared stepper turns a printed **pinion** (`Gear.stl`, 20.6 mm OD).
 - The pinion meshes with a **rack moulded into the back of the digit strip**.
-- The strip is printed in two halves, joined with a small key. It is **350 mm long
+- The strip is printed in two halves, joined with a small key. It is **357 mm long
   and carries ten digits, 30 mm apart**.
 - A front cover holds the strip in the case and frames the digit you read.
 - A **WS2812B** behind the window lights that digit.
 - A **microswitch in each case** tells the firmware where zero is. A bump on the
   back of the strip presses it when the strip comes down to `0`.
+- A **stop at each end of the strip** (v2) is meant to keep it from running out of
+  the case.
 
 The strips move slowly and deliberately — that is the point of the design. In v2
 the longest move, `9` to `0`, takes about 24 seconds.
@@ -115,7 +117,7 @@ Both articles show the clock mounted on a **wooden cutting board**. That is the
 whole frame — the printed connectors hold the four cases in a row and the assembly
 is fixed to the board. Any flat board of about 400 × 200 mm works.
 
-Four cases side by side are 208 × 77 mm. The strips move **310 mm above and
+Four cases side by side are 208 × 77 mm. The strips reach **314 mm above and
 below** the centre, so keep that area clear. They run about 29 mm in front of the
 board, so the board needs no slots, and the electronics can go on its back.
 

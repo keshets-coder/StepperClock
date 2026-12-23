@@ -257,12 +257,14 @@ def side():
     for tx, ty in ((13.6, 9.6), (13.6, 0), (13.6, -9.6)):
         s.path([m(5.2, 6.8), m(tx, ty)], "#e89b3c", 1.3, dash="6 4")
     # strip and cover
-    box(s, m, 13.95, -44, 14.35, 41, "#ffffff", C_EDGE, 1.1)
-    box(s, m, 14.35, -44, 16.9, 41, C_BLACK)
+    box(s, m, 13.95, -44, 14.35, 43.5, "#ffffff", C_EDGE, 1.1)
+    box(s, m, 14.35, -44, 16.9, 43.5, C_BLACK)
+    poly(s, m, [(13.95, 40.5), (9.0, 40.5), (9.0, 42.9), (13.95, 43.5)], C_WHITE, C_WARN, 1.8)
     box(s, m, 14.35, -10.25, 16.9, 10.25, "#f6c98a", C_WARN, 1.6)
     box(s, m, 17.2, 24.59, 20.2, 38.5, "#e4e8ec")
     box(s, m, 17.2, -38.5, 20.2, -24.59, "#e4e8ec")
     R, Lx = 880, 370
+    call(s, m(10.5, 41.6), Lx, 100, "End stop", ["Lands on the case 2 mm past digit 0."], "l")
     call(s, m(18.7, 32), R, 150, "Front cover", ["Unchanged: 49.18 mm opening."])
     call(s, m(15.6, 20), R, 250, "Strip, black front", ["2.55 mm of black.", "The digits are cut through it."])
     call(s, m(14.15, 14), R, 350, "White layer = the diffuser", ["0.4 mm, printed as part of the strip.", "Closes the back of every digit."])
@@ -331,14 +333,14 @@ def clock():
             "front of the backing board, so it needs no slots.")
     k, oy = 1.32, 520
     x0 = 620 - 104 * k
-    top, bot = oy - 309.5 * k, oy + 310.5 * k
+    top, bot = oy - 313.5 * k, oy + 313.5 * k
     s.rect(620 - 160 * k, oy - 100 * k, 320 * k, 200 * k, "#ead9bd", "#b89b6a", 2, 10)
     s.rect(x0, top, 208 * k, bot - top, "none", C_DIM, 1.3, 0, "6 5")
     for i, d in enumerate((1, 2, 3, 4)):
         cx = x0 + (26 + 52 * i) * k
-        ys = oy - (39.5 + 30 * d) * k
+        ys = oy - (43.5 + 30 * d) * k
         s.rect(cx - 26 * k, oy - 38.5 * k, 52 * k, 77 * k, C_CASE, C_EDGE, 1.6, 9)
-        s.rect(cx - 22.25 * k, ys, 44.5 * k, 350 * k, C_BLACK, C_EDGE, 1.2)
+        s.rect(cx - 22.25 * k, ys, 44.5 * k, 357 * k, C_BLACK, C_EDGE, 1.2)
         for n in range(10):
             y = oy + (n - d) * 30 * k
             lit = n == d
@@ -350,7 +352,7 @@ def clock():
               f'M{cx-w*k:.1f} {oy-h*k:.1f}V{oy-4.5*k:.1f}L{cx-16.57*k:.1f} {oy:.1f}L{cx-w*k:.1f} {oy+4.5*k:.1f}V{oy+h*k:.1f}'
               f'H{cx+w*k:.1f}V{oy+4.5*k:.1f}L{cx+16.57*k:.1f} {oy:.1f}L{cx+w*k:.1f} {oy-4.5*k:.1f}V{oy-h*k:.1f}Z"/>')
     s.rect(620 - 60 * k, oy + 47 * k, 120 * k, 42 * k, "none", "#b57bea", 2.6, 5, "7 4")
-    s.dim_v(top, bot, x0 - 90, "strips sweep 620 mm between 0 and 9")
+    s.dim_v(top, bot, x0 - 90, "strips sweep 627 mm between 0 and 9")
     s.dim_v(oy - 38.5 * k, oy + 38.5 * k, x0 - 30, "77")
     R = 890
     call(s, (620 + 104 * k, top + 60), R, 170, "Keep this area clear", ["Dashed outline. Nothing may stick out", "of the board here in front of its face", "by more than about 25 mm."])

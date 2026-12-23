@@ -23,6 +23,7 @@ size stays the same.
 | Diffuser | Not in the published files | 0.4 mm white layer printed into the strip |
 | Homing switch | Glued in the corner | Own holder, same corner |
 | Homing bump | Square ends | Ramped ends, same place |
+| End stops | None, the strip can fall out | A lip at each end of the strip |
 | Driver board | Loose | Two screws and a ledge |
 | Wires | No way out through the back | 18 x 13 mm opening |
 | Front cover | Touches the strip | 0.3 mm of space |
@@ -38,8 +39,8 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 |---|---:|---|---|
 | `case.stl` | 4 | any | Open side up |
 | `light_box.stl` | 4 | **white** | White inside reflects the light |
-| `strip_upper.stl` | 4 | **black, then white** | Digits 0 to 4, has the bump |
-| `strip_lower.stl` | 4 | **black, then white** | Digits 5 to 9 |
+| `strip_upper.stl` | 4 | **black, then white** | 179 mm long. Digits 0 to 4, has the bump and the top stop |
+| `strip_lower.stl` | 4 | **black, then white** | 178 mm long. Digits 5 to 9, has the bottom stop |
 | `gear.stl` | 4 | any | Print slowly, clean the teeth |
 | `cover.stl` | 4 | any | 49.18 mm opening |
 | `splice_key.stl` | 4 | any | Joins the strip halves |
@@ -86,8 +87,16 @@ Test every screw in a printed case before you fit the electronics.
 3. Check with a ruler that the strip is straight. Then glue the key and leave it
    clamped flat.
 
-The finished strip is 350 mm long, with a digit every 30 mm. On its back are the
+The finished strip is 357 mm long, with a digit every 30 mm. On its back are the
 rack along one edge and the homing bump near the other, next to digit `1`.
+
+**The end stops.** Each end has a lip on the back. If the strip goes 2 mm past `0`
+or `9`, the lip lands on the case wall and the strip cannot go further. In normal
+use the stops never touch.
+
+![End stops](assembly-end-stops.png)
+
+*Shown in orange here. They print in white, as part of the strip.*
 
 ## 4. Solder first, outside the case
 
@@ -147,14 +156,18 @@ Do this before the motor ever runs, with the gear still off.
 
 | Problem | Fix |
 |---|---|
-| No click, or only at the very end | Raise the switch with a 0.3 mm shim, or bend the lever slightly outwards |
+| No click, or only at the very end | Bend the lever slightly outwards. If you use a shim, 0.2 mm at most: at the end stop the lever has as little as 0.15 mm left |
 | The lever rubs on the strip | Bend the lever slightly inwards. Its top may stand at most 4 mm above the switch body |
 | The bump catches on the lever | Check that the hinge is at the top. File the bump's ramp smooth |
 
+Then slide the strip a little past `0`, and later past `9`. Both times the end stop
+must land on the case about 2 mm further on.
+
 > [!WARNING]
-> The switch is the only thing that stops the strip on the way down. If it does
-> not work, the motor drives the strip out of the gear and it falls. For the
-> first powered run, hold your hand under the strip and be ready to switch off.
+> If the switch does not work, the motor pushes the strip against the end stop and
+> stalls there. The stop is meant to keep the strip from falling, but it has only
+> been checked by calculation. For the first powered run, hold your hand under the
+> strip and be ready to switch off.
 
 ## 7. Full-travel test, then the gear
 
@@ -178,7 +191,7 @@ Leave the strip near the middle of its travel before the first powered run.
   short key below.** A long key does not fit below, because the motor is there.
 - Joined tightly, the four cases are 208 mm wide. The keys also allow a small
   gap, as in the original photos.
-- The strips move **310 mm above and below** the centre. Keep that area free.
+- The strips reach **314 mm above and below** the centre. Keep that area free.
 - The strips run about 29 mm in front of the backing board, so the board needs
   **no slots**, and the electronics can sit on its back.
 - Put the controller (ESP32-S2, clock module, level shifter) on the back of the
@@ -205,6 +218,7 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 | Switch clicks | 3.3 before digit 0 is centred |
 | White layer | 0.4 |
 | Travel 0 to 9 | 270 |
+| End stops | 2.0 past digit 0 and 2.0 past digit 9 |
 
 Smallest gaps in the 3D model over the full travel:
 
