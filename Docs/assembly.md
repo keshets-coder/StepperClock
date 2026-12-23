@@ -19,7 +19,7 @@ size stays the same.
 | | Original | v2 |
 |---|---|---|
 | Motor and gear | Upper half, gear behind the middle digit | Lower half, gear 2.5 mm below the digit |
-| LED | Loose, low in the case | Fixed in a light box, aimed at the middle digit |
+| LED | Loose, low in the case | In the centre of a light box, right behind the middle digit |
 | Diffuser | Not in the published files | 0.4 mm white layer printed into the strip |
 | Homing switch | Glued in the corner | Own holder, same corner |
 | Homing bump | Square ends | Ramped ends, same place |
@@ -66,9 +66,9 @@ and below stay dark. Keep the inside white.
 | 28BYJ-48 motor, 5 V | |
 | ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. **Measure yours first**, they vary |
 | Lever microswitch | 12.8 x 5.8 x 6.5 mm body (D2F or KW10 style) |
-| One WS2812B pixel | Cut from a 60 LEDs/m strip, 10 mm wide |
+| One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | 74HC595, 100 nF capacitor | On a 21 x 20 mm piece of perfboard |
-| 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 2.4 mm high or less** |
+| 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less**, and up to 7 mm high |
 | 2 x M3 x 8 self-tapping screws | Light box |
 | 2 x M2.5 x 6 self-tapping screws | Driver board |
 | 4 x M2.5 x 8 self-tapping screws | Front cover |
@@ -103,7 +103,9 @@ use the stops never touch.
 It is much easier now than later.
 
 - **Switch:** one wire on *common* (C), one on *normally open* (NO). About 25 cm.
-- **LED:** 5V, GND and DIN on the side marked as input, DOUT on the other.
+- **LED:** 5V, GND and DIN on the side marked as input, DOUT on the other. Leave the
+  wires long. They go through the holes in the light box before the LED is stuck
+  down.
 - **Shift register:** solder the 74HC595 and its 100 nF capacitor to the small
   perfboard, with wires for the driver, the supply and the chain. Do not use
   tall sockets or plugs here. There is little room in front of the chip.
@@ -129,12 +131,28 @@ The order matters: each part blocks the screws of the one before.
 4. **Driver board.** Slide its upper edge under the ledge at the top and fix the
    lower edge with two screws. The motor socket goes to the top. Plug in the
    motor and coil the spare cable beside the board, away from the gear.
-5. **Light box.** Stick the LED onto the sloped face, across the box, and lead
-   its wires out through the side holes. Fit the shift register board on the
-   shelf. Lower the box in and fix it with its two screws. The motor plug sits
-   behind the window in the shelf.
+5. **Light box.** Fit the LED first (see below), then the shift register board on
+   the shelf. Lower the box in, beside the upper left motor screw, and fix it with
+   its two screws. The motor plug sits behind the window in the shelf. If the box
+   does not sit flat, check that the motor is fully down on its posts.
 6. **Wires.** Lead everything out of the cable opening. Nothing may stick out in
    front of the light box, because the strip runs there.
+
+**One LED or two?** The light box takes both, and lines on its floor show where
+they go. The pixels lie across the box.
+
+| | One LED | Two LEDs |
+|---|---|---|
+| Position | In the exact centre | 5.5 mm above and below the centre |
+| Brightest to dimmest spot (rough simulation, without the white layer) | 3.7 to 1 | 2.0 to 1 |
+| Wires | In and out through the two middle holes | In at the upper left, out at the lower right, with a short jumper between the pixels |
+
+Start with one if you like. If the middle of the digit looks too bright, change to
+two. All four digits need the same number, and the firmware has to be told.
+
+Thread and solder the wires **before** you stick the pixel down: it has only
+0.2 mm of room at each end. Outside the box, keep the wires low and close to the
+wall, because the rack passes on the left.
 
 **Leave the gear off for now.** The motor can hardly be turned from its shaft, so
 the next two tests only work without the gear.
@@ -207,7 +225,8 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 |---|---|
 | Case, outside | 52 x 77 x 36.25 |
 | Displayed digit | centre (0, 0), 20.8 tall |
-| LED centre | (0, 4.5), tilted 45 degrees |
+| LED centre | one: (0, 0). Two: (0, 5.5) and (0, -5.5) |
+| Light box, inside | 17.0 wide, 21.6 tall |
 | Motor shaft | (-5.65, -23.06) |
 | Motor posts | (-12.37, -5.03) and (12.38, -29.78), 35.0 apart |
 | Gear | 12 teeth, 20.6 diameter, top edge at y -12.8 |
@@ -231,6 +250,7 @@ Smallest gaps in the 3D model over the full travel:
 | Gear and light box | 0.78 |
 | Gear teeth and rack | 0.10 per side |
 | Motor and light box | 0.20 |
+| Upper left motor screw and light box | 0.32 |
 
 The gear teeth are the tightest fit. If the strip runs stiffly, clean or lightly
 sand the teeth first.

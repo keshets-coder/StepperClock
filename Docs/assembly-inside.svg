@@ -38,14 +38,14 @@
 <path d="M733.9 767.8 L733.9 740.2" fill="none" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M651.3 512.2 L747.0 607.9 L778.2 577.5 L682.6 481.8 Z" fill="#2a6fb8" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="426.8" y="162.6" width="386.4" height="73.6" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="1.4"/>
-<rect x="507.8" y="162.6" width="224.5" height="427.8" rx="0" fill="#fbfbf7" stroke="#44515e" stroke-width="2"/>
+<path d="M507.8 162.6 L732.2 162.6 L732.2 380.6 L709.2 380.6 L709.2 590.4 L530.8 590.4 L530.8 380.6 L507.8 380.6 Z" fill="#fbfbf7" stroke="#44515e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="461.8" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
 <circle cx="778.2" cy="199.4" r="14.7" fill="#e9ecef" stroke="#44515e" stroke-width="1.2"/>
 <rect x="523.4" y="180.1" width="193.2" height="184.0" rx="0" fill="#b48a45" stroke="#44515e" stroke-width="1.4"/>
 <rect x="530.8" y="243.6" width="178.5" height="58.9" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
-<rect x="518.8" y="380.6" width="202.4" height="198.7" rx="0" fill="#f3f1e6" stroke="#44515e" stroke-width="1.4"/>
-<rect x="543.6" y="394.4" width="152.7" height="68.1" rx="0" fill="#d9dbd6" stroke="#44515e" stroke-width="1.4"/>
-<rect x="597.0" y="415.6" width="46.0" height="40.5" rx="0" fill="#ffd9a8" stroke="#d7263d" stroke-width="1.8"/>
+<rect x="541.8" y="380.6" width="156.4" height="198.7" rx="0" fill="#f3f1e6" stroke="#44515e" stroke-width="1.4"/>
+<rect x="543.4" y="434.0" width="153.3" height="92.0" rx="0" fill="#d9dbd6" stroke="#44515e" stroke-width="1.4"/>
+<rect x="597.0" y="457.0" width="46.0" height="46.0" rx="0" fill="#ffd9a8" stroke="#d7263d" stroke-width="1.8"/>
 <path d="M662.4 698.4 L662.4 686.0 L634.1 679.1 L631.8 670.5 L652.9 650.4 L646.7 639.6 L618.7 647.8 L612.4 641.6 L620.6 613.6 L609.9 607.4 L589.7 628.4 L581.2 626.1 L574.2 597.8 L561.8 597.8 L554.9 626.1 L546.4 628.4 L526.2 607.4 L515.5 613.6 L523.6 641.6 L517.4 647.8 L489.4 639.6 L483.2 650.4 L504.3 670.5 L502.0 679.1 L473.7 686.0 L473.7 698.4 L502.0 705.3 L504.3 713.8 L483.2 734.0 L489.4 744.7 L517.4 736.6 L523.6 742.8 L515.5 770.8 L526.2 777.0 L546.4 756.0 L554.9 758.2 L561.8 786.6 L574.2 786.6 L581.2 758.2 L589.7 756.0 L609.9 777.0 L620.6 770.8 L612.4 742.8 L618.7 736.6 L646.7 744.7 L652.9 734.0 L631.8 713.8 L634.1 705.3 Z" fill="#1f8a7a" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="568.0" cy="692.2" r="23.0" fill="#d8b25a" stroke="#44515e" stroke-width="1.2"/>
 <rect x="772.7" y="683.3" width="53.4" height="117.8" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
@@ -63,11 +63,11 @@
 <text x="900.0" y="260.0" text-anchor="start" class="t">Shift register (74HC595)</text>
 <text x="900.0" y="276.0" text-anchor="start" class="s">21 x 20 mm piece of perfboard,</text>
 <text x="900.0" y="291.0" text-anchor="start" class="s">on the shelf of the light box.</text>
-<path d="M892.0 346.0 L643.0 434.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="643.0" cy="434.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
+<path d="M892.0 346.0 L643.0 469.0" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="643.0" cy="469.0" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="900.0" y="350.0" text-anchor="start" class="t">LED (WS2812B)</text>
-<text x="900.0" y="366.0" text-anchor="start" class="s">One pixel cut from a 60/m strip,</text>
-<text x="900.0" y="381.0" text-anchor="start" class="s">stuck to the sloped face, y +4.5.</text>
+<text x="900.0" y="366.0" text-anchor="start" class="s">One pixel from a 60/m strip, in the</text>
+<text x="900.0" y="381.0" text-anchor="start" class="s">exact centre. Or two, see the guide.</text>
 <path d="M892.0 436.0 L686.2 498.4" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="686.2" cy="498.4" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="900.0" y="440.0" text-anchor="start" class="t">Displayed digit (dashed)</text>
@@ -104,9 +104,9 @@
 <path d="M348.0 466.0 L506.2 526.3" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="506.2" cy="526.3" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="340.0" y="470.0" text-anchor="end" class="t">Motor screw</text>
-<text x="340.0" y="486.0" text-anchor="end" class="s">Upper left post. Low head,</text>
-<text x="340.0" y="501.0" text-anchor="end" class="s">2.4 mm or less: the light box</text>
-<text x="340.0" y="516.0" text-anchor="end" class="s">passes just in front of it.</text>
+<text x="340.0" y="486.0" text-anchor="end" class="s">Upper left post. Head at most</text>
+<text x="340.0" y="501.0" text-anchor="end" class="s">5.5 mm wide: the light box passes</text>
+<text x="340.0" y="516.0" text-anchor="end" class="s">right beside it.</text>
 <path d="M348.0 616.0 L537.2 700.8" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="537.2" cy="700.8" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="340.0" y="620.0" text-anchor="end" class="t">Gear</text>

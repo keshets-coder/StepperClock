@@ -184,14 +184,14 @@ def inside():
     poly(s, m, [(3.4, -3.5), (13.8, -13.9), (17.2, -10.6), (6.8, -0.2)], C_LEAD)
     # light box
     box(s, m, -21, 26.5, 21, 34.5, C_WHITE)
-    box(s, m, -12.2, -12, 12.2, 34.5, C_WHITE, sw=2)
+    poly(s, m, [(-12.2, 34.5), (12.2, 34.5), (12.2, 10.8), (9.7, 10.8), (9.7, -12), (-9.7, -12), (-9.7, 10.8), (-12.2, 10.8)], C_WHITE, sw=2)
     for x in (-17.2, 17.2):
         s.circle(*m(x, 30.5), 1.6 * k, "#e9ecef", sw=1.2)
     box(s, m, -10.5, 12.6, 10.5, 32.6, C_LOGIC)
     box(s, m, -9.7, 19.3, 9.7, 25.7, C_SW)
-    box(s, m, -11, -10.8, 11, 10.8, "#f3f1e6", sw=1.4)
-    box(s, m, -8.3, 1.9, 8.3, 9.3, "#d9dbd6")
-    box(s, m, -2.5, 2.6, 2.5, 7.0, "#ffd9a8", C_WARN, 1.8)
+    box(s, m, -8.5, -10.8, 8.5, 10.8, "#f3f1e6", sw=1.4)
+    box(s, m, -8.33, -5, 8.33, 5, "#d9dbd6")
+    box(s, m, -2.5, -2.5, 2.5, 2.5, "#ffd9a8", C_WARN, 1.8)
     # gear
     g = []
     for i in range(48):
@@ -212,7 +212,7 @@ def inside():
     R, Lx = 900, 340
     call(s, m(19, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top posts."])
     call(s, m(6, 22.5), R, 260, "Shift register (74HC595)", ["21 x 20 mm piece of perfboard,", "on the shelf of the light box."])
-    call(s, m(2.5, 5), R, 350, "LED (WS2812B)", ["One pixel cut from a 60/m strip,", "stuck to the sloped face, y +4.5."])
+    call(s, m(2.5, 1.2), R, 350, "LED (WS2812B)", ["One pixel from a 60/m strip, in the", "exact centre. Or two, see the guide."])
     call(s, m(7.2, -2), R, 440, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")
     call(s, m(10, -20), R, 530, "Motor (28BYJ-48)", ["Lower half, shaft at the bottom left,", "blue lead block at the top right."])
     call(s, m(12.382, -29.781), R, 625, "Motor screw", ["Lower right post."])
@@ -220,7 +220,7 @@ def inside():
     call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
     call(s, m(-15.5, 15), Lx, 270, "Driver board (ULN2003)", ["On the case floor, behind the light box.", "Motor socket towards the top."], "l")
     call(s, m(-15, 5), Lx, 370, "Driver screws", ["Two, lower edge. The top edge", "slides under a ledge."], "l")
-    call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Low head,", "2.4 mm or less: the light box", "passes just in front of it."], "l")
+    call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Head at most", "5.5 mm wide: the light box passes", "right beside it."], "l")
     call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
     call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")
     s.text(620, 870, "52 mm wide, 77 mm tall. The cable opening (18 x 13 mm) is in the back wall, behind the LED.", "s", "middle")
@@ -248,14 +248,14 @@ def side():
     box(s, m, -9.9, 13, -2.6, 23, C_SW)
     box(s, m, -9.9, 5, -5.4, 8, "#d84a3a")
     # light box
-    poly(s, m, [(1.43, 34.4), (2.7, 34.4), (2.7, 11.9), (13.4, 11.9), (13.4, 10.8), (7.3, 10.8),
-                (-1.4, 2.1), (5.6, 0.3), (13.2, -10.6), (13.4, -12), (11.7, -12), (4.6, -1.0),
-                (-3.2, 1.0), (1.43, 5.7)], C_WHITE, sw=1.8)
+    poly(s, m, [(1.5, 34.5), (2.7, 34.5), (2.7, 12), (13.4, 12), (13.4, 10.8), (4.6, 10.8),
+                (4.6, -10.8), (13.4, -10.8), (13.4, -12), (3.4, -12), (3.4, 10.8), (1.5, 10.8)], C_WHITE, sw=1.8)
     box(s, m, 4.65, 12.6, 6.25, 32.6, C_LOGIC)
     box(s, m, 6.25, 19.3, 9.9, 25.7, C_SW)
-    poly(s, m, [(3.0, 6.0), (6.3, 9.3), (6.7, 8.9), (3.4, 5.6)], "#ffd9a8", C_WARN, 1.6)
+    box(s, m, 4.6, -5, 4.95, 5, "#d9dbd6", sw=1)
+    box(s, m, 4.9, -2.5, 6.5, 2.5, "#ffd9a8", C_WARN, 1.6)
     for tx, ty in ((13.6, 9.6), (13.6, 0), (13.6, -9.6)):
-        s.path([m(5.2, 6.8), m(tx, ty)], "#e89b3c", 1.3, dash="6 4")
+        s.path([m(6.5, 0), m(tx, ty)], "#e89b3c", 1.3, dash="6 4")
     # strip and cover
     box(s, m, 13.95, -44, 14.35, 43.5, "#ffffff", C_EDGE, 1.1)
     box(s, m, 14.35, -44, 16.9, 43.5, C_BLACK)
@@ -273,7 +273,7 @@ def side():
     call(s, m(-6, 21), Lx, 250, "Driver chip", [], "l")
     call(s, m(5.4, 30), Lx, 150, "Shift register board", ["In front of the light box shelf."], "l")
     call(s, m(-10.7, 26), Lx, 200, "Driver board", [], "l")
-    call(s, m(4.6, 7.4), Lx, 330, "LED", ["Tilted 45 degrees at the digit, so its", "light reaches down over the motor."], "l")
+    call(s, m(5.7, 1.2), Lx, 330, "LED", ["In the centre of the light box,", "right behind the digit."], "l")
     call(s, m(-17.5, 5.5), Lx, 430, "Cable opening", ["Right through the back wall."], "l")
     call(s, m(-6, -17), Lx, 560, "Motor", ["Ears screw straight to the posts,", "no washers."], "l")
     s.text(590, 880, "Case depth 36.25 mm, plus the 3 mm cover.", "s", "middle")

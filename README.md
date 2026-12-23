@@ -153,7 +153,7 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | 4 | 28BYJ-48 stepper, 5 V | The usual blue geared unipolar motor |
 | 4 | ULN2003 driver board | The board these motors are normally sold with |
 | 4 | 74HC595 shift register | DIP-16. See each guide for the supply voltage |
-| 4 | WS2812B LED | v2: four single pixels cut from a 60 LEDs/m strip |
+| 4 | WS2812B LED | v2: single pixels cut from a 60 LEDs/m strip, one per digit. Eight for a more even light, [see the guide](Docs/assembly.md#5-fit-the-case-in-this-order) |
 | **4** | **Microswitch** | **Homing. v2: 12.8 × 5.8 × 6.5 mm lever type. Missing from the original parts list** |
 | **2** | **Momentary pushbutton** | **Mode and DST. Missing from the original list** |
 | 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A |
