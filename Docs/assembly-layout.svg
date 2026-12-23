@@ -125,8 +125,8 @@
 <rect x="980.0" y="680.0" width="460.0" height="60.0" rx="5" fill="#ffffff" stroke="#44515e" stroke-width="1.5"/>
 <text x="994.0" y="705.0" text-anchor="start" class="t">2× pushbutton</text>
 <text x="994.0" y="724.0" text-anchor="start" class="s" fill="#707a86">SW1 mode, SW2 held at power-on for summer time</text>
-<text x="960.0" y="798.0" text-anchor="start" class="s">Each body's motor and LED wiring leaves through the full-width slot along the bottom</text>
-<text x="960.0" y="816.0" text-anchor="start" class="s">of its back wall.  The circuit itself is in Docs/v1-wiring-diagram.svg and</text>
+<text x="960.0" y="798.0" text-anchor="start" class="s">The case has no cable exit as published: open the 0.4 mm skin behind the rear</text>
+<text x="960.0" y="816.0" text-anchor="start" class="s">pocket to get the wiring out.  The circuit itself is in Docs/v1-wiring-diagram.svg and</text>
 <text x="960.0" y="834.0" text-anchor="start" class="s">Docs/v2-wiring-diagram.svg — this drawing only says where the parts sit.</text>
 <text x="40.0" y="850.0" text-anchor="start" class="s">Four bodies side by side come to 208 mm wide.  Gang them with connectorLarge.stl through the side-wall slots, then screw the lot to a backing board.</text>
 </svg>

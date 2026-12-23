@@ -59,14 +59,20 @@ Each of the four digit positions is an independent axis:
 The strips move slowly and deliberately — that is the point of the design. A change
 from `19:59` to `20:00` moves three strips a long way and takes well over a minute.
 
-### The step maths checks out
+### The step maths, and why it is slightly out
 
 The firmware moves **2240 half-steps per digit**. A 28BYJ-48 is 4096 half-steps per
-output revolution, so that is **0.547 of a turn**. At the printed gear's ~20.5 mm
-pitch diameter that is **≈ 35 mm of travel** — exactly the digit pitch on the strip.
+output revolution, so that is **0.547 of a turn**. The pinion has 12 teeth at a
+measured rack pitch of 4.606 mm, so one turn is **55.27 mm** of strip and 2240
+half-steps is **30.23 mm**.
 
-Worth knowing, because it means `HALFSTEPS_PER_DIGIT` is not a number someone tuned
-by eye: if you rescale the gear or the strip, it has to change with them.
+The digit pitch on the strip is exactly **30.00 mm**. So each digit overshoots by
+about **0.23 mm**, which accumulates to roughly **2 mm between digit 0 and digit 9**
+— enough to see as the lower digits sitting high in the window.
+
+About **2222** would be the right figure, but the two halves of the strip do not
+quite agree with each other, so it is worth measuring your own. The
+[assembly guide](Docs/assembly.md#a-note-on-the-step-count) has the numbers.
 
 ---
 
@@ -101,11 +107,12 @@ check the gear turns freely in the rack before assembly. The strips are long and
 thin; print them flat and watch for warping.
 
 > [!IMPORTANT]
-> Build **one** axis and check the pinion meshes with the rack before you print
-> the other three. On the files as published it does not — the two motor holes
-> in `Body.stl` put the shaft about 5.7 mm too far from the rack. The
-> [assembly guide](Docs/assembly.md#the-one-thing-that-does-not-add-up) has the
-> measurements and the fix.
+> Build **one** axis and run it before you print the other three. The mechanism
+> itself is sound — the pinion meshes with the rack to 0.27 mm — but four things
+> need fixing as you build: the motor shaft barely reaches into the pinion, the
+> back of the case is closed, the front plate lands straight onto the strip, and
+> there is nowhere to mount the homing switch. The assembly guide collects them
+> under [Before you print four of anything](Docs/assembly.md#before-you-print-four-of-anything).
 
 ### The backing
 
@@ -127,7 +134,7 @@ Full step-by-step build, with drawings: **[Docs/assembly.md](Docs/assembly.md)**
 | | |
 |---|---|
 | **[One digit axis, back to front](Docs/assembly-stack.svg)** | What goes where through the depth of one case |
-| **[Inside one Body](Docs/assembly-body-map.svg)** | Every hole, post and slot, dimensioned |
+| **[Inside one Body](Docs/assembly-body-map.svg)** | Every hole, post and channel, dimensioned |
 | **[The whole clock](Docs/assembly-layout.svg)** | All four axes to scale, and where the electronics mount |
 
 ![One digit axis, back to front](Docs/assembly-stack.svg)
@@ -135,16 +142,16 @@ Full step-by-step build, with drawings: **[Docs/assembly.md](Docs/assembly.md)**
 The short version:
 
 1. Splice each pair of strip halves with `PlateConnector.stl` and clamp them flat.
-2. Stand the motor's can on the back wall of the case and bolt its ears down
-   through the two ⌀5 holes — they finish 19 mm clear, so each screw needs a
-   19 mm spacer.
+2. Bolt the motor to the **two ⌀6 posts inside the case** — not to the ⌀5 holes
+   in the back wall. The posts are 35.2 mm apart on a 45° line, which is what puts
+   the shaft where the pinion needs it. Put **2 mm of washer under each ear**.
 3. Press the pinion onto the shaft flats until it lines up with the rack rib.
 4. Drop the strip in, rack rib inwards and to the left, digit 0 at the top.
 5. **Turn the shaft by hand and check the pinion drives the strip** before you
    build the other three.
 6. Screw the front plate on with four M2.5 self-tappers.
-7. Microswitch on the post at the top of the case, WS2812B on the post behind
-   the window.
+7. Improvise mounts for the microswitch and the WS2812B — the case provides
+   none. Do it before you close the box up.
 8. Gang the four cases with `connectorLarge.stl` through the side-wall slots.
 
 ---

@@ -126,7 +126,7 @@ def swatch_key(s, x, y, items, title="KEY"):
 
 # ===================================================================== 1 ===
 def stack():
-    W, H = 1480, 990
+    W, H = 1500, 1000
     s = Svg(W, H, "One digit axis \u2014 what goes where, back to front",
             "Exploded along the depth axis.  Heights are to scale, the gaps "
             "between parts are not.  Z is measured from the model origin.")
@@ -137,7 +137,7 @@ def stack():
         return CY - v * SY
 
     cols = [140, 330, 530, 700, 870, 1070, 1280]
-    names = ["Body", "standoff", "motor", "pinion", "strip", "front plate",
+    names = ["Body", "washers", "motor", "pinion", "strip", "front plate",
              "screws"]
 
     def head(x, t, sub):
@@ -158,32 +158,35 @@ def stack():
     head(x, "Body.stl", "52 \u00d7 77 \u00d7 36, 3 mm walls")
     s.text(x, my(4), "open", "s", "middle", C_NOTE)
     s.text(x, my(0), "front", "s", "middle", C_NOTE)
-    note(x, ["An open-fronted shell.", "Print it mouth-up,", "no supports."])
+    note(x, ["An open-fronted shell with", "two motor posts moulded in.",
+             "Print it mouth-up,", "no supports."])
     s.dim_v(my(38.5), my(-38.5), x - 52, "77")
 
-    # 2 standoffs ------------------------------------------------------------
+    # 2 washers --------------------------------------------------------------
     x = cols[1]
     for yv in (26, 8):
-        s.rect(x - 32, my(yv) - 7, 64, 14, "#dfe6ec", C_EDGE, 1.5, rx=3)
-        s.path([(x - 50, my(yv)), (x + 44, my(yv))], C_EDGE, 1.4)
-    head(x, "2\u00d7 M4\u00d730 + 19 mm spacer", "or a printed pillar")
-    note(x, ["The ears finish 19 mm", "clear of the back wall.",
-             "Something has to bridge", "that gap."])
+        s.rect(x - 26, my(yv) - 5, 52, 10, "#dfe6ec", C_EDGE, 1.5, rx=2)
+        s.circle(x, my(yv), 4, "#ffffff", C_EDGE, 1.3)
+    head(x, "2\u00d7 M3 washer, 2 mm", "or a 2 mm printed shim")
+    note(x, ["The posts are 1.0 mm too", "short for the shaft to fill",
+             "the pinion. 2 mm of washer", "under each ear fixes it."],
+         C_WARN)
 
     # 3 motor ----------------------------------------------------------------
     x = cols[2]
-    s.rect(x - 48, my(28), 96, 28 * SY, "#f7e3c6", C_MOTOR, 2, rx=4)
-    s.rect(x + 48, my(26), 20, 4 * SY, "#f7e3c6", C_MOTOR, 1.6, rx=2)
-    s.rect(x - 56, my(18.5), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
-    s.rect(x - 56, my(-2.5), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
-    head(x, "28BYJ-48", "can \u230028 \u00d7 19 deep")
-    s.text(x, my(12), "the can bottoms out", "s", "middle", C_MOTOR)
-    s.text(x, my(8), "on the back wall", "s", "middle", C_MOTOR)
-    s.text(x + 72, my(24), "shaft", "s", "start", C_MOTOR)
-    s.text(x - 60, my(8), "ears,", "s", "end", C_NOTE)
-    s.text(x - 60, my(4), "35 apart", "s", "end", C_NOTE)
-    note(x, ["Wires leave the bottom", "of the can and exit",
-             "through the rear opening."], C_MOTOR)
+    s.rect(x - 48, my(31.4), 96, 28 * SY, "#f7e3c6", C_MOTOR, 2, rx=4)
+    s.rect(x - 56, my(21), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
+    s.rect(x - 56, my(0), 8, 3 * SY, "#f7e3c6", C_MOTOR, 1.4)
+    s.rect(x + 48, my(20), 22, 4 * SY, "#f7e3c6", C_MOTOR, 1.6, rx=2)
+    head(x, "28BYJ-48", "can \u230028, 17 deep behind the ears")
+    s.text(x, my(-3.5), "hangs 0.8 mm clear", "s", "middle", C_MOTOR)
+    s.text(x, my(-7.5), "of the cavity floor", "s", "middle", C_MOTOR)
+    s.text(x + 74, my(22), "shaft", "s", "start", C_MOTOR)
+    s.text(x - 60, my(11), "ears, 35 apart,", "s", "end", C_NOTE)
+    s.text(x - 60, my(7), "at 45\u00b0 to the case", "s", "end", C_NOTE)
+    note(x, ["Bolts to the two posts, not", "to the back wall. Wires leave",
+             "the side of the can and exit", "through the rear pocket."],
+         C_MOTOR)
 
     # 4 pinion ---------------------------------------------------------------
     x = cols[3]
@@ -193,7 +196,7 @@ def stack():
         s.path([(x - 9, yy), (x - 15, yy)], C_GEAR, 1.4)
     head(x, "Gear.stl", "12 teeth, \u230020.56")
     note(x, ["Double-D bore: 5 mm on", "the round, 3 across the",
-             "flats. Push it on until", "it lines up with the rack."], C_GEAR)
+             "flats. Press it fully home", "against the shaft boss."], C_GEAR)
 
     # 5 strip ----------------------------------------------------------------
     x = cols[4]
@@ -213,10 +216,11 @@ def stack():
     # 6 front plate ----------------------------------------------------------
     x = cols[5]
     s.rect(x - 8, my(38.5), 16, 77 * SY, C_PLA, C_EDGE, 2)
-    s.rect(x - 8, my(23.3), 16, 46.6 * SY, "#ffffff", C_EDGE, 1.2, dash="4 3")
+    s.rect(x - 8, my(24.59), 16, 49.18 * SY, "#ffffff", C_EDGE, 1.2, dash="4 3")
     head(x, "plateHolder.stl", "or Bracket2.stl, 3 mm")
-    note(x, ["Its 40 \u00d7 46.6 window shows", "the digit; the 6 mm rails",
-             "either side trap the strip", "against the body."])
+    note(x, ["Window 33.1 wide. It lands",
+             "0.01 mm onto the strip, so", "expect to sand the rails or",
+             "the strip's front face."])
 
     # 7 screws ---------------------------------------------------------------
     x = cols[6]
@@ -238,28 +242,36 @@ def stack():
            "cap", "middle", C_NOTE)
 
     # depth ruler ------------------------------------------------------------
-    ry = 880
-    s.text(40, 762, "WHERE EACH PART ENDS UP IN DEPTH \u2014 Z in mm, "
+    ry = 890
+    s.text(40, 752, "WHERE EACH PART ENDS UP IN DEPTH \u2014 Z in mm, "
                     "from the model origin", "cap")
     x0, x1 = 90, 1400
     lo, hi = -21, 22
     def mz(v):
         return x0 + (v - lo) / (hi - lo) * (x1 - x0)
 
-    s.rect(mz(-19.05), ry - 92, mz(-16) - mz(-19.05), 26, C_PLA, C_EDGE, 1.4)
-    s.text(mz(-17.5), ry - 99, "back wall", "d", "middle")
-    s.rect(mz(-16), ry - 92, mz(3) - mz(-16), 26, "#f7e3c6", C_MOTOR, 1.4)
-    s.text((mz(-16) + mz(3)) / 2, ry - 75, "motor can, 19 deep", "d", "middle")
-    s.rect(mz(10.81), ry - 92, mz(13.82) - mz(10.81), 26, "#d8efe9", C_GEAR, 1.4)
-    s.text(mz(12.3), ry - 99, "pinion", "d", "middle")
-    s.rect(mz(10.94), ry - 58, mz(16.9) - mz(10.94), 26, "#d7e6f2", C_STRIP, 1.4)
-    s.text((mz(10.94) + mz(16.9)) / 2, ry - 41, "strip, 5.95", "d", "middle")
-    s.rect(mz(16.89), ry - 92, mz(19.89) - mz(16.89), 26, C_PLA, C_EDGE, 1.4)
-    s.text(mz(18.4), ry - 99, "plate", "d", "middle")
+    s.rect(mz(-19.05), ry - 96, mz(-18.65) - mz(-19.05), 24, C_WARN, C_WARN, 1)
+    s.text(mz(-18.85), ry - 103, "0.4 skin", "d", "middle", C_WARN)
+    s.rect(mz(-18.65), ry - 96, mz(-16.03) - mz(-18.65), 24,
+           "#ffffff", C_NOTE, 1.3, dash="3 3")
+    s.rect(mz(-16.03), ry - 96, mz(1.73) - mz(-16.03), 24, C_PLA, C_EDGE, 1.1,
+           dash="3 3")
+    s.text((mz(-16.03) + mz(1.73)) / 2, ry - 103, "posts, 17.8 tall",
+           "d", "middle")
+    s.rect(mz(-15.27), ry - 68, mz(1.73) - mz(-15.27), 24, "#f7e3c6",
+           C_MOTOR, 1.4)
+    s.text((mz(-15.27) + mz(1.73)) / 2, ry - 51, "motor can, 17 deep",
+           "d", "middle")
+    s.rect(mz(10.81), ry - 96, mz(13.82) - mz(10.81), 24, "#d8efe9", C_GEAR, 1.4)
+    s.text(mz(12.3), ry - 103, "pinion", "d", "middle")
+    s.rect(mz(10.94), ry - 68, mz(16.9) - mz(10.94), 24, "#d7e6f2", C_STRIP, 1.4)
+    s.text((mz(10.94) + mz(16.9)) / 2, ry - 51, "strip, 5.95", "d", "middle")
+    s.rect(mz(16.89), ry - 96, mz(19.89) - mz(16.89), 24, C_PLA, C_EDGE, 1.4)
+    s.text(mz(18.4), ry - 103, "plate", "d", "middle")
 
     s.path([(x0, ry), (x1, ry)], C_EDGE, 1.6)
-    for v, t in [(-19.05, "back face"), (-16.0, "inside of back wall"),
-                 (3.0, "motor front face"), (10.81, "pinion back"),
+    for v, t in [(-19.05, "back face"), (-16.03, "cavity floor"),
+                 (1.73, "post tops"), (10.81, "pinion back"),
                  (13.82, "pinion front"), (16.90, "strip front"),
                  (19.89, "plate face")]:
         s.path([(mz(v), ry - 7), (mz(v), ry + 7)], C_EDGE, 1.4)
@@ -267,14 +279,18 @@ def stack():
         s.text(mz(v), ry + 22, t, "d", "middle")
 
     s.text(40, 958, "The pinion has to sit in the same 3 mm band as the rack "
-                    "rib, Z 10.9 to 13.9.  That is what fixes how far the "
-                    "motor stands off the back wall.", "s")
+                    "rib, Z 10.8 to 13.8.  Bolted straight onto the posts a "
+                    "28BYJ-48 shaft tip reaches only Z 11.7, so just 0.9 mm "
+                    "of the 3 mm pinion", "s")
+    s.text(40, 974, "is on the shaft.  Two millimetres of washer under each "
+                    "ear takes that to 2.9 mm and still stops 0.2 mm short of "
+                    "the strip.  2.2 mm is the most that will fit.", "s")
     s.save("assembly-stack.svg")
 
 
 # ===================================================================== 2 ===
 def body_map():
-    W, H = 1340, 960
+    W, H = 1340, 1000
     s = Svg(W, H, "Inside one Body \u2014 looking into the open front",
             "Coordinates in mm from the centre of the body.  Measured from "
             "Body.stl, Gear.stl, Plate1.stl and plateHolder.stl.")
@@ -297,26 +313,36 @@ def body_map():
 
     # body
     s.rect(P(-26, 38.5)[0], P(-26, 38.5)[1], 52 * S, 77 * S, "none", C_EDGE, 2.4, rx=5)
-    s.rect(P(-23, 35.5)[0], P(-23, 35.5)[1], 46 * S, 71 * S, "none", C_EDGE, 1.6)
+    s.rect(P(-22.52, 35.5)[0], P(-22.52, 35.5)[1], 45.04 * S, 71 * S,
+           "none", C_EDGE, 1.6)
 
-    # rear opening + cable slot
+    # rear pocket + cable slot
     o = P(-21.49, 1.33)
-    s.rect(o[0], o[1], 42.97 * S, 24.33 * S, "#ffffff", C_NOTE, 1.4, dash="5 4")
-    s.text(P(0, -10.8)[0], P(0, -10.8)[1] + 4, "rear opening 43 \u00d7 24",
-           "d", "middle", C_NOTE)
-    bs = P(-26, -32.3)
-    s.rect(bs[0], bs[1], 52 * S, 7 * S, "#ffffff", C_NOTE, 1.4, dash="5 4")
-    s.text(P(0, -35.8)[0], P(0, -35.8)[1] + 4, "cable slot", "d", "middle", C_NOTE)
+    s.rect(o[0], o[1], 42.97 * S, 24.33 * S, "#fdf2f3", C_WARN, 1.4, dash="5 4")
+    s.text(P(0, -8.0)[0], P(0, -8.0)[1], "rear pocket 43 \u00d7 24",
+           "d", "middle", C_WARN)
+    s.text(P(0, -12.0)[0], P(0, -12.0)[1], "does NOT go through",
+           "d", "middle", C_WARN)
 
-    # motor ghost
-    c = P(0, 14)
-    s.circle(c[0], c[1], 14 * S, "none", C_MOTOR, 1.5, dash="6 4")
-    for ex in (-17.5, 17.5):
-        e = P(ex, 17)
-        s.circle(e[0], e[1], 3.5 * S, "none", C_MOTOR, 1.3, dash="5 4")
-        s.circle(e[0], e[1], 2.5 * S, "#f7e3c6", C_EDGE, 1.8)
-    s.text(P(0, 30.5)[0], P(0, 30.5)[1], "28BYJ-48 can \u230028",
-           "d", "middle", C_MOTOR)
+    # key channels, right across the body and out through both side walls
+    for sy in (28, -28):
+        q = P(-26, sy + 3.5)
+        s.rect(q[0], q[1], 52 * S, 7 * S, "#ffffff", C_EDGE, 1.5, dash="3 3")
+        lx = 2.0 if sy > 0 else -20.5
+        s.text(P(lx, sy)[0], P(0, sy)[1] + 4, "key channel, 7 wide",
+               "d", "start", C_EDGE)
+
+    # motor, bolted to the posts at 45 degrees
+    POSTS = ((12.419, 4.957), (-12.474, 29.851))
+    c = P(0.01, 17.43)
+    s.circle(c[0], c[1], 14 * S, "#fdf1e1", C_MOTOR, 1.6, dash="6 4")
+    s.path([P(*POSTS[0]), P(*POSTS[1])], C_MOTOR, 1.4, dash="5 4")
+    s.path([(P(14.0, 17.43)[0], P(0, 17.43)[1]), (515, P(0, 17.43)[1])],
+           C_MOTOR, 1.1, dash="3 3")
+    s.text(522, P(0, 17.43)[1] - 4, "28BYJ-48 can \u230028",
+           "d", "start", C_MOTOR)
+    s.text(522, P(0, 17.43)[1] + 12,
+           "2.6 mm in front of the key channels", "d", "start", C_MOTOR)
 
     # front plate bores
     for sx in (-24.231, 24.231):
@@ -324,60 +350,53 @@ def body_map():
             p = P(sx, sy)
             s.circle(p[0], p[1], 1 * S, "#ffffff", C_EDGE, 1.6)
 
-    # posts
-    for px, py in ((-12.474, 29.851), (12.419, 4.957)):
+    # back-wall through holes
+    for hx in (-17.5, 17.5):
+        p = P(hx, 17.0)
+        s.circle(p[0], p[1], 2.5 * S, "#ffffff", C_NOTE, 1.6, dash="4 3")
+
+    # motor posts
+    for px, py in POSTS:
         p = P(px, py)
-        s.circle(p[0], p[1], 3 * S, "#efe4fa", C_ELEC, 1.8)
-        s.circle(p[0], p[1], 1 * S, "#ffffff", C_ELEC, 1.4)
+        s.circle(p[0], p[1], 3 * S, "#f7e3c6", C_MOTOR, 2.0)
+        s.circle(p[0], p[1], 1 * S, "#ffffff", C_MOTOR, 1.4)
 
-    # key slots
-    for sx in (-24.5, 24.5):
-        for sy in (28, -28):
-            p = P(sx, sy)
-            s.rect(p[0] - 1.5 * S, p[1] - 3.5 * S, 3 * S, 7 * S,
-                   "#ffffff", C_EDGE, 1.5, dash="3 3")
 
-    # pinion, both positions
+    # pinion, in mesh
     g = P(-5.649, 11.776)
     s.circle(g[0], g[1], 10.281 * S, "#d8efe9", C_GEAR, 2.2)
     s.circle(g[0], g[1], 8.81 * S, "none", C_GEAR, 1.1, dash="4 3")
     s.circle(g[0], g[1], 2.5 * S, "#ffffff", C_GEAR, 1.6)
-    w = P(0, 25)
-    s.circle(w[0], w[1], 10.281 * S, "none", C_WARN, 2, dash="7 5")
-    s.circle(w[0], w[1], 2.5 * S, "none", C_WARN, 1.4)
 
     # balloons
     KX = 700
     tags = [
-        (-17.5, 17.0, C_MOTOR,
-         ["2\u00d7 \u23005.0 holes in the back wall at x = \u00b117.5, "
-          "y = +17.0 \u2014",
-          "35.0 apart, which is the 28BYJ-48 ear spacing."]),
+        (12.419, 4.957, C_MOTOR,
+         ["\u23006 posts with \u23002 pilot holes, at +12.42, +4.96 and",
+          "\u221212.47, +29.85.  35.2 apart \u2014 the 28BYJ-48 ear pitch."]),
+        (-12.474, 29.851, C_MOTOR,
+         ["The ear line runs at 45\u00b0, so the motor sits turned,",
+          "not square to the case.  Tops at Z +1.73."]),
+        (-5.649, 11.776, C_GEAR,
+         ["The shaft lands at \u22125.68, +11.75.  Gear.stl's centre is",
+          "\u22125.65, +11.78 \u2014 0.04 mm out, and in mesh by 0.27 mm."]),
+        (-17.5, 17.0, C_NOTE,
+         ["2\u00d7 \u23005.0 right through the back wall, 35.0 apart.",
+          "Not the motor mount \u2014 they take mounting screws."]),
         (-24.231, 29.915, C_EDGE,
          ["4\u00d7 \u23002.0, 4 mm deep, at \u00b124.23, \u00b129.92.",
           "The front plate screws into these."]),
-        (-12.474, 29.851, C_ELEC,
-         ["\u23006 post with a \u23002 pilot hole at \u221212.47, +29.85.",
-          "Put the homing microswitch here."]),
-        (0, 25.0, C_WARN,
-         ["Where the shaft lands if you bolt the motor flat through the",
-          "two holes: x = 0.  Its tooth tips stop at x = \u221210.28."]),
-        (-5.649, 11.776, C_GEAR,
-         ["Where Gear.stl sits in the model: centre x = \u22125.65.  That "
-          "is the",
-          "only place a \u230020.56 pinion can reach the rack."]),
-        (12.419, 4.957, C_ELEC,
-         ["\u23006 post with a \u23002 pilot hole at +12.42, +4.96.",
-          "Put the WS2812B here, facing forward."]),
+        (-10.0, -10.8, C_WARN,
+         ["The rear pocket stops 0.40 mm short of the outside.",
+          "Cut or drill it open or the wiring has no way out."]),
         (-24.5, -28.0, C_EDGE,
-         ["7 \u00d7 5 slot through each side wall, four per body, at "
-          "y = \u00b128",
-          "and hard against the back.  The connector keys live here."]),
+         ["Two 7 \u00d7 5 channels at y = \u00b128 run the full width and "
+          "open",
+          "through both side walls.  The connector keys live here."]),
         (-16.5, -24.0, C_STRIP,
          ["Rack rib: 6.5 wide, 3 proud of the back of the strip, tips at",
-          "x = \u221213.23.  Pitch 4.61 mm, 12 teeth per turn of the pinion."]),
+          "x = \u221213.23.  Pitch 4.60 mm, 12 teeth per turn of the pinion."]),
     ]
-    KX = 700
     for i, (px, py, col, lines) in enumerate(tags, 1):
         by = 186 + (i - 1) * 64
         p = P(px, py)
@@ -389,27 +408,26 @@ def body_map():
         for j, ln in enumerate(lines):
             s.text(KX + 34, by - 4 + j * 16, ln, "s")
 
-    # the gap, as its own note
-    s.rect(KX, 700, 600, 150, "#fdf2f3", C_WARN, 1.7, rx=6)
-    s.text(KX + 18, 726, "CHECK THIS BEFORE YOU PRINT FOUR OF THEM",
-           "cap", color=C_WARN)
+    # what the case does not give you
+    s.rect(KX, 700, 600, 132, "#fdf2f3", C_WARN, 1.7, rx=6)
+    s.text(KX + 18, 726, "WHAT THE CASE DOES NOT GIVE YOU", "cap",
+           color=C_WARN)
     for i, ln in enumerate([
-        "Tags 4 and 5 are 5.65 mm apart.  Bolt a 28BYJ-48 flat through the two "
-        "\u23005 holes and its",
-        "pinion stops 2.95 mm short of the rack: 13.23 \u2212 10.28.  Build one "
-        "axis and turn the shaft",
-        "by hand before you commit.  If it does not bite, move the motor about "
-        "6 mm towards the",
-        "rack and fix it there \u2014 see Docs/assembly.md.",
+        "There is no boss, clip or pocket anywhere inside for the homing",
+        "microswitch, the WS2812B or the cabling \u2014 the two motor posts "
+        "are the only",
+        "features in the cavity.  Plan on gluing the switch to a side wall "
+        "where the",
+        "end of the strip will trip it, and the pixel behind the window.",
     ]):
         s.text(KX + 18, 750 + i * 17, ln, "s")
 
-    swatch_key_h(s, 60, 912, [
+    swatch_key_h(s, 60, 952, [
         (C_PLA, "printed part"),
-        ("#f7e3c6", "28BYJ-48, ghosted in"),
+        ("#f7e3c6", "28BYJ-48 and its posts"),
         ("#d8efe9", "pinion"),
         ("#cfe2f0", "rack rib on the strip"),
-        ("#efe4fa", "post for an electronic part"),
+        ("#fdf2f3", "needs work before it fits"),
     ])
     s.save("assembly-body-map.svg")
 
@@ -507,10 +525,10 @@ def layout():
         s.text(bx + 34, yy + 25, t, "t")
         s.text(bx + 34, yy + 44, sub, "s", color=C_NOTE)
 
-    s.text(bx, by + 648, "Each body's motor and LED wiring leaves through the "
-                         "full-width slot along the bottom", "s")
-    s.text(bx, by + 666, "of its back wall.  The circuit itself is in "
-                         "Docs/v1-wiring-diagram.svg and", "s")
+    s.text(bx, by + 648, "The case has no cable exit as published: open the "
+                         "0.4 mm skin behind the rear", "s")
+    s.text(bx, by + 666, "pocket to get the wiring out.  The circuit itself "
+                         "is in Docs/v1-wiring-diagram.svg and", "s")
     s.text(bx, by + 684, "Docs/v2-wiring-diagram.svg \u2014 this drawing only "
                          "says where the parts sit.", "s")
 
