@@ -14,6 +14,11 @@ Four things do need attention before you build four of them, and they are
 collected in [Before you print four of anything](#before-you-print-four-of-anything).
 None is serious. Three are a minute's work with a knife and a washer.
 
+Everything still unresolved — where the homing switch goes, where the pixel
+goes, where the electronics live, and why the digit does not sit in the middle
+of the window — is in **[Open issues](open-issues.md)**. Read that before you
+wire anything.
+
 The clock is four identical axes. Each one is a box with a stepper in it, a
 toothed strip 350 mm long carrying the digits 0 to 9, and a plate on the front
 that holds the strip against the box and shows one digit through a window.
@@ -116,6 +121,15 @@ in.
 | `plateHolder.stl` **or** `Bracket2.stl` | 4 | 52 × 77 × 3 | Front plate — see below |
 | `connectorLarge.stl` | 6 | 32 × 6.5 × 4.5 | Key bridging two adjacent bodies |
 | `connectorSmall.stl` | 4 | 17 × 6.5 × 4.5 | Key for the four outermost slots |
+| `plateCover.stl` | 4 | 52 × 77 × 3 | Front plate, drawn for this guide — see below |
+| `diffuser.stl` | 4 | 45.3 × 34 × 2 | White light diffuser behind the strip |
+
+> [!NOTE]
+> `plateCover.stl` and `diffuser.stl` are **already in millimetres**. Every
+> other file in `Models/` is exported in metres and needs scaling by 1000 on
+> import. `plateCover` is the same geometry as `Bracket2.stl` to within 0.1 mm,
+> so print whichever you prefer; it exists because it is parametric and its
+> window height can be changed.
 
 `plateHolder` and `Bracket2` have the same footprint, the same four screw holes
 and the same **33.14 mm** window width. They differ in what happens above and
@@ -162,8 +176,14 @@ The pocket is 20 mm wide and about **2.68 mm** deep, so the 2 mm key sits
 > Press it right down to the bottom of the pocket.
 
 Check the joint with a straightedge across the back before the glue goes off.
-Digit 4 and digit 5 must end up **30.00 mm** apart, the same as every other
-pair, or every digit below the joint will be out.
+
+> [!NOTE]
+> Digit 4 and digit 5 are the pair that meet across the joint, and as the files
+> are drawn they land **30.25 mm** apart rather than the 30.00 mm that every
+> other pair uses. It is a quarter of a millimetre and you cannot take it out
+> without re-cutting the pocket, but it means digits 5 to 9 all sit 0.25 mm low
+> relative to 0 to 4. If you are chasing the last tenth, shim the joint rather
+> than adjusting the step count, which would move every digit.
 
 ---
 
@@ -282,6 +302,13 @@ There is nothing to mount them on. Plan the following before you close up:
 - **WS2812B** — behind the window, facing forward, so it lights the digit
   aperture. The window is 33.14 mm wide; centre the pixel on it.
 - **Wiring** — down into the rear pocket and out through the hole you cut.
+
+`diffuser.stl` sits at **Z 8.00 to 10.00**, spanning the cavity, and is
+retained by four bumps that interfere 0.13 mm a side. If yours prints loose, a
+dab of glue is the fix rather than a reprint. That leaves **24 mm** behind it
+for the pixel, which wants to be on the cavity floor at **(0, −11.55)** —
+centred under the digit, not under the window. [Open issues](open-issues.md)
+explains why those are not the same place.
 
 The circuit itself is not in this guide. See
 [`v1-wiring-diagram.svg`](v1-wiring-diagram.svg) for the Nano-and-GPS build and
@@ -416,7 +443,9 @@ the 28BYJ-48 come from the Kiatronics datasheet, not from a part in hand.
 | Maximum usable shim | **2.19** |
 | Digit pitch along the strip | 30.00 |
 | Digit height | 20.6 |
+| Digit order, top to bottom | 0 1 2 3 4 on `Plate1`, 5 6 7 8 9 on `Plate2` |
 | Digit 0 from the top end of the strip | 15.5 |
+| Digit spacing across the joint (4 to 5) | **30.25** |
 | Front plate window | **33.14** wide (39.14 over y 10–24) |
 | `Bracket2` window height | 49.18 |
 | Travel per motor revolution | 55.27 to 55.32 |

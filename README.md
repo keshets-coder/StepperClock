@@ -138,6 +138,9 @@ strip.
 ## Putting it together
 
 Full step-by-step build, with drawings: **[Docs/assembly.md](Docs/assembly.md)**.
+Everything still unresolved — the homing switch, the pixel, the electronics, and
+why the digit does not sit in the middle of the window — is in
+**[Docs/open-issues.md](Docs/open-issues.md)**.
 
 | | |
 |---|---|
