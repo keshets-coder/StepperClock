@@ -73,8 +73,8 @@ screw. Keep the inside white.
 | Part | Must fit |
 |---|---|
 | 28BYJ-48 motor, 5 V | |
-| ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. **Measure yours first**, they vary. The case has 0.4 mm of room on each side |
-| Lever microswitch | 12.8 x 5.8 x 6.5 mm body (D2F or KW10 style) |
+| ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. **Do not print the case yet if your board looks different from the drawing**, see [open issues](open-issues.md#still-open-mechanics). The case has 0.4 mm of room on each side |
+| Lever microswitch | 12.8 x 5.8 x 6.5 mm body (D2F or KW10 style). **If the lever ends in a curl, cut the curl off**, see [step 4](#4-solder-first-outside-the-case) |
 | One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | 74HC595, 100 nF capacitor | On a 21 x 20 mm piece of perfboard |
 | 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less**, and up to 7 mm high |
@@ -91,7 +91,7 @@ screw. Keep the inside white.
 | USB-C power supply, 5 V 3 A | |
 | ESP32-S2 board | 34.3 x 25.4 mm |
 | DS3231 module | 38 x 22 x 14 mm |
-| Perfboard | 50 x 70 mm |
+| Perfboard | 50 x 70 mm, for the level shifter, fuses and resistors in the [wiring guide](v2-esp32s2-rtc.md#parts) |
 | 1000 uF capacitor | 10 x 20 mm |
 | 2 push buttons | 7 mm thread |
 | 10 x M3 x 10 countersunk screws | Back panel. They cut their own thread |
@@ -128,13 +128,21 @@ use the stops never touch.
 
 It is much easier now than later.
 
+- **Switch lever:** some levers end in a curl that sticks out past the switch body. It
+  would hit the case and touch the strip. Cut it off level with the end of the body, and
+  file the edge smooth. The straight lever that is left may stand at most 4 mm above
+  the body, so bend it slightly inwards if needed.
 - **Switch:** one wire on *common* (C), one on *normally open* (NO). About 25 cm.
 - **LED:** 5V, GND and DIN on the side marked as input, DOUT on the other. Leave the
   wires long. They go through the holes in the light box before the LED is stuck
   down.
 - **Shift register:** solder the 74HC595 and its 100 nF capacitor to the small
-  perfboard, with wires for the driver, the supply and the chain. Do not use
+  perfboard, with wires for the driver, the supply and the two plugs. Do not use
   tall sockets or plugs here. There is little room in front of the chip.
+
+- **Plugs:** each digit gets two 6-pin plugs outside the case, so you can take it off
+  the box again. Test that yours fit through the 18 x 13 mm hole. Give plug A its
+  socket on the box side and plug B on the digit side, so they cannot be swapped.
 
 The [v2 wiring guide](v2-esp32s2-rtc.md) shows what connects to what.
 
@@ -177,7 +185,8 @@ they go. The pixels lie across the box.
 | Wires | In and out through the two middle holes | In at the upper left, out at the lower right, with a short jumper between the pixels |
 
 Start with one if you like. If the middle of the digit looks too bright, change to
-two. All four digits need the same number, and the firmware has to be told.
+two. All four digits need the same number. For two, set `PIXELS_PER_DIGIT = 2` in
+[`config.h`](../StepperClockESP32/config.h).
 
 Thread and solder the wires **before** you stick the pixel down: it has only
 0.2 mm of room at each end. Hold the shift register board with two small dabs of glue: nothing else keeps it on
@@ -248,7 +257,8 @@ joining keys are optional. If you use them, push them in while you put the cases
    ears with two M3 x 8 screws and nuts. Slide the insert into the bottom edge from
    behind.
 2. **Buttons.** Seen from the front, both are on the right of the bottom edge. The
-   inner one switches between time and temperature, the outer one sets summer time.
+   inner one switches between time and temperature, the outer one starts
+   the Wi-Fi setup.
 3. **Boards.** Lay each board on its four corner pads. Turn two clips over its edges
    and fix them with M2.5 x 6 screws. No metal may touch the boards.
 4. **Capacitor.** Lay it between its two ribs. Mind the polarity.
@@ -258,12 +268,12 @@ joining keys are optional. If you use them, push them in while you put the cases
 6. **Back panel.** Do this last, with ten M3 x 10 screws. Their heads must lie
    flush. The window in the panel belongs over the coin cell.
 
-The [v2 wiring guide](v2-esp32s2-rtc.md) shows the connections. It still shows a
-barrel jack for the 5 V supply. The USB-C socket takes its place.
+The [v2 wiring guide](v2-esp32s2-rtc.md) shows the connections. The level shifter,
+the fuses and the resistors go on the perfboard.
 
 > [!NOTE]
-> The USB-C socket on the box only brings in power. For new firmware or to set the
-> time you need the controller's own USB socket, with the back panel off. **Unplug
+> The USB-C socket on the box only brings in power. You set the time over Wi-Fi. Only new
+> firmware needs the controller's own USB socket, with the back panel off. **Unplug
 > the power first:** never connect both at once.
 
 ### Hang it on the wall

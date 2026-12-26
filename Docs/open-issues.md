@@ -27,9 +27,12 @@ See the [assembly guide](assembly.md) for all of these.
 
 1. **Nothing has been printed.** The fits come from the 3D model. Build one digit
    first.
-2. **Driver boards vary.** The holes assume 30 x 27 mm. Measure yours before
-   printing the case.
-3. **The switch heights are typical values.** Test by hand (step 6 of the guide).
+2. **The common green driver board does not fit the case yet.** Its outline is right
+   (35 x 32 mm), but on a photo its holes are about 29.3 x 26.5 mm apart, and its motor
+   socket and pins sit in other places than in the model. The posts and the light box
+   must be changed for it. **Do not print the case and the light box before that.**
+3. **The switch heights are typical values.** Levers with a curled tip are too long and
+   too high, so the curl must be cut off. Test by hand (step 6 of the guide).
 4. **One LED may show a bright middle.** A rough simulation gives a brightest spot
    3.7 times the dimmest with one LED, and 2.0 times with two, before the white
    layer evens it out. The light box takes both. Try one digit first.
@@ -40,42 +43,40 @@ See the [assembly guide](assembly.md) for all of these.
 7. **The wall mounting was only calculated,** with factors of 2.2 or more for a good
    print. A weakly printed box could break sooner, so keep to the print settings.
 
-## Still open: firmware (on hold)
+## Solved in the firmware
 
-The v2 firmware has **not** been changed to match the new mechanics. Before the
-first powered run:
+| Issue | Solution |
+|---|---|
+| Homing started too close to the switch | Goes up until the switch opens, and 1.5 mm further |
+| Offset went the wrong way | Goes 3.3 mm further down after the click |
+| 2211 half-steps per digit | 2208 |
+| Mode button lost the position during a move | The position is always tracked |
+| 100 seconds of pushing with a broken switch | Stops after 31 seconds |
+| One failed digit darkened the others | Only the failed digit lights red |
+| Always four LEDs | One or two per digit, set in `config.h` |
+| Unset time was not shown | Blue on all four digits. The web page also reports a missing clock module |
+| Time could only be set inside the closed box | Wi-Fi, or a phone without Wi-Fi |
 
-1. **Homing starts with too little margin.** The switch is pressed whenever `0` is
-   shown. The firmware then backs off a fixed 5.4 mm (400 half-steps). At `0` the
-   switch opens after about 3 to 6 mm, and from the end stop after up to 8 mm. So it
-   can still be pressed, and the wrong spot is taken as home. The firmware should
-   back off until the switch opens.
-2. **The offset goes the wrong way.** The switch now clicks 3.3 mm *before* digit
-   0, so the strip must move further **down** (about 243 half-steps). The
-   firmware moves up instead, so every digit would sit 4 to 7 mm too high.
-3. **Steps per digit** should be 2208, not 2211. The rack pitch is 4.6143 mm.
-4. **The mode button loses the position** when pressed while a strip is moving.
-5. **The homing time limit is too long.** With a broken switch the motor would push
-   against the end stop for up to 100 seconds before giving up.
-6. **One failed digit turns off the light** of the other three.
-7. **The number of LEDs is fixed at four.** With two LEDs per digit it must be eight.
-8. **A missing clock module is not shown.** The display just stays at `0000`.
-9. **The time can only be set over the controller's own USB socket,** which is inside
-   the closed box. Wi-Fi or the two buttons would avoid opening it.
+## Solved in the wiring
 
-The sketch compiles without errors for the LOLIN S2 Mini.
+| Issue | Solution |
+|---|---|
+| Motors could switch on at random during start-up | OE has its own pin and a 10 k resistor |
+| Diagram showed everything in one place | Blue box, digit case and the two plugs between them |
+| No fuse | One resettable fuse for each digit |
+| No protection when a computer is connected | Diode in front of the ESP32 |
+| LED data at 3.3 V | 4-channel level shifter module, with an extra 1 k resistor |
 
-## Still open: electronics
+## Still open: electronics and firmware
 
-1. **Motors can switch on at random during start-up,** because the shift
-   registers' output-enable pin is tied to ground. A pull-up resistor and one
-   ESP32 pin would keep them off until the firmware is ready.
-2. **The wiring diagram** still shows all parts in one place and a barrel jack. It
-   should show the USB-C socket, what sits in each case, and the cable to each digit
-   (about 10 wires) with its connector.
-3. **There is no fuse.** A resettable fuse after the USB socket and thicker wires for
-   5 V would limit the damage from a short circuit.
-4. Unused inputs of the 74AHCT125 should be tied to ground.
+1. **Nothing has run on real hardware.** The sketch compiles for the LOLIN S2 Mini, and
+   the movement code passes its test with a simulated strip. Wi-Fi, the web page on the
+   clock, and the real motors are untested.
+2. **The level shifter is slow for LED data.** The extra 1 k resistor should be enough
+   for a short cable. If the LEDs flicker, use a 74AHCT125.
+3. **The size of the plugs.** They must fit through the 18 x 13 mm hole. Measure first.
+4. **Motor direction.** If all strips go up while homing, change `MOTOR_REVERSED` in
+   `motion.h`.
 
 ## Corrections
 

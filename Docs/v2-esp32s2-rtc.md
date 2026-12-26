@@ -1,170 +1,209 @@
-# v2 — ESP32-S2 + DS3231
+# v2: ESP32-S2 + DS3231
 
-The version to build. Keeps time indoors, starts showing the time the moment it is
-switched on, needs six fewer resistors and one fewer sensor than
-[v1](v1-nano-gps.md).
+The version to build. It keeps time indoors, sets itself over Wi-Fi, and runs from
+its own clock module when there is no Wi-Fi.
 
 ![v2 wiring diagram](v2-wiring-diagram.svg)
 
-Firmware: [`../StepperClockESP32/StepperClockESP32.ino`](../StepperClockESP32/StepperClockESP32.ino).
+- Firmware: [`StepperClockESP32/`](../StepperClockESP32/). Settings are in
+  [`config.h`](../StepperClockESP32/config.h).
+- Mechanical assembly: [assembly.md](assembly.md)
+- What is still open: [open-issues.md](open-issues.md)
+
+> [!IMPORTANT]
+> The movement code was tested against a simulated strip, and the sketch compiles.
+> Neither the wiring nor the firmware has run on real hardware yet. Build **one**
+> digit first.
 
 ---
 
 ## Parts
 
-Everything in the [common BOM](../README.md#bill-of-materials), plus:
+**Once, for the blue box**
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | ESP32-S2 board | LOLIN S2 Mini assumed below; any S2 works |
-| 1 | DS3231 RTC module | ZS-042, the same board as in the WordClock |
-| 1 | LIR2032 cell | Or a CR2032 — **read the warning below** |
-| 1 | 74AHCT125 | 3.3 V → 5 V buffer for the LED data line |
+| 1 | LOLIN S2 Mini (ESP32-S2) | |
+| 1 | DS3231 module (ZS-042) with a CR2032 cell | **Read the [battery warning](#battery-warning) first** |
+| 1 | 3.3 V to 5 V level shifter, 4 channels | The small blue module with four "J1" transistors. A 74AHCT125 also works |
+| 1 | USB-C socket, power only | 5 V 3 A, with a 5.1 kΩ resistor on CC1 and on CC2 |
+| 4 | Resettable fuse, 0.5 A hold, about 1 A trip | One for each digit |
+| 1 | 1N5819 diode | Between +5 V and the ESP32 |
+| 1 | 1000 µF capacitor, 10 V or more | 470 µF if your supply switches off when you plug in |
+| 5 | 1 x 1 kΩ, 1 x 330 Ω, 3 x 100 Ω resistors | 0.25 W |
+| 2 | Push button | |
+| 1 | Perfboard, 50 x 70 mm | |
 
-Not needed in v2: the 6 × 10 kΩ pull-downs, the DS18B20, the 4.7 kΩ pull-up.
+**For each digit**
 
-## Pin map
-
-| GPIO | Connects to | Notes |
+| Qty | Part | Notes |
 |---|---|---|
-| IO3 | 74AHCT125 1A | LED data, buffered to 5 V |
-| IO5 | LS1 switch | Homing, digit 1 |
-| IO6 | LS2 switch | Homing, digit 2 |
-| IO7 | 74HC595 pin 14 (SER) | U1 only |
-| IO9 | 74HC595 pin 11 (SRCLK) | All four chips |
-| IO11 | 74HC595 pin 12 (RCLK) | All four chips |
-| IO12 | LS3 switch | Homing, digit 3 |
-| IO13 | LS4 switch | Homing, digit 4 |
-| IO16 | SW1 button | Toggles time / temperature |
-| IO18 | SW2 button | Held at boot → toggle DST |
-| IO33 | DS3231 SDA | |
-| IO35 | DS3231 SCL | |
+| 1 | 28BYJ-48 motor, 5 V, with its ULN2003 board | |
+| 1 | 74HC595 | |
+| 1 | 100 nF capacitor | Close to the 74HC595, from pin 16 to pin 8 |
+| 1 or 2 | WS2812B pixels | The same number in all four digits |
+| 1 | Lever microswitch | |
+| 2 | 6-pin plug with socket, JST-SM or similar | Must fit through the 18 x 13 mm hole in the case. Measure yours |
 
-Avoided deliberately: **IO0** (boot strapping / onboard button), **IO19/IO20** (USB
-D−/D+), **IO45/IO46** (strapping), **IO15** (onboard LED on the S2 Mini). On another
-S2 board, change the constants at the top of the sketch to suit.
+One 10 kΩ resistor for OE is enough for the whole clock. Fitting one in each digit
+does no harm.
 
-The shift register to motor mapping is in the
-[main README](../README.md#shift-register--motor-mapping).
+## Pins
 
-## Three things that are different because the ESP32 is 3.3 V
+| GPIO | Connects to |
+|---|---|
+| IO3 | Level shifter LV1, for the LED data |
+| IO5, IO6, IO12, IO13 | Homing switch of digit 1, 2, 3, 4 |
+| IO7 | 74HC595 pin 14 (SER), digit 1 only, through 100 Ω |
+| IO9 | 74HC595 pin 11 (SRCLK), all digits, through 100 Ω |
+| IO11 | 74HC595 pin 12 (RCLK), all digits, through 100 Ω |
+| IO14 | 74HC595 pin 13 (OE), all digits, with 10 kΩ to 3.3 V |
+| IO16 | MODE button |
+| IO18 | SETUP button |
+| IO33, IO35 | DS3231 SDA and SCL |
 
-**1. Power the 74HC595s from 3.3 V, not 5 V.** An HC-family input running at 5 V
-needs 0.7 × VCC = **3.5 V** to read a reliable HIGH. A 3.3 V output does not clear
-that, and the failure is intermittent rather than obvious. Running the chips at
-3.3 V solves it: their outputs are then 3.3 V, which still drives a ULN2003 input
-comfortably (about 0.7 mA of base current, good for well over the ~200 mA each
-motor phase draws).
+Do not use IO0 (boot), IO19 and IO20 (USB), or IO45 and IO46 (start-up settings).
 
-Take 3.3 V from the ESP32 board's own regulator — four HC595s and the RTC are a
-negligible load.
+Switches and buttons go from the pin straight to GND, without resistors.
 
-The alternative is **74HCT595 at 5 V**. HCT inputs are TTL-threshold (2.0 V), so
-3.3 V drives them properly. Same pinout, drop-in.
+## The level shifter
 
-**2. The WS2812B data line needs buffering.** A WS2812B running on 5 V wants about
-3.5 V on DIN. Driving it from 3.3 V works on some LEDs, in some weather, and not on
-others — it is the classic intermittent NeoPixel fault. The diagram uses one gate of
-a **74AHCT125** powered from 5 V: 3.3 V in, 5 V out. Tie 1OE to GND.
+| Module | Connects to |
+|---|---|
+| LV | 3.3 V |
+| HV | 5 V |
+| GND, both sides | GND |
+| LV1 | IO3 |
+| HV1 | 330 Ω, then LED IN of digit 1 |
+| **HV1 to HV** | **An extra 1 kΩ resistor** |
 
-Cheaper alternative: put a **1N4148 in series with the first LED's +5 V**. That drops
-its supply to ~4.4 V and its input threshold to ~3.1 V, which 3.3 V clears. The rest
-of the chain is driven by the first LED at 5 V levels, so only the first one needs it.
+The module pulls its outputs up through 10 kΩ (marked 103). That is fine for slow
+signals such as I2C, but too weak for the fast LED data on a cable. The extra 1 kΩ
+is there to make the signal rise fast enough. If the first LED still flickers or shows wrong
+colours, use a 74AHCT125 instead: 1A to IO3, 1Y to the 330 Ω, 1OE to GND, 5 V on
+pin 14, and all unused inputs to GND.
 
-**3. The stepper timing had to change.** v1 used `delayMicroseconds(400)` between
-half-steps, but on a Nano the bit-banged 32-bit shift register write itself took
-roughly another 400 µs, giving a real step period near 800 µs. On an ESP32-S2 that
-write is about four times faster, so the same code would step at well over
-2000 half-steps/s — far past what a 28BYJ-48 can follow, and it would simply buzz
-and stall.
+Only the LED data needs it. The clock module, the shift registers and the switches
+all work at 3.3 V.
 
-v2 instead steps on a fixed `micros()` period, `STEP_PERIOD_US = 1200`, so the rate
-is the same whatever the CPU is doing. It is also genuinely non-blocking: all four
-motors advance from one timer check, so they move together instead of taking turns.
+## Why it is wired this way
 
-If your motors stall or skip, raise `STEP_PERIOD_US`. Lower it for faster changes
-— but a 28BYJ-48 will not follow much beyond about 1000 half-steps/s under load.
-
-## Switch wiring
-
-Switches go **straight to GND** — no resistors. The firmware enables
-`INPUT_PULLUP` on all six pins and treats LOW as pressed.
-
-```
-GPIO ──o/o── GND
-    (switch)
-```
+- **74HC595 at 3.3 V.** At 5 V the chip needs 3.5 V to see a "high", which the ESP32
+  does not reach. At 3.3 V its outputs still drive the ULN2003.
+- **OE on a pin, with a resistor to 3.3 V.** Shift registers start up with random
+  outputs. The resistor is meant to keep all motors off until the firmware has cleared
+  them.
+- **A fuse for each digit.** The wires to a digit are thin. The fuse is meant to limit
+  the current if one of them is shorted.
+- **The diode** lets the USB-C supply feed the ESP32, but keeps a computer on the
+  ESP32's own socket from feeding four motors.
 
 ## Power
 
-Same budget as v1, about **1.6 A peak**, so a **5 V 3 A** supply. Feed the ULN2003
-boards and the LEDs from the 5 V rail directly, and the ESP32 board's 5 V pin from
-the same rail. Its on-board regulator makes the 3.3 V for the shift registers and
-the RTC.
+About **1.6 A at peak**, so use a **5 V 3 A** USB-C supply. Take 20 to 22 AWG wire from
+the socket to the perfboard, and 24 to 26 AWG for +5 V and GND to each digit.
 
-> The LOLIN S2 Mini has no isolation diode on its 5 V pin. **Do not have USB and the
-> external 5 V supply connected at the same time** — unplug one before the other goes
-> on. Flash it over USB with the external supply off; the motors won't run on USB
-> current anyway.
+> [!WARNING]
+> Unplug the clock before you connect a computer to the ESP32's own USB socket.
+> Before the first power-on, check with a meter that +5 V and GND are not shorted.
 
-## Battery warning — ZS-042 modules
+### Battery warning
 
-The ZS-042 board has a charging circuit (resistor **R5** and a diode) that trickle-
-charges the backup cell from VCC. That is correct for a **rechargeable LIR2032**, and
-wrong for a standard **CR2032**, which is not rechargeable — charging one makes it
-leak, vent or worse.
+The ZS-042 module can charge its cell through resistor **R5** (marked 201) and the
+diode beside it. A CR2032 must never be charged: it can leak or burst. This clock
+feeds the module 3.3 V, which is too little to charge either type of cell. So use
+a **CR2032, and remove R5 or the diode**, so that nothing can try to charge it.
 
-Either fit a LIR2032, or **remove R5 (or the diode next to it) before fitting a
-CR2032**. If you reused the module from the WordClock build, check which way it was
-set up there.
+## Load the firmware
 
-## Libraries
+1. Arduino IDE: install the board package **esp32 by Espressif**, 3.x, and choose
+   **LOLIN S2 Mini**.
+2. Library manager: **RTClib** (Adafruit, brings Adafruit BusIO) and **Adafruit
+   NeoPixel**.
+3. Two LEDs per digit? Set `PIXELS_PER_DIGIT = 2` in `config.h`.
+4. Unplug the clock, connect the ESP32's own USB socket, and upload. If the port does
+   not appear, hold **0**, tap **RST**, and let go of **0**.
 
-Install through the Arduino IDE library manager:
+## First power-on
 
-- **RTClib** (Adafruit) — pulls in **Adafruit BusIO**
-- **Adafruit NeoPixel**
+Leave the strips near the middle of their travel. Hold a hand under them, and be
+ready to switch off.
 
-FastLED is not used. Adafruit NeoPixel is better behaved on the S2, and both
-libraries were already installed for the WordClock.
+1. The strips must go **down**. Each stops 3.3 mm after its switch clicks, with `0` in
+   the middle. This takes up to 30 seconds.
+2. **All strips go up?** Switch off, set `MOTOR_REVERSED = true` in `motion.h`, and
+   upload again.
+3. **A digit lights red?** Its switch was not found. Check the plug, the switch and its
+   lever. The other digits carry on.
+4. **A motor only hums?** Check the order of IN1 to IN4.
 
-Board support: **esp32 by Espressif**, core 3.x. Select **LOLIN S2 Mini**. Enable
-**USB CDC On Boot** if you want the serial monitor over the native USB port.
+With only digit 1 built, the other three count as not found. That is normal.
 
-## Setting the time
+## Set the time
 
-On first run — or any time the cell has gone flat — the sketch detects
-`rtc.lostPower()` and falls back to the sketch's build time, which is close but not
-right. Set it properly over the serial monitor at **115200 baud**:
+**With Wi-Fi.** The clock then sets itself, also for summer time.
+
+1. A new clock starts setup by itself. Later, hold **SETUP** for 3 seconds. The digits
+   turn purple and show a code of four numbers.
+2. On your phone, join the network **StepperClock-Setup**. The password is `clock-`
+   followed by the code, for example `clock-4821`. A digit that is not working counts
+   as 0.
+3. The page opens by itself, or go to `http://192.168.4.1`.
+4. Check the time zone, choose your network and enter its password. The ESP32-S2 only
+   sees 2.4 GHz networks. Your phone may lose the setup network for a moment.
+5. Choose **Finish setup**, or press SETUP once. It also ends by itself after 10 minutes.
+
+On your own network the page is at `http://stepperclock.local`. There you can also
+change the time zone and the height of each digit.
+
+**Without Wi-Fi.** Open setup in the same way and choose **Set the time from this
+device**. The clock module keeps the time through power cuts, and summer time still
+changes by itself.
+
+**Over USB.** Send this in the serial monitor (115200 baud, line ending *Newline*), in
+your local time and after setting the time zone:
 
 ```
 T 2026-12-22 21:40:00
 ```
 
-The RTC holds **local standard time**. Daylight saving is a separate flag: hold
-**SW2 while powering on** to toggle it, and it is stored in NVS so it survives a
-power cut. The serial monitor prints the current setting at every boot.
+Your Wi-Fi password is stored in the ESP32, not encrypted. Anyone on your network can
+open the page and change the clock, but not read the password there.
 
-## Temperature mode
+## Buttons and lights
 
-Press **SW1** to switch between time and temperature. Temperature comes from the
-DS3231's own sensor, which costs nothing extra — but it is specified to only
-**±3 °C**, it is there to compensate the crystal rather than to measure a room, and
-it sits inside a case with four motors and four LEDs, so it reads warm.
+| Button | Action |
+|---|---|
+| MODE | Press: time or temperature |
+| SETUP | Hold 3 seconds: Wi-Fi setup. Press: leave setup |
 
-If you want a real thermometer, keep the v1 DS18B20 on a spare GPIO with its 4.7 kΩ
-pull-up and swap `rtc.getTemperature()` for a `DallasTemperature` read.
+| Light | Meaning |
+|---|---|
+| Orange | Time |
+| Blue, green or red on the middle two | Temperature |
+| Purple | Setup. The digits show the code |
+| Blue on all four | The time is not set |
+| Red on one digit | That digit could not find home, or keeps losing its place |
 
-## What the firmware does at power-on
+The temperature comes from the clock module. It is only accurate to 3 °C and reads
+warm, because it sits inside the box.
 
-1. Shift registers cleared **before anything else**, so no coil is energised.
-2. Pull-ups enabled, NeoPixels cleared, DST flag read from NVS.
-3. DS3231 started. If it is missing, that is reported over serial and the clock
-   stops updating rather than showing nonsense.
-4. **Homing.** Any strip already resting on its switch is backed off first so the
-   switch has a clean edge to find; then all four run down together until each
-   switch closes.
-5. Each axis backs off by its own `HOME_OFFSET[]` and is declared digit 0.
-6. If a switch never closes, that axis gives up after three full strip lengths and
-   its LED turns **red** — a visible fault indication instead of v1's silent
-   infinite loop. The other three digits carry on working.
+## Adjust the height of a digit
+
+If a digit sits too high or too low, use **Up** and **Down** on the web page. Each press
+moves it about 0.1 mm, up to 1.5 mm either way, and is saved.
+
+## How the movement works
+
+- One digit is **2208 half-steps**. A timer steps the motors every 1.2 ms, so Wi-Fi
+  does not disturb them. `9` to `0` takes about 24 seconds.
+- **Homing:** up until the switch opens and 1.5 mm more, down until it closes, then
+  3.3 mm further to `0`. If the switch does not react within one full sweep, the motor
+  stops after 31 seconds.
+- **While running,** the switch must be closed at `0` and open at every other digit. If
+  it is not, that strip looks for home again. After three failures in an hour it stops
+  and lights red.
+- The test is in [`test/motion_test.cpp`](../StepperClockESP32/test/motion_test.cpp). It
+  tries 3000 simulated strips with different switches and starting points.
+
+If a motor skips, raise `STEP_PERIOD_US` in `motion.h`.

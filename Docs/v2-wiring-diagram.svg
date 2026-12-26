@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1380" width="1680" height="1380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1270" width="1700" height="1270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <style>
  .t-h1{font-size:30px;font-weight:700;fill:#14181d}
  .t-h2{font-size:14.5px;fill:#707a86}
@@ -9,555 +9,415 @@
  .t-net{font-size:10.5px;font-weight:700}
  .t-note{font-size:12.5px;fill:#44515e}
  .t-cap{font-size:11.5px;font-weight:700;fill:#707a86;letter-spacing:.09em}
+ .t-panel{font-size:18px;font-weight:700}
 </style>
-<rect width="1680" height="1380" fill="#ffffff"/>
-<text x="40" y="50" text-anchor="start" class="t-h1">StepperClock v2 — Wiring Diagram</text>
-<text x="40" y="76" text-anchor="start" class="t-h2">ESP32-S2 · DS3231 RTC · 4× 74HC595 · 4× ULN2003 + 28BYJ-48 · 4× WS2812B · 4× homing switch</text>
-<rect x="40" y="108" width="158" height="92" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="119" y="132" text-anchor="middle" class="t-title">5 V DC supply</text>
-<text x="119" y="150" text-anchor="middle" class="t-sub">3 A regulated</text>
-<path d="M198 142 L250 142" fill="none" stroke="#d7263d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M250 142 L250 126" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M242 126 L258 126 L250 114 Z" fill="#d7263d"/>
-<text x="263" y="124" text-anchor="start" class="t-net" fill="#d7263d">+5 V</text>
-<path d="M198 176 L250 176" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M250 176 L250 190" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M239 190 L261 190" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M243 195 L257 195" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M246.5 200 L253.5 200" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="56" y="182" text-anchor="start" class="t-pins" fill="#707a86">barrel jack</text>
-<rect x="300" y="108" width="404" height="92" rx="8" fill="#fbfcfd" stroke="#44515e" stroke-width="2"/>
-<text x="502" y="132" text-anchor="middle" class="t-title"></text>
-<text x="318" y="132" text-anchor="start" class="t-cap">NET SYMBOLS</text>
-<path d="M344 176 L344 160" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M336 160 L352 160 L344 148 Z" fill="#d7263d"/>
-<text x="356" y="166" text-anchor="start" class="t-note">5 V rail</text>
-<path d="M452 176 L452 160" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M444 160 L460 160 L452 148 Z" fill="#7b2cbf"/>
-<text x="464" y="166" text-anchor="start" class="t-note">3.3 V from the ESP32 board</text>
-<path d="M660 150 L660 164" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M649 164 L671 164" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M653 169 L667 169" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M656.5 174 L663.5 174" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="676" y="166" text-anchor="start" class="t-note">GND</text>
-<path d="M748 130 L748 146" fill="none" stroke="#d7263d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M748 130 L748 114" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M740 114 L756 114 L748 102 Z" fill="#d7263d"/>
-<rect x="732" y="146" width="32" height="7" fill="#d7263d"/>
-<rect x="732" y="160" width="32" height="7" fill="#1d1d1f"/>
-<path d="M748 167 L748 176" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M748 176 L748 190" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M737 190 L759 190" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M741 195 L755 195" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M744.5 200 L751.5 200" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="774" y="158" text-anchor="start" class="t-pins">1000 µF</text>
-<rect x="430" y="268" width="232" height="660" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="546" y="292" text-anchor="middle" class="t-title">ESP32-S2</text>
-<text x="546" y="310" text-anchor="middle" class="t-sub">LOLIN S2 Mini · 3.3 V logic</text>
-<rect x="419" y="341" width="11" height="14" fill="#44515e"/>
-<text x="442" y="353" text-anchor="start" class="t-pin">IO33</text>
-<text x="488" y="353" text-anchor="start" class="t-pins">SDA</text>
-<rect x="419" y="381" width="11" height="14" fill="#44515e"/>
-<text x="442" y="393" text-anchor="start" class="t-pin">IO35</text>
-<text x="488" y="393" text-anchor="start" class="t-pins">SCL</text>
-<rect x="419" y="445" width="11" height="14" fill="#44515e"/>
-<text x="442" y="457" text-anchor="start" class="t-pin">IO5</text>
-<text x="488" y="457" text-anchor="start" class="t-pins">LS1 home</text>
-<rect x="419" y="485" width="11" height="14" fill="#44515e"/>
-<text x="442" y="497" text-anchor="start" class="t-pin">IO6</text>
-<text x="488" y="497" text-anchor="start" class="t-pins">LS2 home</text>
-<rect x="419" y="525" width="11" height="14" fill="#44515e"/>
-<text x="442" y="537" text-anchor="start" class="t-pin">IO12</text>
-<text x="488" y="537" text-anchor="start" class="t-pins">LS3 home</text>
-<rect x="419" y="565" width="11" height="14" fill="#44515e"/>
-<text x="442" y="577" text-anchor="start" class="t-pin">IO13</text>
-<text x="488" y="577" text-anchor="start" class="t-pins">LS4 home</text>
-<rect x="419" y="625" width="11" height="14" fill="#44515e"/>
-<text x="442" y="637" text-anchor="start" class="t-pin">IO16</text>
-<text x="488" y="637" text-anchor="start" class="t-pins">SW1 mode</text>
-<rect x="419" y="665" width="11" height="14" fill="#44515e"/>
-<text x="442" y="677" text-anchor="start" class="t-pin">IO18</text>
-<text x="488" y="677" text-anchor="start" class="t-pins">SW2 DST</text>
-<rect x="662" y="341" width="11" height="14" fill="#44515e"/>
-<text x="650" y="353" text-anchor="end" class="t-pin">IO7</text>
-<text x="606" y="353" text-anchor="end" class="t-pins">SER</text>
-<rect x="662" y="385" width="11" height="14" fill="#44515e"/>
-<text x="650" y="397" text-anchor="end" class="t-pin">IO11</text>
-<text x="606" y="397" text-anchor="end" class="t-pins">RCLK</text>
-<rect x="662" y="429" width="11" height="14" fill="#44515e"/>
-<text x="650" y="441" text-anchor="end" class="t-pin">IO9</text>
-<text x="606" y="441" text-anchor="end" class="t-pins">SRCLK</text>
-<rect x="662" y="509" width="11" height="14" fill="#44515e"/>
-<text x="650" y="521" text-anchor="end" class="t-pin">IO3</text>
-<text x="606" y="521" text-anchor="end" class="t-pins">LED data</text>
-<rect x="419" y="817" width="11" height="14" fill="#44515e"/>
-<text x="442" y="829" text-anchor="start" class="t-pin">5V</text>
-<path d="M419 824 L378 824" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M378 824 L378 808" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M370 808 L386 808 L378 796 Z" fill="#d7263d"/>
-<text x="391" y="806" text-anchor="start" class="t-net" fill="#d7263d">+5 V</text>
-<rect x="419" y="855" width="11" height="14" fill="#44515e"/>
-<text x="442" y="867" text-anchor="start" class="t-pin">3V3</text>
-<path d="M419 862 L378 862" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M370 862 L386 862 L378 850 Z" fill="#7b2cbf"/>
-<text x="362" y="866" text-anchor="end" class="t-pins" fill="#7b2cbf">3.3 V out</text>
-<rect x="419" y="893" width="11" height="14" fill="#44515e"/>
-<text x="442" y="905" text-anchor="start" class="t-pin">GND</text>
-<path d="M419 900 L378 900" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M378 900 L378 914" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M367 914 L389 914" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M371 919 L385 919" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M374.5 924 L381.5 924" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="436" y="950" text-anchor="start" class="t-pins" fill="#707a86">USB-C is for flashing only — see note 4</text>
-<rect x="40" y="268" width="212" height="124" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="146" y="292" text-anchor="middle" class="t-title">DS3231 RTC</text>
-<text x="146" y="310" text-anchor="middle" class="t-sub">ZS-042 module</text>
-<text x="58" y="322" text-anchor="start" class="t-pins">VCC</text>
-<rect x="252" y="315" width="11" height="14" fill="#44515e"/>
-<text x="58" y="344" text-anchor="start" class="t-pins">GND</text>
-<rect x="252" y="337" width="11" height="14" fill="#44515e"/>
-<text x="58" y="366" text-anchor="start" class="t-pins">SDA</text>
-<rect x="252" y="359" width="11" height="14" fill="#44515e"/>
-<text x="58" y="388" text-anchor="start" class="t-pins">SCL</text>
-<rect x="252" y="381" width="11" height="14" fill="#44515e"/>
-<path d="M263 322 L292 322" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M292 322 L292 306" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M284 306 L300 306 L292 294 Z" fill="#7b2cbf"/>
-<path d="M263 344 L316 344" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M316 344 L316 358" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M305 358 L327 358" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M309 363 L323 363" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M312.5 368 L319.5 368" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M263 366 L348 366 L348 348 L419 348" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M263 388 L419 388" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="40" y="418" text-anchor="start" class="t-pins" fill="#707a86">Pull-ups are on the module. Power it from 3.3 V</text>
-<text x="40" y="434" text-anchor="start" class="t-pins" fill="#707a86">so SDA/SCL stay at 3.3 V.</text>
-<text x="40" y="456" text-anchor="start" class="t-pins" fill="#b4303a">CR2032? Disable the charger — see note 5.</text>
-<text x="40" y="500" text-anchor="start" class="t-cap">HOMING SWITCHES AND BUTTONS — NO RESISTORS NEEDED</text>
-<rect x="32" y="518" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="538" text-anchor="start" class="t-pin">LS1</text>
-<text x="40" y="554" text-anchor="start" class="t-pins" fill="#707a86">digit 1 home</text>
-<circle cx="168" cy="540" r="3.6" fill="#1d1d1f"/>
-<path d="M168 540 L194 526" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="540" r="3.6" fill="#1d1d1f"/>
-<path d="M198 540 L218 540" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 540 L218 554" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 554 L229 554" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 559 L225 559" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 564 L221.5 564" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 540 L296 540 L296 452 L419 452" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="32" y="576" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="596" text-anchor="start" class="t-pin">LS2</text>
-<text x="40" y="612" text-anchor="start" class="t-pins" fill="#707a86">digit 2 home</text>
-<circle cx="168" cy="598" r="3.6" fill="#1d1d1f"/>
-<path d="M168 598 L194 584" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="598" r="3.6" fill="#1d1d1f"/>
-<path d="M198 598 L218 598" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 598 L218 612" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 612 L229 612" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 617 L225 617" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 622 L221.5 622" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 598 L309 598 L309 492 L419 492" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="32" y="634" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="654" text-anchor="start" class="t-pin">LS3</text>
-<text x="40" y="670" text-anchor="start" class="t-pins" fill="#707a86">digit 3 home</text>
-<circle cx="168" cy="656" r="3.6" fill="#1d1d1f"/>
-<path d="M168 656 L194 642" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="656" r="3.6" fill="#1d1d1f"/>
-<path d="M198 656 L218 656" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 656 L218 670" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 670 L229 670" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 675 L225 675" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 680 L221.5 680" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 656 L322 656 L322 532 L419 532" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="32" y="692" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="712" text-anchor="start" class="t-pin">LS4</text>
-<text x="40" y="728" text-anchor="start" class="t-pins" fill="#707a86">digit 4 home</text>
-<circle cx="168" cy="714" r="3.6" fill="#1d1d1f"/>
-<path d="M168 714 L194 700" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="714" r="3.6" fill="#1d1d1f"/>
-<path d="M198 714 L218 714" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 714 L218 728" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 728 L229 728" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 733 L225 733" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 738 L221.5 738" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 714 L335 714 L335 572 L419 572" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="32" y="756" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="776" text-anchor="start" class="t-pin">SW1</text>
-<text x="40" y="792" text-anchor="start" class="t-pins" fill="#707a86">mode: time / temp</text>
-<circle cx="168" cy="778" r="3.6" fill="#1d1d1f"/>
-<path d="M168 778 L194 764" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="778" r="3.6" fill="#1d1d1f"/>
-<path d="M198 778 L218 778" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 778 L218 792" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 792 L229 792" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 797 L225 797" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 802 L221.5 802" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 778 L348 778 L348 632 L419 632" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="32" y="814" width="248" height="52" rx="6" fill="#fcfcfd" stroke="#e3e7eb" stroke-width="1.4"/>
-<text x="40" y="834" text-anchor="start" class="t-pin">SW2</text>
-<text x="40" y="850" text-anchor="start" class="t-pins" fill="#707a86">boot: toggle DST</text>
-<circle cx="168" cy="836" r="3.6" fill="#1d1d1f"/>
-<path d="M168 836 L194 822" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="198" cy="836" r="3.6" fill="#1d1d1f"/>
-<path d="M198 836 L218 836" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M218 836 L218 850" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M207 850 L229 850" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M211 855 L225 855" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M214.5 860 L221.5 860" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M168 836 L361 836 L361 672 L419 672" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="40" y="900" text-anchor="start" class="t-pins" fill="#707a86">Internal pull-ups are enabled in firmware;</text>
-<text x="40" y="916" text-anchor="start" class="t-pins" fill="#707a86">a closed switch pulls the pin to GND.</text>
-<path d="M673 436 L700 436 L700 986" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M673 392 L726 392 L726 1010" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="693" y="462" text-anchor="end" class="t-pins">SRCLK bus</text>
-<text x="734" y="384" text-anchor="start" class="t-pins">RCLK bus</text>
-<path d="M673 348 L752 348 L752 302 L789 302" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="800" y="250" width="206" height="196" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="903" y="274" text-anchor="middle" class="t-title">U1   74HC595</text>
-<text x="903" y="292" text-anchor="middle" class="t-sub">digit 1 — hours tens</text>
-<rect x="789" y="295" width="11" height="14" fill="#44515e"/>
-<text x="812" y="307" text-anchor="start" class="t-pins">SER 14</text>
-<rect x="789" y="319" width="11" height="14" fill="#44515e"/>
-<text x="812" y="331" text-anchor="start" class="t-pins">SRCLK 11</text>
-<rect x="789" y="343" width="11" height="14" fill="#44515e"/>
-<text x="812" y="355" text-anchor="start" class="t-pins">RCLK 12</text>
-<rect x="789" y="367" width="11" height="14" fill="#44515e"/>
-<text x="812" y="379" text-anchor="start" class="t-pins">OE 13</text>
-<rect x="789" y="391" width="11" height="14" fill="#44515e"/>
-<text x="812" y="403" text-anchor="start" class="t-pins">GND 8</text>
-<rect x="789" y="415" width="11" height="14" fill="#44515e"/>
-<text x="812" y="427" text-anchor="start" class="t-pins">QH′ 9</text>
-<path d="M700 326 L789 326" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="700" cy="326" r="3.6" fill="#1b6ca8"/>
-<path d="M726 350 L789 350" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="726" cy="350" r="3.6" fill="#1b6ca8"/>
-<path d="M789 374 L772 374 L772 398 L789 398" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M772 398 L772 412" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M761 412 L783 412" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M765 417 L779 417" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M768.5 422 L775.5 422" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<circle cx="772" cy="374" r="3.4" fill="#1d1d1f"/>
-<circle cx="772" cy="398" r="3.4" fill="#1d1d1f"/>
-<path d="M844 250 L844 240" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M844 240 L844 224" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M836 224 L852 224 L844 212 Z" fill="#7b2cbf"/>
-<text x="858" y="234" text-anchor="start" class="t-pins" fill="#7b2cbf">VCC 16 + SRCLR 10  →  3.3 V</text>
-<path d="M789 422 L756 422 L756 522 L789 522" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="301" width="11" height="14" fill="#44515e"/>
-<text x="994" y="313" text-anchor="end" class="t-pins">QB 1</text>
-<path d="M1017 308 L1096 308" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="329" width="11" height="14" fill="#44515e"/>
-<text x="994" y="341" text-anchor="end" class="t-pins">QC 2</text>
-<path d="M1017 336 L1096 336" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="357" width="11" height="14" fill="#44515e"/>
-<text x="994" y="369" text-anchor="end" class="t-pins">QD 3</text>
-<path d="M1017 364 L1096 364" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="385" width="11" height="14" fill="#44515e"/>
-<text x="994" y="397" text-anchor="end" class="t-pins">QE 4</text>
-<path d="M1017 392 L1096 392" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="800" y="470" width="206" height="196" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="903" y="494" text-anchor="middle" class="t-title">U2   74HC595</text>
-<text x="903" y="512" text-anchor="middle" class="t-sub">digit 2 — hours units</text>
-<rect x="789" y="515" width="11" height="14" fill="#44515e"/>
-<text x="812" y="527" text-anchor="start" class="t-pins">SER 14</text>
-<rect x="789" y="539" width="11" height="14" fill="#44515e"/>
-<text x="812" y="551" text-anchor="start" class="t-pins">SRCLK 11</text>
-<rect x="789" y="563" width="11" height="14" fill="#44515e"/>
-<text x="812" y="575" text-anchor="start" class="t-pins">RCLK 12</text>
-<rect x="789" y="587" width="11" height="14" fill="#44515e"/>
-<text x="812" y="599" text-anchor="start" class="t-pins">OE 13</text>
-<rect x="789" y="611" width="11" height="14" fill="#44515e"/>
-<text x="812" y="623" text-anchor="start" class="t-pins">GND 8</text>
-<rect x="789" y="635" width="11" height="14" fill="#44515e"/>
-<text x="812" y="647" text-anchor="start" class="t-pins">QH′ 9</text>
-<path d="M700 546 L789 546" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="700" cy="546" r="3.6" fill="#1b6ca8"/>
-<path d="M726 570 L789 570" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="726" cy="570" r="3.6" fill="#1b6ca8"/>
-<path d="M789 594 L772 594 L772 618 L789 618" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M772 618 L772 632" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M761 632 L783 632" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M765 637 L779 637" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M768.5 642 L775.5 642" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<circle cx="772" cy="594" r="3.4" fill="#1d1d1f"/>
-<circle cx="772" cy="618" r="3.4" fill="#1d1d1f"/>
-<path d="M844 470 L844 460" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M844 460 L844 444" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M836 444 L852 444 L844 432 Z" fill="#7b2cbf"/>
-<text x="858" y="454" text-anchor="start" class="t-pins" fill="#7b2cbf">VCC 16 + SRCLR 10  →  3.3 V</text>
-<path d="M789 642 L756 642 L756 742 L789 742" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="521" width="11" height="14" fill="#44515e"/>
-<text x="994" y="533" text-anchor="end" class="t-pins">QB 1</text>
-<path d="M1017 528 L1096 528" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="549" width="11" height="14" fill="#44515e"/>
-<text x="994" y="561" text-anchor="end" class="t-pins">QC 2</text>
-<path d="M1017 556 L1096 556" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="577" width="11" height="14" fill="#44515e"/>
-<text x="994" y="589" text-anchor="end" class="t-pins">QD 3</text>
-<path d="M1017 584 L1096 584" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="605" width="11" height="14" fill="#44515e"/>
-<text x="994" y="617" text-anchor="end" class="t-pins">QE 4</text>
-<path d="M1017 612 L1096 612" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="800" y="690" width="206" height="196" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="903" y="714" text-anchor="middle" class="t-title">U3   74HC595</text>
-<text x="903" y="732" text-anchor="middle" class="t-sub">digit 3 — minutes tens</text>
-<rect x="789" y="735" width="11" height="14" fill="#44515e"/>
-<text x="812" y="747" text-anchor="start" class="t-pins">SER 14</text>
-<rect x="789" y="759" width="11" height="14" fill="#44515e"/>
-<text x="812" y="771" text-anchor="start" class="t-pins">SRCLK 11</text>
-<rect x="789" y="783" width="11" height="14" fill="#44515e"/>
-<text x="812" y="795" text-anchor="start" class="t-pins">RCLK 12</text>
-<rect x="789" y="807" width="11" height="14" fill="#44515e"/>
-<text x="812" y="819" text-anchor="start" class="t-pins">OE 13</text>
-<rect x="789" y="831" width="11" height="14" fill="#44515e"/>
-<text x="812" y="843" text-anchor="start" class="t-pins">GND 8</text>
-<rect x="789" y="855" width="11" height="14" fill="#44515e"/>
-<text x="812" y="867" text-anchor="start" class="t-pins">QH′ 9</text>
-<path d="M700 766 L789 766" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="700" cy="766" r="3.6" fill="#1b6ca8"/>
-<path d="M726 790 L789 790" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="726" cy="790" r="3.6" fill="#1b6ca8"/>
-<path d="M789 814 L772 814 L772 838 L789 838" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M772 838 L772 852" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M761 852 L783 852" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M765 857 L779 857" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M768.5 862 L775.5 862" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<circle cx="772" cy="814" r="3.4" fill="#1d1d1f"/>
-<circle cx="772" cy="838" r="3.4" fill="#1d1d1f"/>
-<path d="M844 690 L844 680" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M844 680 L844 664" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M836 664 L852 664 L844 652 Z" fill="#7b2cbf"/>
-<text x="858" y="674" text-anchor="start" class="t-pins" fill="#7b2cbf">VCC 16 + SRCLR 10  →  3.3 V</text>
-<path d="M789 862 L756 862 L756 962 L789 962" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="741" width="11" height="14" fill="#44515e"/>
-<text x="994" y="753" text-anchor="end" class="t-pins">QB 1</text>
-<path d="M1017 748 L1096 748" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="769" width="11" height="14" fill="#44515e"/>
-<text x="994" y="781" text-anchor="end" class="t-pins">QC 2</text>
-<path d="M1017 776 L1096 776" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="797" width="11" height="14" fill="#44515e"/>
-<text x="994" y="809" text-anchor="end" class="t-pins">QD 3</text>
-<path d="M1017 804 L1096 804" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="825" width="11" height="14" fill="#44515e"/>
-<text x="994" y="837" text-anchor="end" class="t-pins">QE 4</text>
-<path d="M1017 832 L1096 832" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="800" y="910" width="206" height="196" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="903" y="934" text-anchor="middle" class="t-title">U4   74HC595</text>
-<text x="903" y="952" text-anchor="middle" class="t-sub">digit 4 — minutes units</text>
-<rect x="789" y="955" width="11" height="14" fill="#44515e"/>
-<text x="812" y="967" text-anchor="start" class="t-pins">SER 14</text>
-<rect x="789" y="979" width="11" height="14" fill="#44515e"/>
-<text x="812" y="991" text-anchor="start" class="t-pins">SRCLK 11</text>
-<rect x="789" y="1003" width="11" height="14" fill="#44515e"/>
-<text x="812" y="1015" text-anchor="start" class="t-pins">RCLK 12</text>
-<rect x="789" y="1027" width="11" height="14" fill="#44515e"/>
-<text x="812" y="1039" text-anchor="start" class="t-pins">OE 13</text>
-<rect x="789" y="1051" width="11" height="14" fill="#44515e"/>
-<text x="812" y="1063" text-anchor="start" class="t-pins">GND 8</text>
-<rect x="789" y="1075" width="11" height="14" fill="#44515e"/>
-<text x="812" y="1087" text-anchor="start" class="t-pins">QH′ 9</text>
-<path d="M700 986 L789 986" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="700" cy="986" r="3.6" fill="#1b6ca8"/>
-<path d="M726 1010 L789 1010" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="726" cy="1010" r="3.6" fill="#1b6ca8"/>
-<path d="M789 1034 L772 1034 L772 1058 L789 1058" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M772 1058 L772 1072" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M761 1072 L783 1072" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M765 1077 L779 1077" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M768.5 1082 L775.5 1082" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<circle cx="772" cy="1034" r="3.4" fill="#1d1d1f"/>
-<circle cx="772" cy="1058" r="3.4" fill="#1d1d1f"/>
-<path d="M844 910 L844 900" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M844 900 L844 884" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M836 884 L852 884 L844 872 Z" fill="#7b2cbf"/>
-<text x="858" y="894" text-anchor="start" class="t-pins" fill="#7b2cbf">VCC 16 + SRCLR 10  →  3.3 V</text>
-<text x="778" y="1087" text-anchor="end" class="t-pins" fill="#707a86">n/c</text>
-<rect x="1006" y="961" width="11" height="14" fill="#44515e"/>
-<text x="994" y="973" text-anchor="end" class="t-pins">QB 1</text>
-<path d="M1017 968 L1096 968" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="989" width="11" height="14" fill="#44515e"/>
-<text x="994" y="1001" text-anchor="end" class="t-pins">QC 2</text>
-<path d="M1017 996 L1096 996" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="1017" width="11" height="14" fill="#44515e"/>
-<text x="994" y="1029" text-anchor="end" class="t-pins">QD 3</text>
-<path d="M1017 1024 L1096 1024" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1006" y="1045" width="11" height="14" fill="#44515e"/>
-<text x="994" y="1057" text-anchor="end" class="t-pins">QE 4</text>
-<path d="M1017 1052 L1096 1052" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1096" y="284" width="440" height="152" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1316" y="308" text-anchor="middle" class="t-title">ULN2003 board  +  28BYJ-48   —   digit 1</text>
-<text x="1316" y="326" text-anchor="middle" class="t-sub">motor plugs into the board's 5-pin socket</text>
-<rect x="1085" y="301" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="313" text-anchor="start" class="t-pins">IN1</text>
-<rect x="1085" y="329" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="341" text-anchor="start" class="t-pins">IN2</text>
-<rect x="1085" y="357" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="369" text-anchor="start" class="t-pins">IN3</text>
-<rect x="1085" y="385" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="397" text-anchor="start" class="t-pins">IN4</text>
-<path d="M1466 284 L1466 274" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1466 274 L1466 258" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1458 258 L1474 258 L1466 246 Z" fill="#d7263d"/>
-<text x="1480" y="268" text-anchor="start" class="t-pins" fill="#d7263d">+5 V</text>
-<path d="M1376 436 L1376 440" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1376 440 L1376 454" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1365 454 L1387 454" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1369 459 L1383 459" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1372.5 464 L1379.5 464" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1096" y="504" width="440" height="152" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1316" y="528" text-anchor="middle" class="t-title">ULN2003 board  +  28BYJ-48   —   digit 2</text>
-<text x="1316" y="546" text-anchor="middle" class="t-sub">motor plugs into the board's 5-pin socket</text>
-<rect x="1085" y="521" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="533" text-anchor="start" class="t-pins">IN1</text>
-<rect x="1085" y="549" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="561" text-anchor="start" class="t-pins">IN2</text>
-<rect x="1085" y="577" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="589" text-anchor="start" class="t-pins">IN3</text>
-<rect x="1085" y="605" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="617" text-anchor="start" class="t-pins">IN4</text>
-<path d="M1466 504 L1466 494" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1466 494 L1466 478" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1458 478 L1474 478 L1466 466 Z" fill="#d7263d"/>
-<text x="1480" y="488" text-anchor="start" class="t-pins" fill="#d7263d">+5 V</text>
-<path d="M1376 656 L1376 660" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1376 660 L1376 674" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1365 674 L1387 674" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1369 679 L1383 679" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1372.5 684 L1379.5 684" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1096" y="724" width="440" height="152" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1316" y="748" text-anchor="middle" class="t-title">ULN2003 board  +  28BYJ-48   —   digit 3</text>
-<text x="1316" y="766" text-anchor="middle" class="t-sub">motor plugs into the board's 5-pin socket</text>
-<rect x="1085" y="741" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="753" text-anchor="start" class="t-pins">IN1</text>
-<rect x="1085" y="769" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="781" text-anchor="start" class="t-pins">IN2</text>
-<rect x="1085" y="797" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="809" text-anchor="start" class="t-pins">IN3</text>
-<rect x="1085" y="825" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="837" text-anchor="start" class="t-pins">IN4</text>
-<path d="M1466 724 L1466 714" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1466 714 L1466 698" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1458 698 L1474 698 L1466 686 Z" fill="#d7263d"/>
-<text x="1480" y="708" text-anchor="start" class="t-pins" fill="#d7263d">+5 V</text>
-<path d="M1376 876 L1376 880" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1376 880 L1376 894" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1365 894 L1387 894" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1369 899 L1383 899" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1372.5 904 L1379.5 904" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1096" y="944" width="440" height="152" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1316" y="968" text-anchor="middle" class="t-title">ULN2003 board  +  28BYJ-48   —   digit 4</text>
-<text x="1316" y="986" text-anchor="middle" class="t-sub">motor plugs into the board's 5-pin socket</text>
-<rect x="1085" y="961" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="973" text-anchor="start" class="t-pins">IN1</text>
-<rect x="1085" y="989" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="1001" text-anchor="start" class="t-pins">IN2</text>
-<rect x="1085" y="1017" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="1029" text-anchor="start" class="t-pins">IN3</text>
-<rect x="1085" y="1045" width="11" height="14" fill="#44515e"/>
-<text x="1110" y="1057" text-anchor="start" class="t-pins">IN4</text>
-<path d="M1466 944 L1466 934" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1466 934 L1466 918" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1458 918 L1474 918 L1466 906 Z" fill="#d7263d"/>
-<text x="1480" y="928" text-anchor="start" class="t-pins" fill="#d7263d">+5 V</text>
-<path d="M1376 1096 L1376 1100" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1376 1100 L1376 1114" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1365 1114 L1387 1114" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1369 1119 L1383 1119" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1372.5 1124 L1379.5 1124" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="40" y="1164" text-anchor="start" class="t-cap">WS2812B — ONE BEHIND EACH DIGIT WINDOW</text>
-<rect x="636" y="1184" width="186" height="104" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="729" y="1208" text-anchor="middle" class="t-title">74AHCT125</text>
-<text x="729" y="1226" text-anchor="middle" class="t-sub">3.3 V → 5 V buffer</text>
-<path d="M673 516 L600 516 L600 1226 L636 1226" fill="none" stroke="#1b6ca8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="625" y="1219" width="11" height="14" fill="#44515e"/>
-<text x="648" y="1231" text-anchor="start" class="t-pins">1A</text>
-<rect x="822" y="1219" width="11" height="14" fill="#44515e"/>
-<text x="810" y="1231" text-anchor="end" class="t-pins">1Y</text>
-<text x="648" y="1264" text-anchor="start" class="t-pins">1OE → GND</text>
-<path d="M696 1184 L696 1174" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M696 1174 L696 1158" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M688 1158 L704 1158 L696 1146 Z" fill="#d7263d"/>
-<path d="M776 1288 L776 1292" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M776 1292 L776 1306" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M765 1306 L787 1306" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M769 1311 L783 1311" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M772.5 1316 L779.5 1316" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M833 1226 L858 1226" fill="none" stroke="#1f8a7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="859" y="1214" width="22" height="24" rx="3" fill="#ffffff" stroke="#1f8a7a" stroke-width="2.1"/>
-<text x="870" y="1206" text-anchor="middle" class="t-pins" fill="#1f8a7a">330 Ω</text>
-<path d="M881 1226 L904 1226" fill="none" stroke="#1f8a7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="904" y="1190" width="160" height="92" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="984" y="1214" text-anchor="middle" class="t-title">WS2812B #1</text>
-<text x="984" y="1232" text-anchor="middle" class="t-sub">digit 1</text>
-<text x="918" y="1266" text-anchor="start" class="t-pins">DIN → DOUT</text>
-<path d="M1064 1224 L1090 1224" fill="none" stroke="#1f8a7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M940 1190 L940 1180" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M940 1180 L940 1164" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M932 1164 L948 1164 L940 1152 Z" fill="#d7263d"/>
-<path d="M1030 1282 L1030 1288" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1030 1288 L1030 1302" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1019 1302 L1041 1302" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1023 1307 L1037 1307" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1026.5 1312 L1033.5 1312" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1090" y="1190" width="160" height="92" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1170" y="1214" text-anchor="middle" class="t-title">WS2812B #2</text>
-<text x="1170" y="1232" text-anchor="middle" class="t-sub">digit 2</text>
-<text x="1104" y="1266" text-anchor="start" class="t-pins">DIN → DOUT</text>
-<path d="M1250 1224 L1276 1224" fill="none" stroke="#1f8a7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1126 1190 L1126 1180" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1126 1180 L1126 1164" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1118 1164 L1134 1164 L1126 1152 Z" fill="#d7263d"/>
-<path d="M1216 1282 L1216 1288" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1216 1288 L1216 1302" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1205 1302 L1227 1302" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1209 1307 L1223 1307" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1212.5 1312 L1219.5 1312" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1276" y="1190" width="160" height="92" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1356" y="1214" text-anchor="middle" class="t-title">WS2812B #3</text>
-<text x="1356" y="1232" text-anchor="middle" class="t-sub">digit 3</text>
-<text x="1290" y="1266" text-anchor="start" class="t-pins">DIN → DOUT</text>
-<path d="M1436 1224 L1462 1224" fill="none" stroke="#1f8a7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1312 1190 L1312 1180" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1312 1180 L1312 1164" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1304 1164 L1320 1164 L1312 1152 Z" fill="#d7263d"/>
-<path d="M1402 1282 L1402 1288" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1402 1288 L1402 1302" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1391 1302 L1413 1302" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1395 1307 L1409 1307" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1398.5 1312 L1405.5 1312" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<rect x="1462" y="1190" width="160" height="92" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
-<text x="1542" y="1214" text-anchor="middle" class="t-title">WS2812B #4</text>
-<text x="1542" y="1232" text-anchor="middle" class="t-sub">digit 4</text>
-<text x="1476" y="1266" text-anchor="start" class="t-pins">DIN → DOUT</text>
-<path d="M1498 1190 L1498 1180" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1498 1180 L1498 1164" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1490 1164 L1506 1164 L1498 1152 Z" fill="#d7263d"/>
-<path d="M1588 1282 L1588 1288" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1588 1288 L1588 1302" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1577 1302 L1599 1302" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1581 1307 L1595 1307" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M1584.5 1312 L1591.5 1312" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
-<text x="1476" y="1326" text-anchor="start" class="t-pins" fill="#707a86">last DOUT not connected</text>
-<rect x="40" y="940" width="430" height="348" rx="8" fill="#fbfcfd" stroke="#44515e" stroke-width="1.6"/>
-<text x="58" y="966" text-anchor="start" class="t-cap">NOTES</text>
-<text x="58" y="990" text-anchor="start" class="t-note">1  The 74HC595s run from 3.3 V, not 5 V. An HC input at 5 V needs</text>
-<text x="58" y="1005" text-anchor="start" class="t-note">   3.5 V, which the ESP32's 3.3 V would barely meet. Their 3.3 V</text>
-<text x="58" y="1021" text-anchor="start" class="t-note">   outputs still drive the ULN2003 inputs comfortably.</text>
-<text x="58" y="1036" text-anchor="start" class="t-note">   Alternative: 74HCT595 at 5 V, same pinout.</text>
-<text x="58" y="1052" text-anchor="start" class="t-note"></text>
-<text x="58" y="1067" text-anchor="start" class="t-note">2  Each 74HC595 uses only QB–QE (IC pins 1–4); QA, QF, QG and QH are</text>
-<text x="58" y="1082" text-anchor="start" class="t-note">   unused. Fit a 100 nF ceramic across VCC/GND at every chip.</text>
-<text x="58" y="1098" text-anchor="start" class="t-note"></text>
-<text x="58" y="1113" text-anchor="start" class="t-note">3  WS2812B wants ~3.5 V on DIN at a 5 V supply, so the data line is</text>
-<text x="58" y="1129" text-anchor="start" class="t-note">   buffered. A 1N4148 in series with the first LED's +5 V is a</text>
-<text x="58" y="1144" text-anchor="start" class="t-note">   cheaper alternative.</text>
-<text x="58" y="1159" text-anchor="start" class="t-note"></text>
-<text x="58" y="1175" text-anchor="start" class="t-note">4  Motors + LEDs draw ~1.6 A peak — feed them from the 5 V supply,</text>
-<text x="58" y="1190" text-anchor="start" class="t-note">   never through the ESP32 board. Do not run USB and the 5 V</text>
-<text x="58" y="1206" text-anchor="start" class="t-note">   supply at the same time on an S2 Mini.</text>
-<text x="58" y="1221" text-anchor="start" class="t-note"></text>
-<text x="58" y="1236" text-anchor="start" class="t-note">5  A ZS-042 charges its cell through R5. Correct for a rechargeable</text>
-<text x="58" y="1252" text-anchor="start" class="t-note">   LIR2032, wrong for a CR2032: fit a LIR2032, or remove R5 (or its</text>
-<text x="58" y="1267" text-anchor="start" class="t-note">   diode) before fitting a CR2032.</text>
+<rect width="1700" height="1270" fill="#ffffff"/>
+<text x="40" y="48" text-anchor="start" class="t-h1">StepperClock v2 — Wiring Diagram</text>
+<text x="40" y="74" text-anchor="start" class="t-h2">Left: the blue box, once. Right: one digit case, built four times. Between them: two 6-pin plugs for each digit.</text>
+<rect x="40" y="100" width="975" height="750" rx="14" fill="#fcfdfe" stroke="#0b3f94" stroke-width="3"/>
+<text x="62" y="130" text-anchor="start" class="t-panel" style="fill:#0b3f94">In the blue box</text>
+<text x="62" y="150" text-anchor="start" class="t-sub">Resistors, fuses and the level shifter sit on the 50 x 70 mm perfboard</text>
+<rect x="1165" y="100" width="495" height="750" rx="14" fill="#fcfdfe" stroke="#44515e" stroke-width="3"/>
+<text x="1187" y="130" text-anchor="start" class="t-panel" style="fill:#44515e">In each digit case</text>
+<text x="1187" y="150" text-anchor="start" class="t-sub">The 74HC595 sits on its own small perfboard</text>
+<rect x="65" y="200" width="165" height="104" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="148" y="224" text-anchor="middle" class="t-title">USB-C socket</text>
+<text x="218" y="254" text-anchor="end" class="t-pins">VBUS</text>
+<text x="218" y="288" text-anchor="end" class="t-pins">GND</text>
+<rect x="230" y="243" width="11" height="14" fill="#44515e"/>
+<rect x="230" y="277" width="11" height="14" fill="#44515e"/>
+<path d="M241 250 L1015 250" fill="none" stroke="#d7263d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M241 284 L262 284" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M262 284 L262 298" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M251 298 L273 298" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M255 303 L269 303" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M258.5 308 L265.5 308" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="67" y="322" text-anchor="start" class="t-pins" style="fill:#707a86">5 V 3 A supply. The socket needs a 5.1 kΩ</text>
+<text x="67" y="337" text-anchor="start" class="t-pins" style="fill:#707a86">resistor on CC1 and on CC2.</text>
+<circle cx="330" cy="250" r="4" fill="#d7263d"/>
+<path d="M330 250 L330 266" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="314" y="266" width="32" height="7" fill="#d7263d"/><rect x="314" y="279" width="32" height="7" fill="#1d1d1f"/>
+<path d="M330 286 L330 292" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330 292 L330 306" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M319 306 L341 306" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M323 311 L337 311" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M326.5 316 L333.5 316" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="352" y="281" text-anchor="start" class="t-pins">1000 µF</text>
+<rect x="850" y="242" width="40" height="16" rx="3" fill="#ffffff" stroke="#d7263d" stroke-width="2.1"/>
+<text x="870" y="236" text-anchor="middle" class="t-pins">F1 to F4: resettable fuse 0.5 A, one for each digit</text>
+<rect x="420" y="340" width="225" height="490" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="532" y="364" text-anchor="middle" class="t-title"></text>
+<text x="532" y="560" text-anchor="middle" class="t-title">ESP32-S2</text>
+<text x="532" y="578" text-anchor="middle" class="t-sub">LOLIN S2 Mini</text>
+<circle cx="532" cy="250" r="4" fill="#d7263d"/>
+<path d="M532 250 L532 340" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M521 280 L543 280 L532 298 Z" fill="#d7263d"/><path d="M521 300 L543 300" stroke="#d7263d" stroke-width="3"/>
+<text x="552" y="288" text-anchor="start" class="t-pins">1N5819</text>
+<text x="552" y="302" text-anchor="start" class="t-pins" style="fill:#707a86">stripe towards the ESP32</text>
+<text x="532" y="358" text-anchor="middle" class="t-pin">VBUS</text>
+<rect x="645" y="378" width="11" height="14" fill="#44515e"/>
+<text x="635" y="390" text-anchor="end" class="t-pin">IO5</text>
+<text x="583" y="390" text-anchor="end" class="t-pins">HOME (4 pins)</text>
+<rect x="645" y="418" width="11" height="14" fill="#44515e"/>
+<text x="635" y="430" text-anchor="end" class="t-pin">IO3</text>
+<text x="583" y="430" text-anchor="end" class="t-pins">LED data</text>
+<rect x="645" y="598" width="11" height="14" fill="#44515e"/>
+<text x="635" y="610" text-anchor="end" class="t-pin">IO7</text>
+<text x="583" y="610" text-anchor="end" class="t-pins">SER</text>
+<rect x="645" y="678" width="11" height="14" fill="#44515e"/>
+<text x="635" y="690" text-anchor="end" class="t-pin">IO9</text>
+<text x="583" y="690" text-anchor="end" class="t-pins">SRCLK</text>
+<rect x="645" y="718" width="11" height="14" fill="#44515e"/>
+<text x="635" y="730" text-anchor="end" class="t-pin">IO11</text>
+<text x="583" y="730" text-anchor="end" class="t-pins">RCLK</text>
+<rect x="645" y="798" width="11" height="14" fill="#44515e"/>
+<text x="635" y="810" text-anchor="end" class="t-pin">IO14</text>
+<text x="583" y="810" text-anchor="end" class="t-pins">OE</text>
+<path d="M656 385 L1015 385" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="672" y="379" text-anchor="start" class="t-pins">IO5 = digit 1, IO6 = digit 2, IO12 = digit 3, IO13 = digit 4</text>
+<rect x="712" y="402" width="120" height="112" rx="8" fill="#e8eefb" stroke="#44515e" stroke-width="2"/>
+<text x="772" y="426" text-anchor="middle" class="t-title"></text>
+<text x="772" y="446" text-anchor="middle" class="t-pin">Level shifter</text>
+<text x="772" y="462" text-anchor="middle" class="t-pins">3.3 V to 5 V</text>
+<path d="M656 425 L701 425" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="701" y="418" width="11" height="14" fill="#44515e"/>
+<rect x="832" y="418" width="11" height="14" fill="#44515e"/>
+<text x="717" y="430" text-anchor="start" class="t-pin">LV1</text>
+<text x="827" y="430" text-anchor="end" class="t-pin">HV1</text>
+<rect x="701" y="475" width="11" height="14" fill="#44515e"/>
+<rect x="832" y="475" width="11" height="14" fill="#44515e"/>
+<text x="717" y="487" text-anchor="start" class="t-pin">LV</text>
+<text x="827" y="487" text-anchor="end" class="t-pin">HV</text>
+<path d="M701 482 L684 482" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M684 482 L684 466" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M676 466 L692 466 L684 454 Z" fill="#7b2cbf"/>
+<path d="M772 514 L772 518" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M772 518 L772 532" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M761 532 L783 532" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M765 537 L779 537" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M768.5 542 L775.5 542" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="772" y="505" text-anchor="middle" class="t-pins">GND</text>
+<path d="M843 425 L1015 425" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="928" y="417" width="34" height="16" rx="3" fill="#ffffff" stroke="#1f8a7a" stroke-width="2.1"/>
+<text x="945" y="413" text-anchor="middle" class="t-pins">330 Ω</text>
+<circle cx="868" cy="425" r="4" fill="#1f8a7a"/>
+<path d="M868 425 L868 482" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="857" y="441" width="22" height="26" rx="3" fill="#ffffff" stroke="#1f8a7a" stroke-width="2.1"/>
+<text x="884" y="458" text-anchor="start" class="t-pin">1 kΩ</text>
+<path d="M843 482 L868 482" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="868" cy="482" r="4" fill="#d7263d"/>
+<path d="M868 482 L868 512" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="868" y="527" text-anchor="middle" class="t-net" style="fill:#d7263d">+5 V</text>
+<path d="M656 605 L1015 605" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M656 685 L1015 685" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M656 725 L1015 725" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="743" y="597" width="34" height="16" rx="3" fill="#ffffff" stroke="#1b6ca8" stroke-width="2.1"/>
+<text x="760" y="593" text-anchor="middle" class="t-pins">100 Ω</text>
+<rect x="743" y="677" width="34" height="16" rx="3" fill="#ffffff" stroke="#1b6ca8" stroke-width="2.1"/>
+<text x="760" y="673" text-anchor="middle" class="t-pins">100 Ω</text>
+<rect x="743" y="717" width="34" height="16" rx="3" fill="#ffffff" stroke="#1b6ca8" stroke-width="2.1"/>
+<text x="760" y="713" text-anchor="middle" class="t-pins">100 Ω</text>
+<path d="M656 805 L1015 805" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1015 465 L925 465" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1006" y="482" text-anchor="end" class="t-pins">to LED IN of the next digit</text>
+<path d="M1015 645 L925 645" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1006" y="662" text-anchor="end" class="t-pins">to SER IN of the next digit</text>
+<path d="M1015 300 L985 300" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M985 300 L985 314" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M974 314 L996 314" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M978 319 L992 319" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M981.5 324 L988.5 324" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1015 345 L900 345" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 345 L900 329" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M892 329 L908 329 L900 317 Z" fill="#7b2cbf"/>
+<text x="913" y="327" text-anchor="start" class="t-net" style="fill:#7b2cbf">+3.3 V</text>
+<path d="M1015 765 L985 765" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M985 765 L985 779" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M974 779 L996 779" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M978 784 L992 784" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M981.5 789 L988.5 789" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="65" y="380" width="185" height="128" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="158" y="404" text-anchor="middle" class="t-title">DS3231 clock module</text>
+<text x="238" y="427" text-anchor="end" class="t-pins">VCC</text>
+<rect x="250" y="415" width="11" height="14" fill="#44515e"/>
+<text x="238" y="451" text-anchor="end" class="t-pins">GND</text>
+<rect x="250" y="439" width="11" height="14" fill="#44515e"/>
+<text x="238" y="475" text-anchor="end" class="t-pins">SDA</text>
+<rect x="250" y="463" width="11" height="14" fill="#44515e"/>
+<text x="238" y="499" text-anchor="end" class="t-pins">SCL</text>
+<rect x="250" y="487" width="11" height="14" fill="#44515e"/>
+<path d="M261 422 L290 422" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290 422 L290 406" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282 406 L298 406 L290 394 Z" fill="#7b2cbf"/>
+<text x="303" y="404" text-anchor="start" class="t-net" style="fill:#7b2cbf">+3.3 V</text>
+<path d="M261 446 L318 446" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M318 446 L318 460" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M307 460 L329 460" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M311 465 L325 465" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M314.5 470 L321.5 470" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M261 470 L300 470 L300 488 L409 488" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261 494 L280 494 L280 518 L409 518" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="409" y="481" width="11" height="14" fill="#44515e"/>
+<text x="430" y="493" text-anchor="start" class="t-pin">IO33</text>
+<text x="472" y="493" text-anchor="start" class="t-pins">SDA</text>
+<rect x="409" y="511" width="11" height="14" fill="#44515e"/>
+<text x="430" y="523" text-anchor="start" class="t-pin">IO35</text>
+<text x="472" y="523" text-anchor="start" class="t-pins">SCL</text>
+<rect x="409" y="603" width="11" height="14" fill="#44515e"/>
+<text x="430" y="615" text-anchor="start" class="t-pin">IO16</text>
+<text x="472" y="615" text-anchor="start" class="t-pins">MODE</text>
+<path d="M110 610 L244 610" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276 610 L409 610" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="244" cy="610" r="3.5" fill="#1b6ca8"/>
+<circle cx="276" cy="610" r="3.5" fill="#1b6ca8"/>
+<path d="M244 610 L272 596" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 610 L90 610" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90 610 L90 624" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M79 624 L101 624" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M83 629 L97 629" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M86.5 634 L93.5 634" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="122" y="632" text-anchor="start" class="t-pins">MODE button: time / temperature</text>
+<rect x="409" y="663" width="11" height="14" fill="#44515e"/>
+<text x="430" y="675" text-anchor="start" class="t-pin">IO18</text>
+<text x="472" y="675" text-anchor="start" class="t-pins">SETUP</text>
+<path d="M110 670 L244 670" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276 670 L409 670" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="244" cy="670" r="3.5" fill="#1b6ca8"/>
+<circle cx="276" cy="670" r="3.5" fill="#1b6ca8"/>
+<path d="M244 670 L272 656" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 670 L90 670" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90 670 L90 684" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M79 684 L101 684" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M83 689 L97 689" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M86.5 694 L93.5 694" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="122" y="692" text-anchor="start" class="t-pins">SETUP button: hold 3 s for Wi-Fi setup</text>
+<rect x="409" y="748" width="11" height="14" fill="#44515e"/>
+<text x="430" y="760" text-anchor="start" class="t-pin">3V3</text>
+<text x="472" y="760" text-anchor="start" class="t-pins">out</text>
+<path d="M409 755 L360 755" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360 755 L360 739" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M352 739 L368 739 L360 727 Z" fill="#7b2cbf"/>
+<text x="373" y="737" text-anchor="start" class="t-net" style="fill:#7b2cbf">+3.3 V</text>
+<text x="346" y="759" text-anchor="end" class="t-pins" style="fill:#7b2cbf">feeds everything marked +3.3 V</text>
+<rect x="409" y="788" width="11" height="14" fill="#44515e"/>
+<text x="430" y="800" text-anchor="start" class="t-pin">GND</text>
+<text x="472" y="800" text-anchor="start" class="t-pins"></text>
+<path d="M409 795 L360 795" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360 795 L360 809" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M349 809 L371 809" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M353 814 L367 814" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M356.5 819 L363.5 819" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="1015" y="228" width="150" height="259" rx="6" fill="#2b2f36"/>
+<text x="1090" y="204" text-anchor="middle" class="t-title">Plug A: power</text>
+<text x="1090" y="220" text-anchor="middle" class="t-sub">socket on the box side</text>
+<circle cx="1034" cy="250" r="10" fill="#d7263d"/>
+<text x="1034" y="254" text-anchor="middle" class="t-net" style="fill:#ffffff">1</text>
+<text x="1052" y="254" text-anchor="start" class="t-pin" style="fill:#ffffff">+5 V fused</text>
+<circle cx="1034" cy="300" r="10" fill="#777777"/>
+<text x="1034" y="304" text-anchor="middle" class="t-net" style="fill:#ffffff">2</text>
+<text x="1052" y="304" text-anchor="start" class="t-pin" style="fill:#ffffff">GND</text>
+<circle cx="1034" cy="345" r="10" fill="#7b2cbf"/>
+<text x="1034" y="349" text-anchor="middle" class="t-net" style="fill:#ffffff">3</text>
+<text x="1052" y="349" text-anchor="start" class="t-pin" style="fill:#ffffff">+3.3 V</text>
+<circle cx="1034" cy="385" r="10" fill="#1b6ca8"/>
+<text x="1034" y="389" text-anchor="middle" class="t-net" style="fill:#ffffff">4</text>
+<text x="1052" y="389" text-anchor="start" class="t-pin" style="fill:#ffffff">HOME</text>
+<circle cx="1034" cy="425" r="10" fill="#1f8a7a"/>
+<text x="1034" y="429" text-anchor="middle" class="t-net" style="fill:#ffffff">5</text>
+<text x="1052" y="429" text-anchor="start" class="t-pin" style="fill:#ffffff">LED IN</text>
+<circle cx="1034" cy="465" r="10" fill="#1f8a7a"/>
+<text x="1034" y="469" text-anchor="middle" class="t-net" style="fill:#ffffff">6</text>
+<text x="1052" y="469" text-anchor="start" class="t-pin" style="fill:#ffffff">LED OUT</text>
+<rect x="1015" y="583" width="150" height="244" rx="6" fill="#2b2f36"/>
+<text x="1090" y="559" text-anchor="middle" class="t-title">Plug B: signals</text>
+<text x="1090" y="575" text-anchor="middle" class="t-sub">socket on the digit side</text>
+<circle cx="1034" cy="605" r="10" fill="#1b6ca8"/>
+<text x="1034" y="609" text-anchor="middle" class="t-net" style="fill:#ffffff">1</text>
+<text x="1052" y="609" text-anchor="start" class="t-pin" style="fill:#ffffff">SER IN</text>
+<circle cx="1034" cy="645" r="10" fill="#1b6ca8"/>
+<text x="1034" y="649" text-anchor="middle" class="t-net" style="fill:#ffffff">2</text>
+<text x="1052" y="649" text-anchor="start" class="t-pin" style="fill:#ffffff">SER OUT</text>
+<circle cx="1034" cy="685" r="10" fill="#1b6ca8"/>
+<text x="1034" y="689" text-anchor="middle" class="t-net" style="fill:#ffffff">3</text>
+<text x="1052" y="689" text-anchor="start" class="t-pin" style="fill:#ffffff">SRCLK</text>
+<circle cx="1034" cy="725" r="10" fill="#1b6ca8"/>
+<text x="1034" y="729" text-anchor="middle" class="t-net" style="fill:#ffffff">4</text>
+<text x="1052" y="729" text-anchor="start" class="t-pin" style="fill:#ffffff">RCLK</text>
+<circle cx="1034" cy="765" r="10" fill="#777777"/>
+<text x="1034" y="769" text-anchor="middle" class="t-net" style="fill:#ffffff">5</text>
+<text x="1052" y="769" text-anchor="start" class="t-pin" style="fill:#ffffff">GND</text>
+<circle cx="1034" cy="805" r="10" fill="#1b6ca8"/>
+<text x="1034" y="809" text-anchor="middle" class="t-net" style="fill:#ffffff">6</text>
+<text x="1052" y="809" text-anchor="start" class="t-pin" style="fill:#ffffff">OE</text>
+<path d="M1165 250 L1215 250" fill="none" stroke="#d7263d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1215 250 L1215 234" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1207 234 L1223 234 L1215 222 Z" fill="#d7263d"/>
+<text x="1228" y="232" text-anchor="start" class="t-net" style="fill:#d7263d">+5 V</text>
+<text x="1270" y="233" text-anchor="start" class="t-pins">motor board and LED</text>
+<path d="M1165 300 L1215 300" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1215 300 L1215 314" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1204 314 L1226 314" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1208 319 L1222 319" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1211.5 324 L1218.5 324" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1165 345 L1262 345" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1262 345 L1262 329" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1254 329 L1270 329 L1262 317 Z" fill="#7b2cbf"/>
+<text x="1275" y="327" text-anchor="start" class="t-net" style="fill:#7b2cbf">+3.3 V</text>
+<text x="1322" y="328" text-anchor="start" class="t-pins">74HC595</text>
+<path d="M1165 385 L1242 385" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1274 385 L1350 385" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1242" cy="385" r="3.5" fill="#1b6ca8"/>
+<circle cx="1274" cy="385" r="3.5" fill="#1b6ca8"/>
+<path d="M1242 385 L1270 371" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1350 385 L1362 385" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1362 385 L1362 399" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1351 399 L1373 399" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1355 404 L1369 404" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1358.5 409 L1365.5 409" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="1378" y="389" text-anchor="start" class="t-pins">homing switch, C and NO</text>
+<rect x="1430" y="408" width="170" height="78" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="1515" y="432" text-anchor="middle" class="t-title"></text>
+<text x="1532" y="442" text-anchor="middle" class="t-title">WS2812B</text>
+<text x="1532" y="460" text-anchor="middle" class="t-sub">1 or 2 pixels</text>
+<rect x="1419" y="418" width="11" height="14" fill="#44515e"/>
+<text x="1436" y="430" text-anchor="start" class="t-pin">DIN</text>
+<path d="M1165 425 L1419 425" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1419" y="458" width="11" height="14" fill="#44515e"/>
+<text x="1436" y="470" text-anchor="start" class="t-pin">DOUT</text>
+<path d="M1165 465 L1419 465" fill="none" stroke="#1f8a7a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1600 425 L1625 425" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1625 425 L1625 409" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1617 409 L1633 409 L1625 397 Z" fill="#d7263d"/>
+<path d="M1600 465 L1625 465" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1625 465 L1625 479" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1614 479 L1636 479" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1618 484 L1632 484" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1621.5 489 L1628.5 489" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="1320" y="560" width="150" height="270" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="1395" y="584" text-anchor="middle" class="t-title"></text>
+<text x="1395" y="582" text-anchor="middle" class="t-title">74HC595</text>
+<path d="M1395 560 L1395 548" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1395 548 L1395 532" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1387 532 L1403 532 L1395 520 Z" fill="#7b2cbf"/>
+<text x="1408" y="532" text-anchor="start" class="t-pins">+3.3 V to pins 16 and 10, 100 nF to GND</text>
+<rect x="1309" y="598" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="610" text-anchor="start" class="t-pins">14 SER</text>
+<path d="M1165 605 L1309 605" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="638" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="650" text-anchor="start" class="t-pins">9 QH′</text>
+<path d="M1165 645 L1309 645" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="678" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="690" text-anchor="start" class="t-pins">11 SRCLK</text>
+<path d="M1165 685 L1309 685" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="718" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="730" text-anchor="start" class="t-pins">12 RCLK</text>
+<path d="M1165 725 L1309 725" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="758" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="770" text-anchor="start" class="t-pins">8 GND</text>
+<path d="M1165 765 L1309 765" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1309" y="798" width="11" height="14" fill="#44515e"/>
+<text x="1326" y="810" text-anchor="start" class="t-pins">13 OE</text>
+<path d="M1165 805 L1309 805" fill="none" stroke="#1b6ca8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1200 805 L1200 838" fill="none" stroke="#7b2cbf" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1200" cy="805" r="4" fill="#7b2cbf"/>
+<rect x="1190" y="811" width="20" height="20" rx="3" fill="#ffffff" stroke="#7b2cbf" stroke-width="2.1"/>
+<text x="1216" y="826" text-anchor="start" class="t-pins" style="fill:#7b2cbf">10 kΩ to +3.3 V</text>
+<rect x="1540" y="590" width="105" height="190" rx="8" fill="#f4f6f8" stroke="#44515e" stroke-width="2"/>
+<text x="1592" y="614" text-anchor="middle" class="t-title">ULN2003</text>
+<text x="1592" y="632" text-anchor="middle" class="t-sub">board</text>
+<rect x="1470" y="643" width="11" height="14" fill="#44515e"/>
+<text x="1464" y="655" text-anchor="end" class="t-pins">QB 1</text>
+<rect x="1529" y="643" width="11" height="14" fill="#44515e"/>
+<text x="1546" y="655" text-anchor="start" class="t-pin">IN1</text>
+<path d="M1481 650 L1529 650" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1470" y="673" width="11" height="14" fill="#44515e"/>
+<text x="1464" y="685" text-anchor="end" class="t-pins">QC 2</text>
+<rect x="1529" y="673" width="11" height="14" fill="#44515e"/>
+<text x="1546" y="685" text-anchor="start" class="t-pin">IN2</text>
+<path d="M1481 680 L1529 680" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1470" y="703" width="11" height="14" fill="#44515e"/>
+<text x="1464" y="715" text-anchor="end" class="t-pins">QD 3</text>
+<rect x="1529" y="703" width="11" height="14" fill="#44515e"/>
+<text x="1546" y="715" text-anchor="start" class="t-pin">IN3</text>
+<path d="M1481 710 L1529 710" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1470" y="733" width="11" height="14" fill="#44515e"/>
+<text x="1464" y="745" text-anchor="end" class="t-pins">QE 4</text>
+<rect x="1529" y="733" width="11" height="14" fill="#44515e"/>
+<text x="1546" y="745" text-anchor="start" class="t-pin">IN4</text>
+<path d="M1481 740 L1529 740" fill="none" stroke="#c77914" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1592 590 L1592 582" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1592 582 L1592 566" fill="none" stroke="#d7263d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1584 566 L1600 566 L1592 554 Z" fill="#d7263d"/>
+<path d="M1592 780 L1592 784" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1592 784 L1592 798" fill="none" stroke="#1d1d1f" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1581 798 L1603 798" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1585 803 L1599 803" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1588.5 808 L1595.5 808" stroke="#1d1d1f" stroke-width="2.3" stroke-linecap="round"/>
+<text x="1645" y="830" text-anchor="end" class="t-pins" style="fill:#c77914">28BYJ-48 plugs into the board</text>
+<text x="40" y="896" text-anchor="start" class="t-cap">WHAT DIFFERS FROM DIGIT TO DIGIT</text>
+<text x="40" y="926" text-anchor="start" class="t-pin"></text>
+<text x="190" y="926" text-anchor="start" class="t-pin">Digit 1</text>
+<text x="350" y="926" text-anchor="start" class="t-pin">Digit 2</text>
+<text x="520" y="926" text-anchor="start" class="t-pin">Digit 3</text>
+<text x="690" y="926" text-anchor="start" class="t-pin">Digit 4</text>
+<path d="M40 936 H850" stroke="#d5dbe1" stroke-width="1"/>
+<text x="40" y="956" text-anchor="start" class="t-pin">Shows</text>
+<text x="190" y="956" text-anchor="start" class="t-note">tens of hours</text>
+<text x="350" y="956" text-anchor="start" class="t-note">hours</text>
+<text x="520" y="956" text-anchor="start" class="t-note">tens of minutes</text>
+<text x="690" y="956" text-anchor="start" class="t-note">minutes</text>
+<path d="M40 966 H850" stroke="#d5dbe1" stroke-width="1"/>
+<text x="40" y="986" text-anchor="start" class="t-pin">SER IN from</text>
+<text x="190" y="986" text-anchor="start" class="t-note">IO7</text>
+<text x="350" y="986" text-anchor="start" class="t-note">SER OUT of digit 1</text>
+<text x="520" y="986" text-anchor="start" class="t-note">SER OUT of digit 2</text>
+<text x="690" y="986" text-anchor="start" class="t-note">SER OUT of digit 3</text>
+<path d="M40 996 H850" stroke="#d5dbe1" stroke-width="1"/>
+<text x="40" y="1016" text-anchor="start" class="t-pin">LED IN from</text>
+<text x="190" y="1016" text-anchor="start" class="t-note">level shifter</text>
+<text x="350" y="1016" text-anchor="start" class="t-note">LED OUT of digit 1</text>
+<text x="520" y="1016" text-anchor="start" class="t-note">LED OUT of digit 2</text>
+<text x="690" y="1016" text-anchor="start" class="t-note">LED OUT of digit 3</text>
+<path d="M40 1026 H850" stroke="#d5dbe1" stroke-width="1"/>
+<text x="40" y="1046" text-anchor="start" class="t-pin">HOME to</text>
+<text x="190" y="1046" text-anchor="start" class="t-note">IO5</text>
+<text x="350" y="1046" text-anchor="start" class="t-note">IO6</text>
+<text x="520" y="1046" text-anchor="start" class="t-note">IO12</text>
+<text x="690" y="1046" text-anchor="start" class="t-note">IO13</text>
+<path d="M40 1056 H850" stroke="#d5dbe1" stroke-width="1"/>
+<text x="40" y="1076" text-anchor="start" class="t-pin">+5 V through</text>
+<text x="190" y="1076" text-anchor="start" class="t-note">F1</text>
+<text x="350" y="1076" text-anchor="start" class="t-note">F2</text>
+<text x="520" y="1076" text-anchor="start" class="t-note">F3</text>
+<text x="690" y="1076" text-anchor="start" class="t-note">F4</text>
+<text x="40" y="1118" text-anchor="start" class="t-note">SRCLK, RCLK, OE, GND and +3.3 V go to all four digits. SER OUT and LED OUT of digit 4 stay open.</text>
+<text x="40" y="1138" text-anchor="start" class="t-note">Digit 1 is on the left, seen from the front.</text>
+<text x="40" y="1184" text-anchor="start" class="t-cap">WIRES</text>
+<text x="40" y="1206" text-anchor="start" class="t-note">USB-C socket to perfboard: 20 to 22 AWG. +5 V and GND to each digit: 24 to 26 AWG. Signals: 26 to 28 AWG.</text>
+<text x="40" y="1226" text-anchor="start" class="t-note">Plugs: 6-pin JST-SM pairs or similar, which fit only one way round. They must pass the 18 x 13 mm hole in the case.</text>
+<text x="40" y="1246" text-anchor="start" class="t-note">Give plug A its socket on the box side and plug B on the digit side. Then the two cannot be swapped.</text>
+<text x="890" y="896" text-anchor="start" class="t-cap">NOTES</text>
+<text x="890" y="922" text-anchor="start" class="t-note">1  Level shifter: the 4-channel module with J1 transistors and 10 kΩ resistors (marked 103). Those resistors are too weak for</text>
+<text x="906" y="943" text-anchor="start" class="t-note">the fast LED signal, so add 1 kΩ between HV1 and HV. Channels 2 to 4 stay open. Keep its lead to digit 1 short.</text>
+<text x="906" y="964" text-anchor="start" class="t-note">A 74AHCT125 works as well, without the 1 kΩ.</text>
+<text x="890" y="985" text-anchor="start" class="t-note">2  The 74HC595s run from 3.3 V, not 5 V: at 5 V they would not read the ESP32's 3.3 V signals reliably.</text>
+<text x="890" y="1006" text-anchor="start" class="t-note">3  The 10 kΩ at OE is meant to keep all motors off until the ESP32 is ready.</text>
+<text x="890" y="1027" text-anchor="start" class="t-note">4  A resettable fuse for each digit limits the current through its thin wires. Hold 0.5 A, trip about 1 A.</text>
+<text x="890" y="1048" text-anchor="start" class="t-note">5  The diode keeps a computer on the ESP32's own USB socket from feeding the motors. Still unplug the clock first.</text>
+<text x="890" y="1069" text-anchor="start" class="t-note">6  Clock module at 3.3 V: a rechargeable LIR2032 would never charge. Use a CR2032 and remove resistor R5 (marked 201)</text>
+<text x="906" y="1090" text-anchor="start" class="t-note">or the diode beside it, so that nothing can try to charge the cell.</text>
+<text x="890" y="1111" text-anchor="start" class="t-note">7  If the USB-C supply switches off when you plug in, use 470 µF instead of 1000 µF.</text>
+<text x="890" y="1132" text-anchor="start" class="t-note">8  Connect all grounds, and check +5 V against GND with a meter before the first power-on.</text>
+<path d="M890 1190 L924 1190" fill="none" stroke="#d7263d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="932" y="1194" text-anchor="start" class="t-note">+5 V</text>
+<path d="M1010 1190 L1044 1190" fill="none" stroke="#7b2cbf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1052" y="1194" text-anchor="start" class="t-note">+3.3 V</text>
+<path d="M1130 1190 L1164 1190" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1172" y="1194" text-anchor="start" class="t-note">GND</text>
+<path d="M1250 1190 L1284 1190" fill="none" stroke="#1b6ca8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1292" y="1194" text-anchor="start" class="t-note">signal</text>
+<path d="M1370 1190 L1404 1190" fill="none" stroke="#1f8a7a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1412" y="1194" text-anchor="start" class="t-note">LED data</text>
+<path d="M1490 1190 L1524 1190" fill="none" stroke="#c77914" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1532" y="1194" text-anchor="start" class="t-note">motor</text>
 </svg>

@@ -19,11 +19,11 @@ Covered in the press:
 | | **v1 — Arduino Nano + GPS** | **v2 — ESP32-S2 + DS3231** |
 |---|---|---|
 | Controller | Arduino Nano (5 V) | ESP32-S2, e.g. LOLIN S2 Mini (3.3 V) |
-| Time source | NEO-6M GPS | DS3231 RTC (ZS-042) |
+| Time source | NEO-6M GPS | Wi-Fi, with a DS3231 clock module (ZS-042) as backup |
 | Temperature | DS18B20 + 4.7 kΩ | DS3231's built-in sensor |
 | Homing switches | to +5 V, 6× 10 kΩ pull-downs | to GND, internal pull-ups |
 | 74HC595 supply | 5 V | 3.3 V (or use 74HCT595 at 5 V) |
-| LED data | direct from D3 | via a 74AHCT125 level shifter |
+| LED data | direct from D3 | via a 3.3 V to 5 V level shifter |
 | Needs a sky view | yes | no |
 | Printed parts | [`Models/`](Models/) (original) | [`Models/v2/`](Models/v2/) |
 | Lit digit | the one below the middle | the middle one |
@@ -71,9 +71,7 @@ the longest move, `9` to `0`, takes about 24 seconds.
   **4075.8 half-steps**, not 4096.
 - One digit is 30.00 mm, which is **2208 half-steps**.
 
-v1 uses 2240, which is 0.4 mm too far per digit. The v2 firmware currently uses
-2211, close but not exact. It is on the
-[open issues list](Docs/open-issues.md#still-open-firmware-on-hold).
+v1 uses 2240, which is 0.4 mm too far per digit. v2 uses 2208.
 
 ---
 
@@ -144,8 +142,8 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 
 > [!IMPORTANT]
 > Build and run **one** digit before you print the other three. The design has
-> been checked in 3D but not built. The v2 firmware still has to be updated for
-> the new mechanics.
+> been checked in 3D and the movement code in a simulation, but nothing has been
+> built yet.
 
 ---
 
@@ -160,7 +158,7 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | 4 | 74HC595 shift register | DIP-16. See each guide for the supply voltage |
 | 4 | WS2812B LED | v2: single pixels cut from a 60 LEDs/m strip, one per digit. Eight for a more even light, [see the guide](Docs/assembly.md#5-fit-the-case-in-this-order) |
 | **4** | **Microswitch** | **Homing. v2: 12.8 × 5.8 × 6.5 mm lever type. Missing from the original parts list** |
-| **2** | **Momentary pushbutton** | **Mode and DST. Missing from the original list** |
+| **2** | **Momentary pushbutton** | **v1: mode and DST. v2: mode and Wi-Fi setup. Missing from the original list** |
 | 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A. v2: USB-C, with a panel socket |
 | 1 | 1000 µF electrolytic | Across the 5 V rail |
 | 4 | 100 nF ceramic | One per 74HC595, across VCC/GND |
@@ -173,8 +171,9 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 
 **v1** adds: Arduino Nano · NEO-6M GPS · DS18B20 + 4.7 kΩ · **6 × 10 kΩ pull-downs**.
 
-**v2** adds: ESP32-S2 board · DS3231 (ZS-042) + cell · 74AHCT125.
-No pull-down resistors, no DS18B20, no 4.7 kΩ.
+**v2** adds: ESP32-S2 board · DS3231 (ZS-042) + cell · 3.3 V to 5 V level shifter ·
+USB-C socket · 4 resettable fuses · diode · resistors · 8 plugs. The full list is in the
+[v2 guide](Docs/v2-esp32s2-rtc.md#parts). No pull-down resistors, no DS18B20, no 4.7 kΩ.
 
 > **The limit switches really are required.** The original parts list has no
 > switches in it at all, and Hackaday mentions only one. The firmware homes **all
@@ -195,7 +194,7 @@ drives one motor from **QB–QE only** (IC pins 1–4):
 | U3 | U2 QH′ | QB QC QD QE → IN1 IN2 IN3 IN4 | digit 3 — minutes, tens |
 | U4 | U3 QH′ | QB QC QD QE → IN1 IN2 IN3 IN4 | digit 4 — minutes, units |
 
-On every chip: **pin 13 (OE) to GND**, **pin 10 (SRCLR) to VCC**, pin 16 to VCC,
+On every chip: **pin 13 (OE)** to GND in v1, and to IO14 with 10 kΩ to 3.3 V in v2. **Pin 10 (SRCLR) to VCC**, pin 16 to VCC,
 pin 8 to GND. SRCLK (pin 11) and RCLK (pin 12) are bussed to all four chips; SER
 (pin 14) goes to U1 only.
 
@@ -207,6 +206,8 @@ offsets are 0, 8, 16 and 24.
 
 ## First power-on
 
+This is for v1. For v2, see [its own guide](Docs/v2-esp32s2-rtc.md#first-power-on).
+
 1. **Before connecting the motors**, power the board alone and confirm nothing gets
    warm and the LEDs light.
 2. Connect the motors. At power-on all four strips should drive **downwards** until
@@ -216,7 +217,6 @@ offsets are 0, 8, 16 and 24.
 4. If a strip doesn't move at all, check the ULN2003 IN1–IN4 order: the half-step
    sequence is direction-sensitive and a swapped pair makes the motor buzz without
    turning.
-5. Once homed, [set the time](#setting-the-time).
 
 ### Calibrating the digit offset
 
@@ -225,48 +225,25 @@ in exactly the same place. If digit *n* sits high or low in its window, adjust t
 axis's offset only:
 
 - **v1** — `MOTORS[x][2]` in `ArduinoCode.ino` (values are 8-step cycles: 20, 30, 30, 10)
-- **v2** — `HOME_OFFSET[]` in `StepperClockESP32.ino` (values are half-steps: 160, 240, 240, 80)
+- **v2** — with **Up** and **Down** on the clock's web page, about 0.1 mm at a time
 
-One cycle in v1 equals 8 half-steps in v2, equals about 0.11 mm of strip travel.
+One cycle in v1 is about 0.11 mm of strip travel.
 
 ---
 
 ## Setting the time
 
-**There is no web interface and no app.** Neither version has one.
+### v2 — with your phone
 
-### v2 — over USB serial
+1. A new clock starts setup by itself. Later, hold the **SETUP** button for 3 seconds.
+   The digits turn purple and show a code.
+2. Join the Wi-Fi network **StepperClock-Setup**. The password is `clock-` followed by
+   the code, for example `clock-4821`.
+3. On the page that opens (or `http://192.168.4.1`), check the time zone and connect the
+   clock to your Wi-Fi. It then sets itself, also for summer time.
 
-You only need to do this once; the RTC's cell keeps time across power cuts.
-
-1. Unplug the clock and take off the back panel. The USB-C socket on the box only
-   brings in power. Connect the ESP32-S2's own USB socket with the **5 V supply
-   switched off** (the S2 Mini has no isolation diode on its 5 V pin — don't run
-   both at once).
-2. Open the Arduino IDE Serial Monitor at **115200 baud**.
-3. Set the line ending to **Newline**. The sketch reads up to `\n`, so with
-   "No line ending" it never sees a complete command.
-4. Send the time in this exact format:
-
-   ```
-   T 2026-12-22 22:15:00
-   ```
-
-   It answers `RTC set.` Anything it can't parse gets
-   `Use: T YYYY-MM-DD HH:MM:SS`.
-
-The DS3231 stores this as **local standard time** — set your winter/standard
-time here, not the current clock-on-the-wall time if daylight saving is active.
-
-**Daylight saving** is a separate flag: **hold SW2 down while powering on** to
-toggle the +1 h offset. It is kept in NVS, so it survives a power cut, and the
-current setting is printed over serial at every boot.
-
-On later boots the sketch just reads the RTC and says nothing. If the backup cell
-has gone flat it detects that, falls back to the sketch's build time — close, but
-wrong by however long ago you compiled it — and prints a warning telling you to
-set it again. A clock that is wrong by hours after a power cut means the cell,
-not the firmware.
+No Wi-Fi? Choose **Set the time from this device** instead. The clock module keeps the
+time through power cuts. More in the [v2 guide](Docs/v2-esp32s2-rtc.md#set-the-time).
 
 ### v1 — nothing to set
 
@@ -274,14 +251,6 @@ v1 has no time setting at all. It reads `$GPRMC` sentences from the GPS and
 applies a fixed offset: **UTC+1**, or **UTC+2 if SW2 is held down at power-on**.
 It needs a view of the sky, a cold fix can take several minutes, and until it
 gets one the display shows nothing useful.
-
-### Adding NTP
-
-The ESP32-S2 has WiFi, so NTP and a configuration page are both possible — they
-are simply not implemented. If you add them, keep all network work off the
-stepping path: the motor timing is a `micros()` loop in `loop()`, and a blocking
-HTTP or WiFi call will show up as a visible stutter in a moving digit. On an
-ESP32-S3 the clean answer is to pin the stepper task to the second core.
 
 ---
 
