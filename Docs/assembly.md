@@ -1,7 +1,8 @@
 # Assembling the clock (v2)
 
-This guide builds one digit from start to finish, then joins four of them. It
-uses the v2 parts in [`Models/v2/`](../Models/v2/).
+This guide builds one digit from start to finish, then puts four of them on the
+blue box that holds the controller. It uses the v2 parts in
+[`Models/v2/`](../Models/v2/).
 
 > [!IMPORTANT]
 > Nothing here has been built yet. The fits were checked in the 3D model, not on
@@ -27,6 +28,7 @@ size stays the same.
 | Driver board | Loose | Two screws, resting on a ledge |
 | Wires | No way out through the back | 18 x 13 mm opening |
 | Front cover | Touches the strip | 0.3 mm of space |
+| Backing | Wooden board | Blue box with the controller inside |
 
 ---
 
@@ -44,10 +46,15 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 | `gear.stl` | 4 | any | Print slowly, clean the teeth |
 | `cover.stl` | 4 | any | 49.18 mm opening |
 | `splice_key.stl` | 4 | any | Joins the strip halves |
-| `key_long.stl` | 3 | any | Joins cases, upper channel |
-| `key_short.stl` | 3 | any | Joins cases, lower channel |
+| `key_long.stl` | 3 | any | Optional. Joins cases, upper channel |
+| `key_short.stl` | 3 | any | Optional. Joins cases, lower channel |
+| `front_tray.stl` | 1 | **blue** | The box, 250 x 190 x 17 mm. Prints face down. Needs a 256 mm bed |
+| `back_panel.stl` | 1 | any | **5 walls, 60% infill:** it carries the clock |
+| `usb_insert.stl` | 1 | blue | 4 walls, 60% infill. Holds the USB-C socket |
+| `board_clip.stl` | 6 | any | Hold the boards in the box |
 
-No supports are needed.
+No supports are needed. The front and the back panel are large and flat, so use a
+brim and a clean, warm bed. The bed's surface shows on the blue front.
 
 **The strip colour change.** The strips print face down. Start in black and
 change to white at **Z = 2.55 mm** (2.6 mm with 0.2 mm layers). The next 0.4 mm
@@ -74,7 +81,24 @@ screw. Keep the inside white.
 | 2 x M2.5 x 6 self-tapping screws | Light box. Heads 5 mm wide or less, no washers |
 | 2 x M3 x 6 self-tapping screws | Driver board |
 | 4 x M2.5 x 6 self-tapping screws | Front cover. Longer ones hit the bottom of the hole |
-| 2 wood screws, up to 4.5 mm | Case to the backing board |
+| 2 x M4 x 10 button head screws, 2 x M4 nuts | Case to the blue box. Heads up to 2.2 mm high |
+
+**And once, for the box**
+
+| Part | Must fit |
+|---|---|
+| USB-C socket for panel mounting | Two screw ears 12 to 18 mm apart, flange up to 27 x 10 x 1.6 mm, body up to 11.4 x 9 mm. It must be rated for 5 V 3 A and have the two 5.1 k CC resistors, or a USB-C charger gives no power |
+| USB-C power supply, 5 V 3 A | |
+| ESP32-S2 board | 34.3 x 25.4 mm |
+| DS3231 module | 38 x 22 x 14 mm |
+| Perfboard | 50 x 70 mm |
+| 1000 uF capacitor | 10 x 20 mm |
+| 2 push buttons | 7 mm thread |
+| 10 x M3 x 10 countersunk screws | Back panel. They cut their own thread |
+| 6 x M2.5 x 6 self-tapping screws | Board clips |
+| 2 x M3 x 8 screws and nuts | USB socket |
+| 2 wall screws, 4 mm | Heads up to 9 mm wide, with plugs that suit your wall |
+| Cable ties, 3 mm | |
 
 Test every screw in a printed case before you fit the electronics.
 
@@ -120,9 +144,11 @@ The order matters: each part blocks the screws of the one before.
 
 ![Cut through the middle](assembly-side.svg)
 
-1. **Case to the board.** Drill a hole of about 20 mm in the backing board
-   behind the cable opening. Screw the case on through its two 5 mm holes. The
-   driver board covers these screws later.
+1. **Case to the blue box.** Press two M4 nuts into their pockets on the inside of
+   the box. Screw the case on from the front with two M4 x 10 screws. The driver
+   board covers these screws later, so this comes first. If you test the first digit
+   without the box, you have to take its light box and driver board out again for
+   this step.
 2. **Homing switch.** Lead its wires through the slot in the holder, up the
    right wall and out of the cable opening. Push the switch into the lower right
    corner: **lever towards you, hinge at the top.** Fix it with a small dab of
@@ -206,19 +232,60 @@ must land on the case about 2 mm further on.
 
 Leave the strip near the middle of its travel before the first powered run.
 
-## 8. Join the four digits
+## 8. The blue box
 
 ![The whole clock](assembly-clock.svg)
 
-- The cases join through the channels in their side walls: **long key above,
-  short key below.** A long key does not fit below, because the motor is there.
-- Joined tightly, the four cases are 208 mm wide. The keys also allow a small
-  gap, as in the original photos.
-- The strips reach **314 mm above and below** the centre. Keep that area free.
-- The strips run about 29 mm in front of the backing board, so the board needs
-  **no slots**, and the electronics can sit on its back.
-- Put the controller (ESP32-S2, clock module, level shifter) on the back of the
-  board, near the cable holes.
+The box is the backplate of the clock. The four cases sit on its front, 55 mm from
+middle to middle, so there are 3 mm between them. The box sets their places, so the
+joining keys are optional. If you use them, push them in while you put the cases on.
+
+### Fit the parts
+
+![Inside the blue box](assembly-box.svg)
+
+1. **USB socket.** Lay its flange into the shallow pocket of the insert, and fix its
+   ears with two M3 x 8 screws and nuts. Slide the insert into the bottom edge from
+   behind.
+2. **Buttons.** Seen from the front, both are on the right of the bottom edge. The
+   inner one switches between time and temperature, the outer one sets summer time.
+3. **Boards.** Lay each board on its four corner pads. Turn two clips over its edges
+   and fix them with M2.5 x 6 screws. No metal may touch the boards.
+4. **Capacitor.** Lay it between its two ribs. Mind the polarity.
+5. **Wires.** Each digit's cable comes through the hole behind its case. Tie the USB
+   lead and the digit cables to the four loops, and keep the upper part of the box
+   free: the wall screws hook in there.
+6. **Back panel.** Do this last, with ten M3 x 10 screws. Their heads must lie
+   flush. The window in the panel belongs over the coin cell.
+
+The [v2 wiring guide](v2-esp32s2-rtc.md) shows the connections. It still shows a
+barrel jack for the 5 V supply. The USB-C socket takes its place.
+
+> [!NOTE]
+> The USB-C socket on the box only brings in power. For new firmware or to set the
+> time you need the controller's own USB socket, with the back panel off. **Unplug
+> the power first:** never connect both at once.
+
+### Hang it on the wall
+
+1. Fit two wall screws level with each other, **160 mm apart**. They end up 21 mm
+   below the top edge of the box, or 74 mm above the middle of the digits.
+2. Leave the underside of each head **5.5 to 6 mm off the wall**.
+3. Keep the wall clear for 314 mm above and below the middle of the digits.
+4. Hold the box about 11 mm to the left of its final place, and put it over both
+   heads. **Slide it 11 mm to the right, then let it down 3.5 mm.**
+5. Lift it gently. It should rise about 4 mm and then stop. If it comes off, the
+   screws are not in the hooks.
+6. Plug in the USB cable. The hooks are meant to keep the box on the wall when you
+   push the plug in from below.
+
+To take it off, unplug it, lift it 4 mm, slide it to the left and pull it away.
+
+> [!WARNING]
+> The clock weighs roughly 1.5 kg. Use plugs and screws that suit your wall, and do
+> not pull at the bottom edge: that puts about nine times the force on the screws.
+> The strength was only calculated, never tested. Have someone with experience check
+> it before you hang it where it could fall on somebody.
 
 ---
 
@@ -243,6 +310,9 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 | White layer | 0.4 |
 | Travel 0 to 9 | 270 |
 | End stops | 2.0 past digit 0 and 2.0 past digit 9 |
+| Blue box, outside | 250 x 190 x 17 |
+| Digits on the box | 55.00 apart, 3.0 between the cases |
+| Wall screws | (-80, 74) and (80, 74) from the middle of the box |
 
 Smallest gaps in the 3D model over the full travel:
 

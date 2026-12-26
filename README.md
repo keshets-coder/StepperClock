@@ -113,9 +113,13 @@ thin; print them flat and watch for warping.
 
 ### The backing
 
-Both articles show the clock mounted on a **wooden cutting board**. That is the
-whole frame — the printed connectors hold the four cases in a row and the assembly
-is fixed to the board. Any flat board of about 400 × 200 mm works.
+**v2** has its own blue box, 250 × 190 × 17 mm. It is the backplate, holds the
+controller and hangs on two wall screws. It needs a printer with a 256 mm bed. See
+the [assembly guide](Docs/assembly.md#8-the-blue-box).
+
+**v1:** both articles show the clock mounted on a **wooden cutting board**. That is
+the whole frame — the printed connectors hold the four cases in a row and the
+assembly is fixed to the board. Any flat board of about 400 × 200 mm works.
 
 Four cases side by side are 208 × 77 mm. The strips reach **314 mm above and
 below** the centre, so keep that area clear. They run about 29 mm in front of the
@@ -135,7 +139,8 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | **[Inside one case](Docs/assembly-inside.svg)** | Where every part sits, from the front |
 | **[Cut from the side](Docs/assembly-side.svg)** | How the parts stack, and the light path |
 | **[Homing switch and bump](Docs/assembly-homing.svg)** | How a strip finds its zero |
-| **[The whole clock](Docs/assembly-clock.svg)** | Four digits, the board and the controller |
+| **[The whole clock](Docs/assembly-clock.svg)** | Four digits on the blue box |
+| **[Inside the blue box](Docs/assembly-box.svg)** | Where the controller and the other boards go |
 
 > [!IMPORTANT]
 > Build and run **one** digit before you print the other three. The design has
@@ -156,12 +161,12 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | 4 | WS2812B LED | v2: single pixels cut from a 60 LEDs/m strip, one per digit. Eight for a more even light, [see the guide](Docs/assembly.md#5-fit-the-case-in-this-order) |
 | **4** | **Microswitch** | **Homing. v2: 12.8 × 5.8 × 6.5 mm lever type. Missing from the original parts list** |
 | **2** | **Momentary pushbutton** | **Mode and DST. Missing from the original list** |
-| 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A |
+| 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A. v2: USB-C, with a panel socket |
 | 1 | 1000 µF electrolytic | Across the 5 V rail |
 | 4 | 100 nF ceramic | One per 74HC595, across VCC/GND |
 | 1 | 330 Ω resistor | In series with the WS2812B data line |
 | — | Perfboard, header, wire | |
-| 1 | Wooden cutting board | ~400 × 200 mm backing |
+| 1 | Wooden cutting board | v1 only, ~400 × 200 mm. v2 uses the printed blue box |
 | — | Self-tapping screws, M2.5 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
 
 ### Version-specific
@@ -234,8 +239,10 @@ One cycle in v1 equals 8 half-steps in v2, equals about 0.11 mm of strip travel.
 
 You only need to do this once; the RTC's cell keeps time across power cuts.
 
-1. Connect the ESP32-S2 to USB with the **5 V supply switched off** (the S2 Mini
-   has no isolation diode on its 5 V pin — don't run both at once).
+1. Unplug the clock and take off the back panel. The USB-C socket on the box only
+   brings in power. Connect the ESP32-S2's own USB socket with the **5 V supply
+   switched off** (the S2 Mini has no isolation diode on its 5 V pin — don't run
+   both at once).
 2. Open the Arduino IDE Serial Monitor at **115200 baud**.
 3. Set the line ending to **Newline**. The sketch reads up to `\n`, so with
    "No line ending" it never sees a complete command.
@@ -291,6 +298,7 @@ Docs/
   assembly-side.svg       cut from the side
   assembly-homing.svg     homing switch and bump
   assembly-clock.svg      all four digits
+  assembly-box.svg        the open blue box
   open-issues.md        what is solved and what is left
   v1-nano-gps.md        v1 build guide
   v1-wiring-diagram.svg

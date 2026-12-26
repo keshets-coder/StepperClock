@@ -6,7 +6,8 @@ Writes four SVGs into Docs/:
   assembly-inside.svg   the open case from the front, strip and cover removed
   assembly-side.svg     a cut through the middle of the case, seen from the side
   assembly-homing.svg   the bump and the homing switch, in three positions
-  assembly-clock.svg    all four digits, the board and the wiring route
+  assembly-clock.svg    all four digits on the blue box
+  assembly-box.svg      the open box from behind, with the boards
 
 Coordinates are millimetres in the frame of the 3D model: x right, y up,
 z towards the viewer, origin in the middle of the window.
@@ -329,15 +330,15 @@ def homing():
 # ================================================================== clock ===
 def clock():
     s = Svg(1240, 1000, "The whole clock",
-            "Four cases side by side, showing 12:34. To scale. The strips run in "
-            "front of the backing board, so it needs no slots.")
+            "Four cases on the blue box, 3 mm apart, showing 12:34. To scale. "
+            "The strips run in front of the box.")
     k, oy = 1.32, 520
-    x0 = 620 - 104 * k
+    x0 = 620 - 108.5 * k
     top, bot = oy - 313.5 * k, oy + 313.5 * k
-    s.rect(620 - 160 * k, oy - 100 * k, 320 * k, 200 * k, "#ead9bd", "#b89b6a", 2, 10)
-    s.rect(x0, top, 208 * k, bot - top, "none", C_DIM, 1.3, 0, "6 5")
+    s.rect(620 - 125 * k, oy - 95 * k, 250 * k, 190 * k, "#0b3f94", "#08306f", 2, 4)
+    s.rect(x0, top, 217 * k, bot - top, "none", C_DIM, 1.3, 0, "6 5")
     for i, d in enumerate((1, 2, 3, 4)):
-        cx = x0 + (26 + 52 * i) * k
+        cx = x0 + (26 + 55 * i) * k
         ys = oy - (43.5 + 30 * d) * k
         s.rect(cx - 26 * k, oy - 38.5 * k, 52 * k, 77 * k, C_CASE, C_EDGE, 1.6, 9)
         s.rect(cx - 22.25 * k, ys, 44.5 * k, 357 * k, C_BLACK, C_EDGE, 1.2)
@@ -351,15 +352,73 @@ def clock():
               f'M{cx-26*k:.1f} {oy-wy*k:.1f}h{52*k:.1f}v{77*k:.1f}h{-52*k:.1f}Z '
               f'M{cx-w*k:.1f} {oy-h*k:.1f}V{oy-4.5*k:.1f}L{cx-16.57*k:.1f} {oy:.1f}L{cx-w*k:.1f} {oy+4.5*k:.1f}V{oy+h*k:.1f}'
               f'H{cx+w*k:.1f}V{oy+4.5*k:.1f}L{cx+16.57*k:.1f} {oy:.1f}L{cx+w*k:.1f} {oy-4.5*k:.1f}V{oy-h*k:.1f}Z"/>')
-    s.rect(620 - 60 * k, oy + 47 * k, 120 * k, 42 * k, "none", "#b57bea", 2.6, 5, "7 4")
+    s.rect(620 - 6 * k, oy + 93 * k, 12 * k, 5 * k, "#25272b", "#25272b", 1, 2)
     s.dim_v(top, bot, x0 - 90, "strips sweep 627 mm between 0 and 9")
     s.dim_v(oy - 38.5 * k, oy + 38.5 * k, x0 - 30, "77")
     R = 890
-    call(s, (620 + 104 * k, top + 60), R, 170, "Keep this area clear", ["Dashed outline. Nothing may stick out", "of the board here in front of its face", "by more than about 25 mm."])
-    call(s, (620 + 96 * k, oy), R, 420, "Four identical cases", ["208 mm wide when they touch.", "Upper keys 32 mm, lower keys 17 mm."])
-    call(s, (620 + 150 * k, oy + 20 * k), R, 540, "Backing board", ["About 320 x 200 mm. Each case is", "screwed to it through two holes."])
-    call(s, (620 + 60 * k, oy + 78 * k), R, 660, "Controller, behind the board", ["Purple dashes: ESP32-S2, clock module,", "level shifter, on the back of the board.", "One hole through the board behind", "each case brings the wires here."])
+    call(s, (620 + 108 * k, top + 60), R, 170, "Keep this area clear", ["Dashed outline. Nothing may stick out", "of the wall here by more than about", "40 mm."])
+    call(s, (620 + 96 * k, oy), R, 420, "Four identical cases", ["55 mm from middle to middle, so there", "are 3 mm between them. 217 mm in all."])
+    call(s, (620 + 118 * k, oy + 20 * k), R, 540, "Blue box", ["250 x 190 mm and 17 mm deep. It holds", "the controller and hangs on two wall", "screws. No screws show from the front."])
+    call(s, (620 + 3 * k, oy + 96 * k), R, 690, "USB-C power", ["In the middle of the bottom edge."])
     s.save("assembly-clock.svg")
+
+
+
+def open_box():
+    s = Svg(1240, 860, "Inside the blue box",
+            "Seen from behind with the back panel off, so left and right are swapped. To scale.")
+    k = 2.55
+    ox, oy = 620, 455
+
+    def m(x, y):
+        return ox - x * k, oy - y * k
+
+    def b(x, y, w, h, fill, rx=2):
+        box(s, m, x + w / 2, y - h / 2, x - w / 2, y + h / 2, fill, C_EDGE, 1.3, rx)
+
+    b(0, 0, 250, 190, "#0b3f94", 6)
+    b(0, 0, 244, 184, "#dfe7f5", 4)
+    for x in (-117, -40, 40, 117):
+        for y in (87, 0, -87):
+            if y or abs(x) > 100:
+                s.circle(*m(x, y), 4.5 * k, "#ffffff", C_EDGE, 1.2)
+                s.circle(*m(x, y), 1.25 * k, C_EDGE, C_EDGE, 1)
+    for i in range(4):
+        d = (i - 1.5) * 55
+        for x in (d - 17.5, d + 17.5):
+            s.circle(*m(x, 17), 6.5 * k, "#ffffff", C_EDGE, 1.2)
+            s.circle(*m(x, 17), 3.6 * k, "#aab0b6", C_EDGE, 1)
+        b(d, 5.5, 20, 15, "#ffffff", 7)
+        s.text(*m(d, 29), f"digit {i + 1}", "s", "middle")
+    for sx in (-80, 80):
+        px, py = m(sx, 74)
+        s.circle(px, py, 6.5 * k, "none", "#d7263d", 1.8, "5 4")
+        s.circle(px, py, 2 * k, "#d7263d", "#d7263d", 1)
+    b(-86, -64, 34.3, 25.4, "#5b5fc7")
+    b(-86, -24, 38, 22, "#4a78c4")
+    b(74, -36, 70, 50, "#d8ad66")
+    b(22.1, -46, 10, 20, "#39456b", 4)
+    b(0, -91.5, 28, 7, "#25272b")
+    for x in (66, 88):
+        b(x, -89, 9, 12, "#25272b")
+    ce = "middle"
+    s.text(*m(-86, -66), "ESP32-S2", "t", ce, "#ffffff")
+    s.text(*m(-86, -26), "DS3231", "t", ce, "#ffffff")
+    s.text(*m(74, -30), "Perfboard 50 x 70", "t", ce)
+    s.text(*m(74, -38), "74AHCT125, 5 V and GND", "s", ce)
+    L, R = 270, 965
+    call(s, m(80, 74), L, 160, "Wall screw", ["Red: 160 mm apart, 21 mm below", "the top edge. They hook into", "the back panel."], "l")
+    call(s, m(100, 17), L, 330, "Case nut", ["M4, two for each digit."], "l")
+    call(s, m(108, -40), L, 480, "Perfboard", ["Two clips hold it."], "l")
+    call(s, m(88, -94), L, 690, "Buttons", ["Outer: summer time.", "Inner: time or temperature."], "l")
+    call(s, m(-92.5, 5.5), R, 330, "Cable hole", ["One behind each digit."])
+    call(s, m(-104, -24), R, 480, "Clock module", ["The panel has a window here", "for changing the coin cell."])
+    call(s, m(-102, -64), R, 590, "Controller", ["Its own USB socket faces the", "middle. Use it with the back off."])
+    s.path([m(0, -96), (ox, 745)], C_EDGE, 1.1)
+    s.text(ox, 765, "USB-C power socket, in its own small insert", "t", ce)
+    s.text(*m(16, -48), "Capacitor", "t")
+    s.text(*m(16, -54), "1000 \u00b5F, lying down", "s")
+    s.save("assembly-box.svg")
 
 
 if __name__ == "__main__":
@@ -367,3 +426,4 @@ if __name__ == "__main__":
     side()
     homing()
     clock()
+    open_box()
