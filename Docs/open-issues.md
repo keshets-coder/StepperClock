@@ -22,6 +22,8 @@ page.
 | Screws that nobody had | Fits common self-tapping sets (M2.3, M2.6, M3), M3 cap screws and M3 brass inserts |
 | A digit could not be taken off | Screwed on from inside the box, the digit stays complete |
 | Small boards had no place | Seats in the blue box for the four 74HC595 boards, the ESP32-S3-Zero and the USB-C board |
+| Light box had too few holes for the LED wires | Three on each side, one for each wire |
+| Red lights of the driver board could shine through a digit | A black cap over all four |
 | Closed back wall | 18 x 13 mm cable opening |
 | Cover touched the strip | 0.3 mm of space |
 | Motor shaft barely reached the gear | Post height corrected, no washers |
@@ -33,7 +35,9 @@ See the [assembly guide](assembly.md) for all of these.
 1. **Nothing has been printed.** The fits come from the 3D model. Build one digit
    first.
 2. **The driver board's parts were placed from a photo,** to about 0.5 mm. Its
-   screws hold in printed slots: try one before you build four cases.
+   screws hold in printed slots: try one before you build four cases. The cap for the red
+   lights stands on four feet: check that they touch bare board, and that the parts just
+   below the lights are less than 1 mm high.
 3. **The click point of the switch is an estimate.** It
    depends on how high the switch sits. Test it by hand before you glue it (step 6 of
    the guide).

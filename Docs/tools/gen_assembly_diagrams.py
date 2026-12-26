@@ -178,8 +178,7 @@ def inside():
     box(s, m, 0.95, 18.55, 7.25, 34.45, "#e8e6dc")
     box(s, m, -12.25, 19.7, -9.75, 29.9, "#1c1d1f")
     box(s, m, -9.9, 4.85, 0.5, 7.35, "#1c1d1f")
-    for y in (15.1, 19.5, 24.0, 28.6):
-        s.circle(*m(11.5, y), 2.5 * k, "#d84a3a", sw=1.2)
+    box(s, m, 7.7, 10.9, 15.7, 32.6, "#2b2d30")            # cap over its red lights
     # motor
     s.circle(*m(0.008, -17.407), 14 * k, "#b7bdc4")
     c = math.cos(math.radians(45))
@@ -196,12 +195,15 @@ def inside():
     box(s, m, 11, 10.8, 12.2, 34.5, C_WHITE)
     box(s, m, -12.2, 33.3, 12.2, 34.5, C_WHITE)
     poly(s, m, [(-11, 21), (11, 21), (11, 28.6), (7, 24.5), (-7, 24.5), (-11, 28.6)], C_WHITE)
-    poly(s, m, [(-12.2, 10.8), (-9.7, 10.8), (-9.7, -12), (9.7, -12), (9.7, 10.8), (12.2, 10.8), (12.2, 16.1), (11, 16.1), (7, 12), (-7, 12), (-11, 16.1), (-12.2, 16.1)], C_WHITE, sw=2)
+    poly(s, m, [(-12.2, 10.8), (-9.5, 10.8), (-9.5, -12), (9.9, -12), (9.9, 10.8), (12.2, 10.8), (12.2, 16.1), (11, 16.1), (7, 12), (-7, 12), (-11, 16.1), (-12.2, 16.1)], C_WHITE, sw=2)
     for x in (-19.9, 19.9):
         s.circle(*m(x, 30.5), 1.4 * k, "#e9ecef", sw=1.2)
-    box(s, m, -8.5, -10.8, 8.5, 10.8, "#f3f1e6", sw=1.4)
-    box(s, m, -8.33, -5, 8.33, 5, "#d9dbd6")
-    box(s, m, -2.5, -2.5, 2.5, 2.5, "#ffd9a8", C_WARN, 1.8)
+    box(s, m, -8.3, -10.8, 8.7, 10.8, "#f3f1e6", sw=1.4)
+    box(s, m, -8.13, -5, 8.53, 5, "#d9dbd6")
+    box(s, m, -2.3, -2.5, 2.7, 2.5, "#ffd9a8", C_WARN, 1.8)
+    for y in (3, 0, -3):                                   # wire holes
+        box(s, m, -9.5, y - 1, -8.3, y + 1, C_SW, sw=0.8)
+        box(s, m, 8.7, y - 1, 9.9, y + 1, C_SW, sw=0.8)
     # gear
     g = []
     for i in range(48):
@@ -221,17 +223,19 @@ def inside():
     s.path([m(22.6, 0), m(26, 0)], C_WARN, 2)
     R, Lx = 900, 340
     call(s, m(19.9, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top brackets."])
-    call(s, m(4.1, 29.5), R, 260, "Motor socket", ["Seen through the open frame of the", "light box. The bar below it keeps", "the wires off the strip."])
-    call(s, m(2.5, 1.2), R, 350, "LED (WS2812B)", ["One pixel from a 60/m strip, in the", "exact centre. Or two, see the guide."])
-    call(s, m(7.2, -2), R, 440, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")
+    call(s, m(4.1, 29.5), R, 235, "Motor socket", ["Seen through the open frame of the", "light box. The bar below it keeps", "the wires off the strip."])
+    call(s, m(2.7, 1.2), R, 372, "LED (WS2812B)", ["One pixel from a 60/m strip, in the", "exact centre. Or two, see the guide."])
+    call(s, m(9, 17.5), R, 312, "Black cap", ["Covers the four red lights."])
+    call(s, m(7.2, -2), R, 447, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")
     call(s, m(10, -20), R, 530, "Motor (28BYJ-48)", ["Lower half, shaft at the bottom left,", "blue lead block at the top right."])
     call(s, m(12.382, -29.781), R, 625, "Motor screw", ["Lower right post."])
     call(s, m(19.5, -28), R, 715, "Homing switch", ["Lower right corner, lever facing you,", "hinge at the top. The bump on the", "strip slides down onto it."])
     call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
     call(s, m(-11, 26), Lx, 235, "IN1 to IN4", ["IN1 at the top. Solder the wires."], "l")
     call(s, m(-15.5, 13), Lx, 295, "Driver board (ULN2003)", ["Behind the light box.", "Motor socket at the top right."], "l")
-    call(s, m(-15, 4.7), Lx, 375, "Driver screws", ["Two M2.6 x 6, lower corners. The upper", "corners rest on two blocks."], "l")
-    call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Head at most", "5.5 mm wide: the light box passes", "right beside it."], "l")
+    call(s, m(-15, 4.7), Lx, 355, "Driver screws", ["Two M2.6 x 6, lower corners. The upper", "corners rest on two blocks."], "l")
+    call(s, m(-12.366, -5.032), Lx, 485, "Motor screw", ["Upper left post. Head at most", "5.2 mm wide: the light box passes", "right beside it."], "l")
+    call(s, m(-8.9, 0), Lx, 422, "Wire holes", ["Three on each side, one per wire."], "l")
     call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
     call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")
     s.text(620, 870, "52 mm wide, 77 mm tall. The cable opening (18 x 13 mm) is in the back wall, behind the LED.", "s", "middle")

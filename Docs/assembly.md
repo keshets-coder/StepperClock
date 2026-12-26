@@ -42,6 +42,7 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 |---|---:|---|---|
 | `case.stl` | 4 | any | Open side up |
 | `light_box.stl` | 4 | **white** | White inside reflects the light |
+| `led_cap.stl` | 4 | **black** | Covers the four red lights on the driver board. Solid walls |
 | `strip_upper_black.stl` | 4 | **black** | 179 mm long, digits 0 to 4 |
 | `strip_upper_white.stl` | 4 | **white** | Its back, with the bump and the top stop |
 | `strip_lower_black.stl` | 4 | **black** | 178 mm long, digits 5 to 9 |
@@ -72,11 +73,20 @@ The older strips in one piece, with a colour change, are in
 [`Models/v2/backup/`](../Models/v2/backup/). They still fit. Change them to white at
 **Z = 2.55 mm** (2.6 mm with 0.2 mm layers), and skip the gluing of the layers.
 
-**Stop stray light.** The light box walls are thin and will glow. Cover the outside
-of the four walls around the LED with **one** layer of thin black or aluminium tape
-(0.15 mm at most), so the digits above and below stay dark. Leave the back bare: it
-sits 0.2 mm in front of the motor, and the left wall passes 0.3 mm from a motor
-screw. Keep the inside white.
+**Stop stray light.** The light box is white and its walls are only 1.2 mm thick, so they
+will probably glow and could faintly light the digits above and below. Put **one** layer
+of thin black or aluminium tape (0.15 mm at most) on the outside:
+
+| Place | Tape |
+|---|---|
+| The four walls around the LED | Yes |
+| The two right-hand wire holes you do not use | Yes, tape over them |
+| The wire holes you use | No |
+| The back, behind the LED | No, it sits 0.2 mm in front of the motor |
+| The inside | No, keep it white |
+
+The left wall passes 0.27 mm from a motor screw, so the tape just fits. If it rubs,
+leave that spot bare.
 
 ## 2. Buy, for each digit
 
@@ -87,7 +97,7 @@ screw. Keep the inside white.
 | Lever microswitch | KW10 type, body 12.5 to 13.1 x 5.2 to 5.9 x 6.25 to 6.6 mm, pins 5.08 mm apart. **The lever must be cut shorter**, see [step 4](#4-solder-first-outside-the-case) |
 | One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | A 5-pin and a 4-pin plug with sockets | The wires leave through a gap of about 18 x 3 mm, so fit the housings of the plugs afterwards |
-| 2 x M3 x 6 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less** |
+| 2 x M3 x 6 self-tapping screws | Motor. **The upper left head must be 5.2 mm wide or less** |
 | 4 x M2.6 x 6 self-tapping screws | Two for the light box, two for the driver board. Heads 5 mm wide or less, no washers |
 | 4 x M2.3 x 8 self-tapping screws | Front cover. Heads up to 4.5 mm wide |
 | 2 x M3 brass inserts, 4.2 mm wide, 4 mm long | Pressed into the back wall of the case with a soldering iron |
@@ -165,9 +175,9 @@ It is much easier now than later.
   4 mm short of the other end, and the curl goes with it. File the edge smooth. Left at
   full length, it would rub on the strip.
 - **Switch:** one wire on *common* (C), one on *normally open* (NO). About 25 cm.
-- **LED:** 5V, GND and DIN on the side marked as input, DOUT on the other. Leave the
-  wires long. They go through the holes in the light box before the LED is stuck
-  down.
+- **LED:** 5V, DIN and GND on the side marked as input, DOUT on the other. Leave the
+  wires long. Each wire has its own hole in the light box, and goes through it before you
+  solder it. See [the LED](#the-led-and-its-wires) in step 5.
 - **Driver board:** solder long wires to IN1, IN2, IN3, IN4, + and −, close to the
   board. Push-on jumper wires are too tall for the case. Read + and − on the board
   itself, and leave the small jumper on. Also solder three tails of about 12 cm to the
@@ -198,15 +208,38 @@ onto the blue box last, from inside the box.
    the two brackets. Its upper corners rest on two blocks, its lower corners on two
    posts. Fix the lower corners with two M2.6 x 6 screws, only finger-tight. Plug in the motor and coil the spare cable beside the board, away
    from the gear.
-4. **Join the tails.** Fit the LED into the light box first (see below). Then solder the
+4. **Join the tails.** Fit the LED into the light box first (see [below](#the-led-and-its-wires)). Then solder the
    red tail to the LED's 5V, one black tail to its GND, and the other black tail to *C* of
    the switch. Cover each joint with heat-shrink tube.
-5. **Light box.** Lower it in, beside the upper left motor screw, and fix it with its two
-   screws. Keep the motor's wires behind the bar across its front. If the box does not
-   sit flat, check that the motor is fully down on its posts.
-6. **Wires.** Nine wires leave through the gap below the driver board: +5 V, GND, HOME
+5. **Cap for the red lights.** Keep the case on its back. Set the black cap over the four
+   lights of the driver board, **taller end down, towards the motor**. It stands loose on
+   four small feet, which must touch bare board, not solder or parts. Trim a foot if
+   needed. Lead the motor cable to the left of it. The light box holds it in place.
+6. **Light box.** Lower it in, beside the upper left motor screw, and fix it with its two
+   screws. Keep the motor's wires behind the bar across its front, and keep the LED's
+   wires in front of the head of the motor screw, not beside it. If the box does not
+   sit flat, check the cap, and that the motor is fully down on its posts.
+7. **Wires.** Nine wires leave through the gap below the driver board: +5 V, GND, HOME
    (*NO* of the switch), LED IN, LED OUT, and IN1 to IN4. Nothing may stick out in front
    of the light box, because the strip runs there. Now fit the plugs.
+
+![The cap for the red lights](assembly-led-cap.png)
+
+### The LED and its wires
+
+![The three wire holes on each side of the light box](assembly-light-box.png)
+
+There are three holes on each side, in line with the pads of the LED. The input side, with
+DIN, goes on the left.
+
+| | Left holes | Right holes |
+|---|---|---|
+| One LED | 5V, DIN and GND, one wire each | DOUT through the middle hole |
+| Two LEDs | 5V, DIN and GND of the upper LED | DOUT of the lower LED through the lowest hole |
+
+The 5V and GND pads on the right stay empty. **Go by the letters on your strip:** some have
+5V on top, others GND. With two LEDs, join 5V to 5V, GND to GND, and the upper DOUT to the
+lower DIN inside the box.
 
 **One LED or two?** The light box takes both, and lines on its floor show where
 they go. The pixels lie across the box.
@@ -215,7 +248,6 @@ they go. The pixels lie across the box.
 |---|---|---|
 | Position | In the exact centre | 5.5 mm above and below the centre |
 | Brightest to dimmest spot (rough simulation, without the white layer) | 3.7 to 1 | 2.0 to 1 |
-| Wires | In and out through the two middle holes | In at the upper left, out at the lower right, with a short jumper between the pixels |
 
 Start with one if you like. If the middle of the digit looks too bright, change to
 two. All four digits need the same number. For two, set `PIXELS_PER_DIGIT = 2` in
@@ -371,7 +403,9 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 |---|---|
 | Case, outside | 52 x 77 x 36.25 |
 | Displayed digit | centre (0, 0), 20.8 tall |
-| LED centre | one: (0, 0). Two: (0, 5.5) and (0, -5.5) |
+| LED centre | one: (0.2, 0). Two: (0.2, 5.5) and (0.2, -5.5) |
+| Wire holes in the light box | 2.0 wide, at y 3, 0 and -3 on both sides |
+| Cap for the red lights | 8.0 x 21.7, 9.9 to 11.9 high |
 | Light box, inside | 17.0 wide, 21.6 tall |
 | Motor shaft | (-5.65, -23.06) |
 | Motor posts | (-12.37, -5.03) and (12.38, -29.78), 35.0 apart |
@@ -401,7 +435,8 @@ Smallest gaps in the 3D model over the full travel:
 | Gear and light box | 0.78 |
 | Gear teeth and rack | 0.10 per side |
 | Motor and light box | 0.20 |
-| Upper left motor screw and light box | 0.32 |
+| Upper left motor screw and light box | 0.27 |
+| Cap for the red lights and light box | 0.40 |
 
 The gear teeth are the tightest fit. If the strip runs stiffly, clean or lightly
 sand the teeth first.
