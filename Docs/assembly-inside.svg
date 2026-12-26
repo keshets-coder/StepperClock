@@ -59,8 +59,8 @@
 <rect x="597.0" y="457.0" width="46.0" height="46.0" rx="0" fill="#ffd9a8" stroke="#d7263d" stroke-width="1.8"/>
 <path d="M662.4 698.4 L662.4 686.0 L634.1 679.1 L631.8 670.5 L652.9 650.4 L646.7 639.6 L618.7 647.8 L612.4 641.6 L620.6 613.6 L609.9 607.4 L589.7 628.4 L581.2 626.1 L574.2 597.8 L561.8 597.8 L554.9 626.1 L546.4 628.4 L526.2 607.4 L515.5 613.6 L523.6 641.6 L517.4 647.8 L489.4 639.6 L483.2 650.4 L504.3 670.5 L502.0 679.1 L473.7 686.0 L473.7 698.4 L502.0 705.3 L504.3 713.8 L483.2 734.0 L489.4 744.7 L517.4 736.6 L523.6 742.8 L515.5 770.8 L526.2 777.0 L546.4 756.0 L554.9 758.2 L561.8 786.6 L574.2 786.6 L581.2 758.2 L589.7 756.0 L609.9 777.0 L620.6 770.8 L612.4 742.8 L618.7 736.6 L646.7 744.7 L652.9 734.0 L631.8 713.8 L634.1 705.3 Z" fill="#1f8a7a" stroke="#44515e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="568.0" cy="692.2" r="23.0" fill="#d8b25a" stroke="#44515e" stroke-width="1.2"/>
-<rect x="777.5" y="686.9" width="47.8" height="115.0" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
-<rect x="783.8" y="692.5" width="35.0" height="105.8" rx="0" fill="#d9dde1" stroke="#44515e" stroke-width="1.4"/>
+<rect x="773.6" y="684.2" width="52.4" height="117.8" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="782.8" y="691.6" width="34.0" height="75.4" rx="0" fill="#d9dde1" stroke="#44515e" stroke-width="1.4"/>
 <ellipse cx="620.0" cy="480.0" rx="68.1" ry="94.3" fill="none" stroke="#d7263d" stroke-width="2.2" stroke-dasharray="7 5"/>
 <path d="M380.8 480.0 L412.1 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M827.9 480.0 L859.2 480.0" fill="none" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -115,7 +115,7 @@
 <path d="M348.0 371.0 L482.0 436.8" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="482.0" cy="436.8" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="340.0" y="375.0" text-anchor="end" class="t">Driver screws</text>
-<text x="340.0" y="391.0" text-anchor="end" class="s">Two M2 x 6, lower corners. The upper</text>
+<text x="340.0" y="391.0" text-anchor="end" class="s">Two M2.6 x 6, lower corners. The upper</text>
 <text x="340.0" y="406.0" text-anchor="end" class="s">corners rest on two blocks.</text>
 <path d="M348.0 466.0 L506.2 526.3" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="506.2" cy="526.3" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>

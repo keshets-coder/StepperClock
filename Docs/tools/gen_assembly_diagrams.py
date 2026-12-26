@@ -211,8 +211,8 @@ def inside():
     poly(s, m, g, C_GEAR)
     s.circle(*m(-5.649, -23.064), 2.5 * k, "#d8b25a", sw=1.2)
     # switch
-    box(s, m, 17.12, -34.99, 22.32, -22.49, C_SW)
-    box(s, m, 17.8, -34.6, 21.6, -23.1, "#d9dde1")
+    box(s, m, 16.7, -35.0, 22.4, -22.2, C_SW)
+    box(s, m, 17.7, -31.2, 21.4, -23.0, "#d9dde1")
     # digit outline
     x, y = m(0, 0)
     s.add(f'<ellipse cx="{x}" cy="{y}" rx="{7.4*k:.1f}" ry="{10.25*k:.1f}" fill="none" '
@@ -230,7 +230,7 @@ def inside():
     call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
     call(s, m(-11, 26), Lx, 235, "IN1 to IN4", ["IN1 at the top. Solder the wires."], "l")
     call(s, m(-15.5, 13), Lx, 295, "Driver board (ULN2003)", ["Behind the light box.", "Motor socket at the top right."], "l")
-    call(s, m(-15, 4.7), Lx, 375, "Driver screws", ["Two M2 x 6, lower corners. The upper", "corners rest on two blocks."], "l")
+    call(s, m(-15, 4.7), Lx, 375, "Driver screws", ["Two M2.6 x 6, lower corners. The upper", "corners rest on two blocks."], "l")
     call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Head at most", "5.5 mm wide: the light box passes", "right beside it."], "l")
     call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
     call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")
@@ -298,17 +298,17 @@ def homing():
             "Lower right corner of the case, seen from the side. The strip moves "
             "down until the bump on its back presses the lever.")
     k = 10.5
-    states = [("1  Bump still above the switch", "Any digit from 1 up: lever free,", "switch open.", -1.3, 14.0, "#1f8a7a"),
-              ("2  Switch clicks", "About 2.9 mm before digit 0 is centred.", "This is the home signal.", -28.0, 6.7, C_WARN),
-              ("3  Digit 0 centred", "The flat of the bump keeps the", "lever pressed.", -31.3, 4.1, "#1f8a7a")]
+    states = [("1  Bump still above the switch", "Any digit from 1 up: lever free,", "switch open.", -1.3, 21.4, "#1f8a7a"),
+              ("2  Switch clicks", "About 4.2 mm before digit 0 is centred.", "This is the home signal.", -27.1, 11, C_WARN),
+              ("3  Digit 0 centred", "The flat of the bump keeps the", "lever pressed.", -31.3, 4.7, "#1f8a7a")]
     for i, (t, l1, l2, yb, ang, col) in enumerate(states):
         ox, oy = 110 + i * 400, 255
         m = lambda z, y, ox=ox, oy=oy: (ox + z * k, oy - (y + 8) * k)
         s.text(ox, 118, t, "t", "start", col)
         s.text(ox, 138, l1, "s"); s.text(ox, 154, l2, "s")
         box(s, m, 0, -38.5, 10.65, -35.2, C_CASE)
-        box(s, m, 0, -35.2, 3.52, -21.5, C_CASE)
-        box(s, m, 3.52, -35.0, 9.77, -22.5, C_SW)
+        box(s, m, 0, -35.2, 3.62, -21.5, C_CASE)
+        box(s, m, 3.62, -35.0, 10.22, -22.2, C_SW)
         top = 4 if i else 8.0
         # strip, clipped to the drawing
         box(s, m, 13.95, -42, 14.35, 0.5, "#ffffff", sw=1)
@@ -318,10 +318,10 @@ def homing():
             b = [(13.95, -6.3), (10.97, -1.3), (10.97, 0.5), (13.95, 0.5)]
         poly(s, m, b, C_WHITE, C_WARN, 2)
         a = math.radians(ang)
-        z0, y0 = 10.05, -22.6
-        s.path([m(z0, y0), m(z0 + 12 * math.sin(a), y0 - 12 * math.cos(a))], "#7d8790", 4)
+        z0, y0 = 10.4, -24.2
+        s.path([m(z0, y0), m(z0 + 7 * math.sin(a), y0 - 7 * math.cos(a))], "#7d8790", 4)
         s.circle(*m(z0, y0), 3.2, "#ffffff", C_EDGE, 1.4)
-        s.circle(*m(9.9, -29), 3, C_WARN if i else "#ffffff", C_EDGE, 1.2)
+        s.circle(*m(10.35, -26.7), 3, C_WARN if i else "#ffffff", C_EDGE, 1.2)
         s.arrow(ox + 19.5 * k, 330, ox + 19.5 * k, 400)
         s.text(ox + 20.6 * k, 370, "strip", "s")
         if i == 0:
@@ -332,9 +332,9 @@ def homing():
             x, y = m(12.9, -19.2); s.text(x - 14, y, "lever", "s", "end")
     s.text(110, 640, "The bump: on the back of the upper strip half, right-hand edge (seen from the front), next to digit 1. "
            "Flat 12 mm long, 3 mm proud, with a 5 mm ramp below and a 3 mm ramp above.", "s")
-    s.text(110, 662, "The switch: 12.5 x 5.2 x 6.25 mm lever type, curled tip cut off. Lever top about 3.5 mm above the body when free; "
-           "it must not stand more than about 4 mm above it, or it drags on the strip.", "s")
-    s.text(110, 684, "Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.", "s")
+    s.text(110, 662, "The switch: KW10 lever type, lever cut 9 mm from the hinged end of the body. Its front must be level with the "
+           "printed finger beside it: put thin card under it if it sits lower.", "s")
+    s.text(110, 684, "It should click 3 to 6 mm before digit 0. If not, use card under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.", "s")
     s.save("assembly-homing.svg")
 
 
@@ -398,7 +398,7 @@ def open_box():
         d = (i - 1.5) * 55
         for x in (d - 17.5, d + 17.5):
             s.circle(*m(x, 17), 6.5 * k, "#ffffff", C_EDGE, 1.2)
-            s.circle(*m(x, 17), 3.6 * k, "#aab0b6", C_EDGE, 1)
+            s.circle(*m(x, 17), 2.75 * k, "#3a3d42", C_EDGE, 1)
         b(d, 5.5, 20, 15, "#ffffff", 7)
         b(d, 37, 31.2, 26, "#7a4bb0")
         b(d, 55.5, 32, 10, "#e0b04a", 3)                   # plastic bar
@@ -408,7 +408,7 @@ def open_box():
         px, py = m(sx, 74)
         s.circle(px, py, 6.5 * k, "none", "#d7263d", 1.8, "5 4")
         s.circle(px, py, 2 * k, "#d7263d", "#d7263d", 1)
-    b(-100, -69.8, 23.9, 17.7, "#5b5fc7")
+    b(-100, -69.8, 23.5, 18, "#5b5fc7")
     b(-94, -69.8, 10.4, 39, "#e0b04a", 3)
     b(-86, -24, 38, 22, "#4a78c4")
     b(74, -36, 70, 50, "#d8ad66")
@@ -425,7 +425,7 @@ def open_box():
     s.text(*m(74, -38), "Level shifter, fuses", "s", ce)
     L, R = 270, 965
     call(s, m(80, 74), L, 160, "Wall screw", ["Red: 160 mm apart, 21 mm below", "the top edge. They hook into", "the back panel."], "l")
-    call(s, m(100, 17), L, 330, "Case nut", ["M4, two for each digit."], "l")
+    call(s, m(100, 17), L, 330, "Digit screws", ["M3 x 12, two for each digit.", "M3 x 16 needs a spacer."], "l")
     call(s, m(108, -40), L, 480, "Perfboard", ["Two clips hold it."], "l")
     call(s, m(88, -94), L, 690, "Buttons", ["Outer: Wi-Fi setup.", "Inner: time or temperature."], "l")
     call(s, m(-92.5, 5.5), R, 330, "Cable hole", ["One behind each digit."])

@@ -15,10 +15,12 @@ page.
 | Strip could run out of the gear and fall | A stop at each end, 2 mm past `0` and `9` |
 | Light box brackets were in the way of the driver board | Moved outwards, the board goes straight in |
 | No place for the electronics | Driver board inside each case, everything else in the blue box |
-| Common green driver board did not fit | Posts, light box and M2 screws made for it |
+| Common green driver board did not fit | Posts and light box made for it |
 | No box for the controller | Blue box, 17 mm deep, which is also the backplate |
 | Box could be pushed off its wall screws from below | Hook-shaped holes in the back panel |
 | Holes in the sides of the case | Closed. The blue box holds the digits together |
+| Screws that nobody had | Fits common self-tapping sets (M2.3, M2.6, M3), M3 cap screws and M3 brass inserts |
+| A digit could not be taken off | Screwed on from inside the box, the digit stays complete |
 | Small boards had no place | Seats in the blue box for the four 74HC595 boards, the ESP32-S3-Zero and the USB-C board |
 | Closed back wall | 18 x 13 mm cable opening |
 | Cover touched the strip | 0.3 mm of space |
@@ -30,21 +32,21 @@ See the [assembly guide](assembly.md) for all of these.
 
 1. **Nothing has been printed.** The fits come from the 3D model. Build one digit
    first.
-2. **The driver board's parts were placed from a photo,** to about 0.5 mm. The outline,
-   holes and heights were measured. Its M2 screws hold in small printed slots: try one
-   before you build four cases.
-3. **The click point of the switch is an estimate.** Its body was measured. Cut off the
-   curled tip, and test by hand (step 6 of the guide).
+2. **The driver board's parts were placed from a photo,** to about 0.5 mm. Its
+   screws hold in printed slots: try one before you build four cases.
+3. **The click point of the switch is an estimate.** It
+   depends on how high the switch sits. Test it by hand before you glue it (step 6 of
+   the guide).
 4. **One LED may show a bright middle.** A rough simulation gives a brightest spot
    3.7 times the dimmest with one LED, and 2.0 times with two, before the white
    layer evens it out. The light box takes both. Try one digit first.
-5. **Little room for the switch at the top stop.** Its lever has 0.15 to 0.5 mm left
-   there. Measure your switch, and test it by hand.
+5. **Little room for the switch at the top stop.** The
+   lever stays pressed there. Check by hand that the strip still reaches the stop.
 6. **Some box parts were not measured.** The clock module, perfboard, buttons, fuses and
    the plug of the USB cable (up to 14 x 8 mm) use typical sizes, and so does the
    thickness of the ESP32-S3-Zero. Measure yours before printing the box.
-7. **The strength was only calculated,** with factors of 2.0 or more for a good print. A
-   poor print could break when somebody pulls hard on a digit or on the USB cable, so
+7. **The strength was only calculated,** with factors of 2.0 or more for a good print.
+   The threads and brass inserts in the plastic were not calculated. A poor print could break when somebody pulls hard on a digit or on the USB cable, so
    keep to the print settings, and do not pull on either.
 
 ## Solved in the firmware
@@ -52,7 +54,7 @@ See the [assembly guide](assembly.md) for all of these.
 | Issue | Solution |
 |---|---|
 | Homing started too close to the switch | Goes up until the switch opens, and 1.5 mm further |
-| Offset went the wrong way | Goes 2.9 mm further down after the click |
+| Offset went the wrong way | Goes 4.2 mm further down after the click |
 | 2211 half-steps per digit | 2208 |
 | Mode button lost the position during a move | The position is always tracked |
 | 100 seconds of pushing with a broken switch | Stops after 31 seconds |

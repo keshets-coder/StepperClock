@@ -157,7 +157,7 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | 4 | ULN2003 driver board | The board these motors are normally sold with |
 | 4 | 74HC595 shift register | v1: DIP-16. v2: ready-made boards, 31.2 × 26 mm. See each guide for the supply voltage |
 | 4 | WS2812B LED | v2: single pixels cut from a 60 LEDs/m strip, one per digit. Eight for a more even light, [see the guide](Docs/assembly.md#5-fit-the-case-in-this-order) |
-| **4** | **Microswitch** | **Homing. v2: 12.5 × 5.2 × 6.25 mm lever type. Missing from the original parts list** |
+| **4** | **Microswitch** | **Homing. v2: KW10 lever type, about 13 × 5.8 × 6.5 mm. Missing from the original parts list** |
 | **2** | **Momentary pushbutton** | **v1: mode and DST. v2: mode and Wi-Fi setup. Missing from the original list** |
 | 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A. v2: USB-C charger |
 | 1 | 1000 µF electrolytic | Across the 5 V rail |
@@ -165,7 +165,7 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 | 1 | 330 Ω resistor | In series with the WS2812B data line |
 | — | Perfboard, header, wire | |
 | 1 | Wooden cutting board | v1 only, ~400 × 200 mm. v2 uses the printed blue box |
-| — | Self-tapping screws, M2, M2.5 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
+| — | Self-tapping screws, M2.3, M2.6 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
 
 ### Version-specific
 

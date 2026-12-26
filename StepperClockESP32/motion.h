@@ -36,16 +36,16 @@ constexpr uint32_t HOME_PERIOD_US = 1500;
 constexpr uint8_t  TURNAROUND     = 50;     // steps to hold still before reversing
 
 // ---------------------------------------------------------------- homing
-// Coming down, the switch closes about 2.9 mm before digit 0 is centred, and it stays
+// Coming down, the switch closes about 4.2 mm before digit 0 is centred, and it stays
 // closed at digit 0. The end stops are 2 mm beyond digit 0 and digit 9.
-constexpr int32_t HOME_TO_ZERO = steps(2.9);
+constexpr int32_t HOME_TO_ZERO = steps(4.2);
 constexpr int32_t CLEARANCE    = steps(1.5);    // go on this far once it has opened
 constexpr int32_t BACKOFF_MAX  = steps(12.0);   // it should open within 8 mm
 constexpr int32_t SEEK_MAX     = steps(279.0);  // one whole sweep and a little more
 constexpr uint8_t DEBOUNCE     = 3;             // equal readings in a row
-// Fine adjustment, in half-steps. Positive is down. The limits keep it off the
-// end stop and leave the switch closed at digit 0.
-constexpr int16_t TRIM_MIN = -110, TRIM_MAX = 110;
+// Fine adjustment, in half-steps. Positive is down. The limits are 1.2 mm up and
+// 1.9 mm down: enough for a switch that closes 3 to 6 mm before digit 0.
+constexpr int16_t TRIM_MIN = -90, TRIM_MAX = 140;
 
 enum Fault : uint8_t { OK = 0, SWITCH_NEVER_CLOSED, SWITCH_NEVER_OPENED, SWITCH_UNRELIABLE };
 

@@ -47,12 +47,13 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 | `gear.stl` | 4 | any | Print slowly, clean the teeth |
 | `cover.stl` | 4 | any | 49.18 mm opening |
 | `splice_key.stl` | 4 | any | Joins the strip halves |
-| `front_tray.stl` | 1 | **blue** | The box, 250 x 190 x 17 mm. Prints face down. Needs a 256 mm bed |
+| `front_tray.stl` | 1 | **blue** | The box, 250 x 190 x 17 mm. **5 walls, 60% infill:** the digits hang on it. Prints face down. Needs a 256 mm bed |
 | `back_panel.stl` | 1 | any | **5 walls, 60% infill:** it carries the clock |
 | `usb_insert.stl` | 1 | blue | 4 walls, 60% infill. Holds the USB-C board |
 | `board_bar_74hc595.stl` | 4 | any | Hold the shift register boards. Click on, no screws |
 | `board_bar_controller.stl` | 1 | any | Holds the ESP32-S3-Zero |
 | `board_clip.stl` | 4 | any | Hold the perfboard and the clock module |
+| `screw_spacer_m3x16.stl` | 0 to 8 | any | One for each M3 x 16 screw. Not needed with M3 x 12 |
 
 No supports are needed. The front and the back panel are large and flat, so use a
 brim and a clean, warm bed. The bed's surface shows on the blue front.
@@ -74,31 +75,31 @@ screw. Keep the inside white.
 | Part | Must fit |
 |---|---|
 | 28BYJ-48 motor, 5 V | |
-| ULN2003 driver board | 35 x 32 mm, holes 30 x 27 mm apart. Made for the common green board, with 2.1 mm holes and the motor socket beside the chip. The case has 0.4 mm of room on each side |
-| Lever microswitch | 12.5 x 5.2 x 6.25 mm body, pins 5.08 mm apart. **If the lever ends in a curl, cut the curl off**, see [step 4](#4-solder-first-outside-the-case) |
+| ULN2003 driver board | 35 x 32 mm, holes 29.4 to 30 mm apart the long way. Made for the common green board with the motor socket beside the chip. The case has 0.4 mm of room on each side |
+| Lever microswitch | KW10 type, body 12.5 to 13.1 x 5.2 to 5.9 x 6.25 to 6.6 mm, pins 5.08 mm apart. **The lever must be cut shorter**, see [step 4](#4-solder-first-outside-the-case) |
 | One or two WS2812B pixels | Cut from a 60 LEDs/m strip: 10 mm wide, 16.7 mm long. See [step 5](#5-fit-the-case-in-this-order) |
 | A 5-pin and a 4-pin plug with sockets | The wires leave through a gap of about 18 x 3 mm, so fit the housings of the plugs afterwards |
-| 2 x M3 x 8 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less**, and up to 7 mm high |
-| 2 x M2.5 x 6 self-tapping screws | Light box. Heads 5 mm wide or less, no washers |
-| 2 x M2 x 6 self-tapping screws | Driver board. **Not longer:** M2 x 8 hits the bottom of the hole |
-| 4 x M2.5 x 6 self-tapping screws | Front cover. Longer ones hit the bottom of the hole |
-| 2 x M4 x 10 button head screws, 2 x M4 nuts | Case to the blue box. Heads up to 2.2 mm high |
+| 2 x M3 x 6 self-tapping screws | Motor. **The upper left head must be 5.5 mm wide or less** |
+| 4 x M2.6 x 6 self-tapping screws | Two for the light box, two for the driver board. Heads 5 mm wide or less, no washers |
+| 4 x M2.3 x 8 self-tapping screws | Front cover. Heads up to 4.5 mm wide |
+| 2 x M3 brass inserts, 4.2 mm wide, 4 mm long | Pressed into the back wall of the case with a soldering iron |
+| 2 x M3 x 12 cap screws, or M3 x 16 with a printed spacer | Case to the blue box, from inside the box |
 
 **And once, for the box**
 
 | Part | Must fit |
 |---|---|
-| USB-C power board | 12.5 x 10.4 mm, 4.2 mm thick with its socket, set to 5 V (all four pads open). **Measure 5 V at its output before you connect anything** |
+| USB-C power board | 12.3 to 12.9 x 9.4 to 10.5 mm, 4.2 mm thick with its socket, set to 5 V (all four pads open). **Measure 5 V at its output before you connect anything** |
 | USB-C cable | Plug body up to 14 x 8 mm, or it does not fit the recess |
 | USB-C power supply, 5 V 3 A | |
-| Waveshare ESP32-S3-Zero | 23.9 x 17.7 mm, without pin headers |
-| 4 x 74HC595 boards | 31.2 x 26 mm, without pin headers |
+| Waveshare ESP32-S3-Zero | 23.5 x 18 mm, without pin headers |
+| 4 x 74HC595 boards | 31.3 x 26 mm, without pin headers |
 | DS3231 module | 38 x 22 x 14 mm |
 | Perfboard | 50 x 70 mm, for the level shifter, fuses and resistors in the [wiring guide](v2-esp32s3-rtc.md#parts) |
 | 1000 uF capacitor | 10 x 20 mm |
 | 2 push buttons | 7 mm thread |
-| 10 x M3 x 10 countersunk screws | Back panel. They cut their own thread |
-| 4 x M2.5 x 6 self-tapping screws | Board clips |
+| 10 x M2.6 x 8 self-tapping screws | Back panel. Heads up to 5.2 mm wide and 2 mm high |
+| 4 x M2.6 x 6 self-tapping screws | Board clips. Not longer |
 | 2 wall screws, 4 mm | Heads up to 9 mm wide, with plugs that suit your wall |
 | Cable ties, 3 mm | |
 
@@ -130,10 +131,13 @@ use the stops never touch.
 
 It is much easier now than later.
 
-- **Switch lever:** some levers end in a curl that sticks out past the switch body. It
-  would hit the case and touch the strip. Cut it off level with the end of the body, and
-  file the edge smooth. The straight lever that is left may stand at most 4 mm above
-  the body, so bend it slightly inwards if needed.
+- **Brass inserts:** press the two inserts into the two round holes on the inside of the
+  back wall, before anything else goes in. Set the soldering iron to about 220 °C for PLA,
+  hold it straight, and push slowly until the insert is level with the plastic. The holes
+  are 30 mm deep in the case and 5 mm from the side wall, so use a slim iron.
+- **Switch lever:** cut the lever **9 mm from the hinged end of the body**. That is about
+  4 mm short of the other end, and the curl goes with it. File the edge smooth. Left at
+  full length, it would rub on the strip.
 - **Switch:** one wire on *common* (C), one on *normally open* (NO). About 25 cm.
 - **LED:** 5V, GND and DIN on the side marked as input, DOUT on the other. Leave the
   wires long. They go through the holes in the light box before the LED is stuck
@@ -149,35 +153,32 @@ The [v2 wiring guide](v2-esp32s3-rtc.md) shows what connects to what.
 
 ## 5. Fit the case, in this order
 
-The order matters: each part blocks the screws of the one before.
+The order matters: each part blocks the screws of the one before. The finished digit goes
+onto the blue box last, from inside the box.
 
 ![Cut through the middle](assembly-side.svg)
 
-1. **Case to the blue box.** Press two M4 nuts into their pockets on the inside of
-   the box. Screw the case on from the front with two M4 x 10 screws. The driver
-   board covers these screws later, so this comes first. If you test the first digit
-   without the box, you have to take its light box and driver board out again for
-   this step.
-2. **Homing switch.** Lead its wires through the slot in the holder, up the
+1. **Homing switch.** Lead its wires through the slot in the holder, up the
    right wall and out of the cable opening. Push the switch into the lower right
-   corner: **lever towards you, hinge at the top.** Fix it with a small dab of
-   glue, away from the lever.
-3. **Motor.** Shaft at the lower left, blue lead block at the upper right. The
+   corner, against the outer and the lower wall: **lever towards you, hinge at the top.**
+   Its front must be **level with the printed finger beside it**. If it sits lower, put
+   thin card under it. Do not glue it yet: first do the test in
+   [step 6](#6-check-the-switch-by-hand).
+2. **Motor.** Shaft at the lower left, blue lead block at the upper right. The
    ears sit directly on the two posts. **No washers:** they would push the shaft
    into the strip.
-4. **Driver board.** Motor socket at the top right, IN1 to IN4 on the left. Lead its six
+3. **Driver board.** Motor socket at the top right, IN1 to IN4 on the left. Lead its six
    long wires out through the cable opening first. Lower the board straight in, between
    the two brackets. Its upper corners rest on two blocks, its lower corners on two
-   posts. Fix the lower corners with two M2 screws, only finger-tight: the plastic
-   thread is small. Plug in the motor and coil the spare cable beside the board, away
+   posts. Fix the lower corners with two M2.6 x 6 screws, only finger-tight. Plug in the motor and coil the spare cable beside the board, away
    from the gear.
-5. **Join the tails.** Fit the LED into the light box first (see below). Then solder the
+4. **Join the tails.** Fit the LED into the light box first (see below). Then solder the
    red tail to the LED's 5V, one black tail to its GND, and the other black tail to *C* of
    the switch. Cover each joint with heat-shrink tube.
-6. **Light box.** Lower it in, beside the upper left motor screw, and fix it with its two
+5. **Light box.** Lower it in, beside the upper left motor screw, and fix it with its two
    screws. Keep the motor's wires behind the bar across its front. If the box does not
    sit flat, check that the motor is fully down on its posts.
-7. **Wires.** Nine wires leave through the gap below the driver board: +5 V, GND, HOME
+6. **Wires.** Nine wires leave through the gap below the driver board: +5 V, GND, HOME
    (*NO* of the switch), LED IN, LED OUT, and IN1 to IN4. Nothing may stick out in front
    of the light box, because the strip runs there. Now fit the plugs.
 
@@ -212,15 +213,19 @@ Do this before the motor ever runs, with the gear still off.
 1. Lay the strip into the case from the front: digits towards you, `0` at the
    top, rack on the left. Hold it flat against the case.
 2. Slide it slowly down until `0` is in the centre.
-3. The switch must **click about 3 mm before** `0` is centred, and stay pressed.
+3. The switch must **click 3 to 6 mm before** `0` is centred, about 4 mm is ideal, and
+   stay pressed.
 4. Slide the strip up to `1`. The switch must click open again, and the lever
    must not touch the strip.
 
 | Problem | Fix |
 |---|---|
-| No click, or only at the very end | Bend the lever slightly outwards. If you use a shim, 0.2 mm at most: at the end stop the lever has as little as 0.15 mm left |
-| The lever rubs on the strip | Bend the lever slightly inwards. Its top may stand at most 4 mm above the switch body |
+| No click, or less than 3 mm before `0` | Put thin card under the switch, until its front is level with the finger. If that is not enough, bend the lever slightly outwards |
+| Click more than 6 mm before `0` | Bend the lever slightly inwards |
+| The lever rubs on the strip | Check that it is cut 9 mm from the hinged end. Then bend it slightly inwards |
 | The bump catches on the lever | Check that the hinge is at the top. File the bump's ramp smooth |
+
+When the click is right, fix the switch with a small dab of glue, away from the lever.
 
 Then slide the strip a little past `0`, and later past `9`. Both times the end stop
 must land on the case about 2 mm further on.
@@ -254,6 +259,20 @@ The box is the backplate of the clock. The four cases sit on its front, 55 mm fr
 middle to middle, so there are 3 mm between them. The box holds them in place, so the
 cases have no holes in their sides and need no joining keys.
 
+### Mount the digits
+
+Do this before the boards go in, or later with the back panel off. The digits stay
+complete.
+
+1. Lead the nine wires of the digit through its hole in the box. Hold the digit flat on
+   the front, with the two inserts over the two screw holes.
+2. From inside the box, put in two **M3 x 12** screws. With **M3 x 16** screws, put a
+   printed spacer under each head. **Never use M3 x 16 without the spacer, or a longer
+   screw:** it would hit the driver board.
+3. Tighten them until they are snug, not more. Then fit the plugs to the wires.
+
+![The insert and the screw hole in the case](assembly-inserts.png)
+
 ### Fit the parts
 
 ![Inside the blue box](assembly-box.svg)
@@ -274,18 +293,18 @@ and right are meant as you see them from behind, as in the drawing.
    above the board and slide it sideways until it clicks. To take it off, push the
    small finger aside. Digit 1 is on the **right** when you look from behind.
 4. **Controller.** USB socket towards the middle of the box. Push the other end under
-   its two lips, then slide the bar over the back of the USB socket until it clicks. If
+   its lip, then slide the bar over the back of the USB socket until it clicks. If
    the board rattles, put a bit of foam tape under it. The bar covers the BOOT button
    and the first solder holes, so solder those wires first.
 5. **Perfboard and clock module.** Lay each on its corner pads. Turn two clips over its
-   edges and fix them with M2.5 x 6 screws. No metal may touch the boards. Parts on the
+   edges and fix them with M2.6 x 6 screws. No metal may touch the boards. Parts on the
    perfboard may be at most 7 mm high, so lay the fuses flat.
 6. **Capacitor.** Lay it between its two ribs. Mind the polarity.
 7. **Wires.** Each digit's cable comes through the hole behind its case. Tie the USB
    lead and the digit cables to the four loops, and keep the upper part of the box
    free: the wall screws hook in there.
-8. **Back panel.** Do this last, with ten M3 x 10 screws. Their heads must lie
-   flush. The window in the panel belongs over the coin cell.
+8. **Back panel.** Do this last, with ten M2.6 x 8 screws. Their heads must not stick
+   out of the panel. The window in the panel belongs over the coin cell.
 
 The [v2 wiring guide](v2-esp32s3-rtc.md) shows the connections. The level shifter,
 the fuses and the resistors go on the perfboard.
@@ -333,10 +352,10 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 | Gear | 12 teeth, 20.6 diameter, top edge at y -12.8 |
 | Rack pitch | 4.6143, so 55.37 of travel per motor turn |
 | Digit pitch | 30.00, also across the joint |
-| Switch body | x 17.1 to 22.3, y -35.0 to -22.5 |
+| Switch pocket | 6.0 x 13.3, front of the switch at z 10.22 |
 | Bump on the strip | 12 long flat, 3 high, 5 ramp below, 3 ramp above |
-| Switch clicks | about 2.9 before digit 0 is centred |
-| Driver board screws | (-15, 4.7) and (15, 4.7), M2 |
+| Switch clicks | about 4.2 before digit 0 is centred |
+| Driver board screws | (-15, 4.7) and (15, 4.7), M2.6 |
 | White layer | 0.4 |
 | Travel 0 to 9 | 270 |
 | End stops | 2.0 past digit 0 and 2.0 past digit 9 |
@@ -360,5 +379,5 @@ Smallest gaps in the 3D model over the full travel:
 The gear teeth are the tightest fit. If the strip runs stiffly, clean or lightly
 sand the teeth first.
 
-The body of the switch was measured, but its click point is an estimate. That is why
-step 6 tests it by hand.
+The switch was measured from photos, and its click point is estimated from a similar
+switch. That is why step 6 tests it by hand.

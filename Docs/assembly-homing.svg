@@ -17,14 +17,14 @@
 <text x="110.0" y="138.0" text-anchor="start" class="s">Any digit from 1 up: lever free,</text>
 <text x="110.0" y="154.0" text-anchor="start" class="s">switch open.</text>
 <rect x="110.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="110.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="147.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="110.0" y="396.8" width="38.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="148.0" y="404.1" width="69.3" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="256.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="260.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
 <path d="M256.5 237.2 L225.2 184.6 L225.2 165.8 L256.5 165.8 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M215.5 408.3 L246.0 530.6" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="215.5" cy="408.3" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
-<circle cx="213.9" cy="475.5" r="3.0" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
+<path d="M219.2 425.1 L246.0 493.5" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="219.2" cy="425.1" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
+<circle cx="218.7" cy="451.4" r="3.0" fill="#ffffff" stroke="#44515e" stroke-width="1.2"/>
 <path d="M314.8 330.0 L314.8 400.0" fill="none" stroke="#44515e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M314.8 400.0 L311.6 390.5 L317.9 390.5 Z" fill="#44515e" stroke="none"/>
 <text x="326.3" y="370.0" text-anchor="start" class="s">strip</text>
@@ -33,17 +33,17 @@
 <text x="178.2" y="470.2" text-anchor="middle" class="bn" style="fill:#ffffff">switch</text>
 <text x="231.5" y="372.6" text-anchor="end" class="s">lever</text>
 <text x="510.0" y="118.0" text-anchor="start" class="t" style="fill:#d7263d">2  Switch clicks</text>
-<text x="510.0" y="138.0" text-anchor="start" class="s">About 2.9 mm before digit 0 is centred.</text>
+<text x="510.0" y="138.0" text-anchor="start" class="s">About 4.2 mm before digit 0 is centred.</text>
 <text x="510.0" y="154.0" text-anchor="start" class="s">This is the home signal.</text>
 <rect x="510.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="510.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="547.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="510.0" y="396.8" width="38.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="548.0" y="404.1" width="69.3" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="656.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="660.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
-<path d="M656.5 517.5 L625.2 465.0 L625.2 339.0 L656.5 307.5 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M615.5 408.3 L630.2 533.4" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="615.5" cy="408.3" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
-<circle cx="614.0" cy="475.5" r="3.0" fill="#d7263d" stroke="#44515e" stroke-width="1.2"/>
+<path d="M656.5 508.1 L625.2 455.6 L625.2 329.6 L656.5 298.1 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M619.2 425.1 L633.2 497.2" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="619.2" cy="425.1" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
+<circle cx="618.7" cy="451.4" r="3.0" fill="#d7263d" stroke="#44515e" stroke-width="1.2"/>
 <path d="M714.8 330.0 L714.8 400.0" fill="none" stroke="#44515e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M714.8 400.0 L711.6 390.5 L717.9 390.5 Z" fill="#44515e" stroke="none"/>
 <text x="726.3" y="370.0" text-anchor="start" class="s">strip</text>
@@ -51,18 +51,18 @@
 <text x="910.0" y="138.0" text-anchor="start" class="s">The flat of the bump keeps the</text>
 <text x="910.0" y="154.0" text-anchor="start" class="s">lever pressed.</text>
 <rect x="910.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="910.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="947.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="910.0" y="396.8" width="38.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="948.0" y="404.1" width="69.3" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="1056.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="1060.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
 <path d="M1056.5 552.1 L1025.2 499.6 L1025.2 373.6 L1056.5 342.1 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1015.5 408.3 L1024.5 534.0" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1015.5" cy="408.3" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
-<circle cx="1014.0" cy="475.5" r="3.0" fill="#d7263d" stroke="#44515e" stroke-width="1.2"/>
+<path d="M1019.2 425.1 L1025.2 498.4" fill="none" stroke="#7d8790" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1019.2" cy="425.1" r="3.2" fill="#ffffff" stroke="#44515e" stroke-width="1.4"/>
+<circle cx="1018.7" cy="451.4" r="3.0" fill="#d7263d" stroke="#44515e" stroke-width="1.2"/>
 <path d="M1114.8 330.0 L1114.8 400.0" fill="none" stroke="#44515e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1114.8 400.0 L1111.6 390.5 L1117.9 390.5 Z" fill="#44515e" stroke="none"/>
 <text x="1126.3" y="370.0" text-anchor="start" class="s">strip</text>
 <text x="110.0" y="640.0" text-anchor="start" class="s">The bump: on the back of the upper strip half, right-hand edge (seen from the front), next to digit 1. Flat 12 mm long, 3 mm proud, with a 5 mm ramp below and a 3 mm ramp above.</text>
-<text x="110.0" y="662.0" text-anchor="start" class="s">The switch: 12.5 x 5.2 x 6.25 mm lever type, curled tip cut off. Lever top about 3.5 mm above the body when free; it must not stand more than about 4 mm above it, or it drags on the strip.</text>
-<text x="110.0" y="684.0" text-anchor="start" class="s">Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.</text>
+<text x="110.0" y="662.0" text-anchor="start" class="s">The switch: KW10 lever type, lever cut 9 mm from the hinged end of the body. Its front must be level with the printed finger beside it: put thin card under it if it sits lower.</text>
+<text x="110.0" y="684.0" text-anchor="start" class="s">It should click 3 to 6 mm before digit 0. If not, use card under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.</text>
 </svg>

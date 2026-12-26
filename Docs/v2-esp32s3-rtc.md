@@ -163,7 +163,7 @@ a **CR2032, and remove R5 or the diode**, so that nothing can try to charge it.
 Leave the strips near the middle of their travel. Hold a hand under them, and be
 ready to switch off.
 
-1. The strips must go **down**. Each stops about 3 mm after its switch clicks, with `0` in
+1. The strips must go **down**. Each stops about 4 mm after its switch clicks, with `0` in
    the middle. This takes up to 30 seconds.
 2. **All strips go up?** Switch off, set `MOTOR_REVERSED = true` in `motion.h`, and
    upload again.
@@ -225,14 +225,14 @@ warm, because it sits inside the box.
 ## Adjust the height of a digit
 
 If a digit sits too high or too low, use **Up** and **Down** on the web page. Each press
-moves it about 0.1 mm, up to 1.5 mm either way, and is saved.
+moves it about 0.1 mm, up to 1.2 mm up or 1.9 mm down, and is saved.
 
 ## How the movement works
 
 - One digit is **2208 half-steps**. A timer steps the motors every 1.2 ms, so Wi-Fi
   does not disturb them. `9` to `0` takes about 24 seconds.
 - **Homing:** up until the switch opens and 1.5 mm more, down until it closes, then
-  2.9 mm further to `0`. If the switch does not react within one full sweep, the motor
+  4.2 mm further to `0`. If the switch does not react within one full sweep, the motor
   stops after 31 seconds.
 - **While running,** the switch must be closed at `0` and open at every other digit. If
   it is not, that strip looks for home again. After three failures in an hour it stops
