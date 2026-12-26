@@ -14,7 +14,7 @@ static int failures = 0;
 // code's own idea of where it is.
 struct Strip {
   double mm = 0;                 // true place, 0 = digit 0 centred
-  double closesAt = 3.3, opensAt = 5.0;
+  double closesAt = 2.9, opensAt = 5.0;
   bool closed = false, brokenOpen = false, brokenClosed = false;
   int index = 0; long pushes = 0; int idle = 0;
   static int find(uint8_t c) { for (int i = 0; i < 8; i++) if (PHASE[i] == c) return i; return -1; }
@@ -46,12 +46,12 @@ int main() {
   double worst = 0; long longest = 0;
 
   for (int i = 0; i < 3000; i++) {                 // from anywhere, with any switch
-    Axis a; Strip s; s.closesAt = u(3.0, 3.6); s.opensAt = s.closesAt + u(0.05, 2.7);
+    Axis a; Strip s; s.closesAt = u(2.6, 3.2); s.opensAt = s.closesAt + u(0.05, 2.7);
     a.phase = rng() & 7;
     s.place(i % 5 == 0 ? u(-2, 4) : u(-2, 272), a.phase);
     if (s.mm > s.closesAt && s.mm < s.opensAt) s.closed = rng() & 1;
     Fault f; long n = home(a, s, 0, f);
-    double e = std::fabs(s.mm - (s.closesAt - 3.3));
+    double e = std::fabs(s.mm - (s.closesAt - 2.9));
     CHECK(f == OK && a.enabled, "fault %d", f);
     CHECK(e < 0.03, "digit 0 is %.3f mm off", e);
     CHECK(s.pushes == 0, "pushed on an end stop %ld times", s.pushes);
@@ -63,7 +63,7 @@ int main() {
       long run = (rng() & 1) ? 100000 : rng() % 9000;
       for (long t = 0; t < run && (a.energised || a.pos != a.target); t++) { a.tick(); s.coils(a.coils()); }
       if (a.pos == a.target && !a.energised) {
-        double off = std::fabs(s.mm - 30.0 * d - (s.closesAt - 3.3));
+        double off = std::fabs(s.mm - 30.0 * d - (s.closesAt - 2.9));
         CHECK(off < 0.05, "digit %d is %.3f mm off", d, off);
         if (off > worst) worst = off;
         CHECK(s.reads() == switchShouldBeClosed(a.pos), "switch check wrong at digit %d", d);
@@ -73,7 +73,7 @@ int main() {
   }
   printf("3000 strips: worst error %.3f mm, longest homing %.1f s\n", worst, longest * HOME_PERIOD_US / 1e6);
 
-  for (int16_t trim : {TRIM_MIN, TRIM_MAX}) for (double c : {3.0, 3.3, 3.6}) {   // trim limits
+  for (int16_t trim : {TRIM_MIN, TRIM_MAX}) for (double c : {2.6, 2.9, 3.2}) {   // trim limits
     Axis a; Strip s; s.closesAt = c; s.opensAt = c + 1.7; s.place(100, 0); Fault f; home(a, s, trim, f);
     CHECK(f == OK && s.pushes == 0 && s.reads(), "trim %d", trim);
   }

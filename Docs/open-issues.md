@@ -14,9 +14,12 @@ page.
 | Square bump could catch on the lever | Ramps at both ends |
 | Strip could run out of the gear and fall | A stop at each end, 2 mm past `0` and `9` |
 | Light box brackets were in the way of the driver board | Moved outwards, the board goes straight in |
-| No place for the electronics | Driver and shift register inside each case, controller in the blue box |
+| No place for the electronics | Driver board inside each case, everything else in the blue box |
+| Common green driver board did not fit | Posts, light box and M2 screws made for it |
 | No box for the controller | Blue box, 17 mm deep, which is also the backplate |
 | Box could be pushed off its wall screws from below | Hook-shaped holes in the back panel |
+| Holes in the sides of the case | Closed. The blue box holds the digits together |
+| Small boards had no place | Seats in the blue box for the four 74HC595 boards, the ESP32-S3-Zero and the USB-C board |
 | Closed back wall | 18 x 13 mm cable opening |
 | Cover touched the strip | 0.3 mm of space |
 | Motor shaft barely reached the gear | Post height corrected, no washers |
@@ -27,28 +30,29 @@ See the [assembly guide](assembly.md) for all of these.
 
 1. **Nothing has been printed.** The fits come from the 3D model. Build one digit
    first.
-2. **The common green driver board does not fit the case yet.** Its outline is right
-   (35 x 32 mm), but on a photo its holes are about 29.3 x 26.5 mm apart, and its motor
-   socket and pins sit in other places than in the model. The posts and the light box
-   must be changed for it. **Do not print the case and the light box before that.**
-3. **The switch heights are typical values.** Levers with a curled tip are too long and
-   too high, so the curl must be cut off. Test by hand (step 6 of the guide).
+2. **The driver board's parts were placed from a photo,** to about 0.5 mm. The outline,
+   holes and heights were measured. Its M2 screws hold in small printed slots: try one
+   before you build four cases.
+3. **The click point of the switch is an estimate.** Its body was measured. Cut off the
+   curled tip, and test by hand (step 6 of the guide).
 4. **One LED may show a bright middle.** A rough simulation gives a brightest spot
    3.7 times the dimmest with one LED, and 2.0 times with two, before the white
    layer evens it out. The light box takes both. Try one digit first.
 5. **Little room for the switch at the top stop.** Its lever has 0.15 to 0.5 mm left
    there. Measure your switch, and test it by hand.
-6. **Bought parts for the box vary.** The USB socket, clock module, perfboard and
-   buttons use typical sizes. Measure yours before printing the box.
-7. **The wall mounting was only calculated,** with factors of 2.2 or more for a good
-   print. A weakly printed box could break sooner, so keep to the print settings.
+6. **Some box parts were not measured.** The clock module, perfboard, buttons, fuses and
+   the plug of the USB cable (up to 14 x 8 mm) use typical sizes, and so does the
+   thickness of the ESP32-S3-Zero. Measure yours before printing the box.
+7. **The strength was only calculated,** with factors of 2.0 or more for a good print. A
+   poor print could break when somebody pulls hard on a digit or on the USB cable, so
+   keep to the print settings, and do not pull on either.
 
 ## Solved in the firmware
 
 | Issue | Solution |
 |---|---|
 | Homing started too close to the switch | Goes up until the switch opens, and 1.5 mm further |
-| Offset went the wrong way | Goes 3.3 mm further down after the click |
+| Offset went the wrong way | Goes 2.9 mm further down after the click |
 | 2211 half-steps per digit | 2208 |
 | Mode button lost the position during a move | The position is always tracked |
 | 100 seconds of pushing with a broken switch | Stops after 31 seconds |
@@ -69,12 +73,13 @@ See the [assembly guide](assembly.md) for all of these.
 
 ## Still open: electronics and firmware
 
-1. **Nothing has run on real hardware.** The sketch compiles for the LOLIN S2 Mini, and
+1. **Nothing has run on real hardware.** The sketch compiles for the ESP32-S3-Zero, and
    the movement code passes its test with a simulated strip. Wi-Fi, the web page on the
    clock, and the real motors are untested.
 2. **The level shifter is slow for LED data.** The extra 1 k resistor should be enough
    for a short cable. If the LEDs flicker, use a 74AHCT125.
-3. **The size of the plugs.** They must fit through the 18 x 13 mm hole. Measure first.
+3. **Nine wires in a small gap.** They leave the case through about 18 x 3 mm. Use thin,
+   soft wire.
 4. **Motor direction.** If all strips go up while homing, change `MOTOR_REVERSED` in
    `motion.h`.
 

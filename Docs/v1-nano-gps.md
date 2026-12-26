@@ -1,7 +1,7 @@
 # v1 — Arduino Nano + NEO-6M GPS
 
 The original design, documented as it was built. For a clock that works indoors and
-starts instantly, build [v2](v2-esp32s2-rtc.md) instead.
+starts instantly, build [v2](v2-esp32s3-rtc.md) instead.
 
 ![v1 wiring diagram](v1-wiring-diagram.svg)
 

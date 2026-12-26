@@ -3,19 +3,21 @@
 #include <stdint.h>
 
 // ---------------------------------------------------------------- pin map
-// LOLIN S2 Mini. Avoid GPIO0 (boot), 19/20 (USB), 45/46 (strapping).
-static const uint8_t PIN_SER    = 7;    // 74HC595 pin 14, first chip only
-static const uint8_t PIN_SRCLK  = 9;    // 74HC595 pin 11, all chips
-static const uint8_t PIN_RCLK   = 11;   // 74HC595 pin 12, all chips
-static const uint8_t PIN_OE     = 14;   // 74HC595 pin 13, all chips, 10k to 3.3 V
-static const uint8_t PIN_PIXEL  = 3;    // WS2812B data, through a 74AHCT125
-static const uint8_t PIN_SDA    = 33;   // DS3231 SDA
-static const uint8_t PIN_SCL    = 35;   // DS3231 SCL
-static const uint8_t PIN_MODE   = 16;   // button: time / temperature, to GND
-static const uint8_t PIN_SETUP  = 18;   // button: hold for Wi-Fi setup, to GND
+// Waveshare ESP32-S3-Zero: only the holes 1 to 13 on its two edges are used.
+// On another board, avoid GPIO0 (boot), 19/20 (USB) and 45/46 (start-up settings).
+static const uint8_t PIN_SDA    = 1;    // DS3231 SDA
+static const uint8_t PIN_SCL    = 2;    // DS3231 SCL
+static const uint8_t PIN_PIXEL  = 3;    // WS2812B data, through the level shifter
 
 static const uint8_t NUM_DIGITS = 4;
-static const uint8_t PIN_HOME[NUM_DIGITS] = { 5, 6, 12, 13 };   // each to GND
+static const uint8_t PIN_HOME[NUM_DIGITS] = { 4, 5, 6, 7 };     // switches, each to GND
+
+static const uint8_t PIN_SER    = 8;    // 74HC595 boards: SER_IN, first board only
+static const uint8_t PIN_SRCLK  = 9;    // 74HC595 boards: Clock, all boards
+static const uint8_t PIN_RCLK   = 10;   // 74HC595 boards: L_Clock, all boards
+static const uint8_t PIN_OE     = 11;   // 74HC595 boards: /OE, all boards, 10k to 3.3 V
+static const uint8_t PIN_MODE   = 12;   // button: time / temperature, to GND
+static const uint8_t PIN_SETUP  = 13;   // button: hold for Wi-Fi setup, to GND
 
 // ------------------------------------------------------------------ light
 // 1 or 2 pixels behind each digit, the same number in all four.

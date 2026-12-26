@@ -61,7 +61,7 @@ class Svg:
         return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     def text(self, x, y, t, cls="n", anchor="start", color=None, rot=None):
-        c = f' fill="{color}"' if color else ""
+        c = f' style="fill:{color}"' if color else ""
         r = f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot is not None else ""
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" '
                  f'class="{cls}"{c}{r}>{self.esc(t)}</text>')
@@ -171,9 +171,15 @@ def inside():
         for y in (-29.915, 29.915):
             s.circle(*m(x, y), 1.0 * k, "#ffffff", sw=1.2)
     box(s, m, -9, -1, 9, 12, "#ffffff", dash="5 4")        # cable opening
-    box(s, m, -17.5, 2.5, 17.5, 34.5, C_PCB)               # driver board
+    box(s, m, -17.5, 2.2, 17.5, 34.2, C_PCB)               # driver board
     for x in (-15, 15):
-        s.circle(*m(x, 5), 1.5 * k, "#ffffff", sw=1.2)
+        s.circle(*m(x, 4.7), 1.05 * k, "#ffffff", sw=1.2)
+    box(s, m, -9.2, 13.5, 0.8, 34.5, C_SW)                 # its chip, motor socket, pins and lights
+    box(s, m, 0.95, 18.55, 7.25, 34.45, "#e8e6dc")
+    box(s, m, -12.25, 19.7, -9.75, 29.9, "#1c1d1f")
+    box(s, m, -9.9, 4.85, 0.5, 7.35, "#1c1d1f")
+    for y in (15.1, 19.5, 24.0, 28.6):
+        s.circle(*m(11.5, y), 2.5 * k, "#d84a3a", sw=1.2)
     # motor
     s.circle(*m(0.008, -17.407), 14 * k, "#b7bdc4")
     c = math.cos(math.radians(45))
@@ -184,12 +190,15 @@ def inside():
         s.path([m(px, py - 1.5), m(px, py + 1.5)], C_EDGE, 1.4)
     poly(s, m, [(3.4, -3.5), (13.8, -13.9), (17.2, -10.6), (6.8, -0.2)], C_LEAD)
     # light box
-    box(s, m, -22.15, 26.5, 22.15, 34.5, C_WHITE)
-    poly(s, m, [(-12.2, 34.5), (12.2, 34.5), (12.2, 10.8), (9.7, 10.8), (9.7, -12), (-9.7, -12), (-9.7, 10.8), (-12.2, 10.8)], C_WHITE, sw=2)
+    box(s, m, -22.15, 26.5, -12.2, 34.5, C_WHITE)
+    box(s, m, 12.2, 26.5, 22.15, 34.5, C_WHITE)
+    box(s, m, -12.2, 10.8, -11, 34.5, C_WHITE)             # open frame
+    box(s, m, 11, 10.8, 12.2, 34.5, C_WHITE)
+    box(s, m, -12.2, 33.3, 12.2, 34.5, C_WHITE)
+    poly(s, m, [(-11, 21), (11, 21), (11, 28.6), (7, 24.5), (-7, 24.5), (-11, 28.6)], C_WHITE)
+    poly(s, m, [(-12.2, 10.8), (-9.7, 10.8), (-9.7, -12), (9.7, -12), (9.7, 10.8), (12.2, 10.8), (12.2, 16.1), (11, 16.1), (7, 12), (-7, 12), (-11, 16.1), (-12.2, 16.1)], C_WHITE, sw=2)
     for x in (-19.9, 19.9):
         s.circle(*m(x, 30.5), 1.4 * k, "#e9ecef", sw=1.2)
-    box(s, m, -10.5, 12.6, 10.5, 32.6, C_LOGIC)
-    box(s, m, -9.7, 19.3, 9.7, 25.7, C_SW)
     box(s, m, -8.5, -10.8, 8.5, 10.8, "#f3f1e6", sw=1.4)
     box(s, m, -8.33, -5, 8.33, 5, "#d9dbd6")
     box(s, m, -2.5, -2.5, 2.5, 2.5, "#ffd9a8", C_WARN, 1.8)
@@ -202,8 +211,8 @@ def inside():
     poly(s, m, g, C_GEAR)
     s.circle(*m(-5.649, -23.064), 2.5 * k, "#d8b25a", sw=1.2)
     # switch
-    box(s, m, 16.6, -34.9, 22.4, -22.1, C_SW)
-    box(s, m, 17.6, -34.6, 21.4, -22.8, "#d9dde1")
+    box(s, m, 17.12, -34.99, 22.32, -22.49, C_SW)
+    box(s, m, 17.8, -34.6, 21.6, -23.1, "#d9dde1")
     # digit outline
     x, y = m(0, 0)
     s.add(f'<ellipse cx="{x}" cy="{y}" rx="{7.4*k:.1f}" ry="{10.25*k:.1f}" fill="none" '
@@ -212,15 +221,16 @@ def inside():
     s.path([m(22.6, 0), m(26, 0)], C_WARN, 2)
     R, Lx = 900, 340
     call(s, m(19.9, 30.5), R, 170, "Light box", ["White print, lifts out in one piece.", "2 screws into the top brackets."])
-    call(s, m(6, 22.5), R, 260, "Shift register (74HC595)", ["21 x 20 mm piece of perfboard,", "on the shelf of the light box."])
+    call(s, m(4.1, 29.5), R, 260, "Motor socket", ["Seen through the open frame of the", "light box. The bar below it keeps", "the wires off the strip."])
     call(s, m(2.5, 1.2), R, 350, "LED (WS2812B)", ["One pixel from a 60/m strip, in the", "exact centre. Or two, see the guide."])
     call(s, m(7.2, -2), R, 440, "Displayed digit (dashed)", ["Centred on the notches of the cover."], "r")
     call(s, m(10, -20), R, 530, "Motor (28BYJ-48)", ["Lower half, shaft at the bottom left,", "blue lead block at the top right."])
     call(s, m(12.382, -29.781), R, 625, "Motor screw", ["Lower right post."])
     call(s, m(19.5, -28), R, 715, "Homing switch", ["Lower right corner, lever facing you,", "hinge at the top. The bump on the", "strip slides down onto it."])
     call(s, m(-19, 37), Lx, 170, "Slot for the rack", ["Left side, top and bottom."], "l")
-    call(s, m(-15.5, 15), Lx, 270, "Driver board (ULN2003)", ["On the case floor, behind the light box.", "Motor socket towards the top."], "l")
-    call(s, m(-15, 5), Lx, 370, "Driver screws", ["Two, lower edge. The top edge", "rests on a ledge."], "l")
+    call(s, m(-11, 26), Lx, 235, "IN1 to IN4", ["IN1 at the top. Solder the wires."], "l")
+    call(s, m(-15.5, 13), Lx, 295, "Driver board (ULN2003)", ["Behind the light box.", "Motor socket at the top right."], "l")
+    call(s, m(-15, 4.7), Lx, 375, "Driver screws", ["Two M2 x 6, lower corners. The upper", "corners rest on two blocks."], "l")
     call(s, m(-12.366, -5.032), Lx, 470, "Motor screw", ["Upper left post. Head at most", "5.5 mm wide: the light box passes", "right beside it."], "l")
     call(s, m(-9, -24), Lx, 620, "Gear", ["On the motor shaft, flush with its tip.", "Meshes with the rack on the left."], "l")
     call(s, m(18.5, 37), R, 120, "Slot for the homing bump", [], "r")
@@ -244,15 +254,16 @@ def side():
     box(s, m, 4.7, -25.5, 13.2, -20.5, "#d8b25a")
     box(s, m, 10.35, -33.35, 13.36, -12.78, C_GEAR)
     # driver
-    box(s, m, -11.5, 2.5, -9.9, 34.5, C_PCB)
-    box(s, m, -9.9, 27, -2.9, 33, "#e8e6dc")
-    box(s, m, -9.9, 13, -2.6, 23, C_SW)
-    box(s, m, -9.9, 5, -5.4, 8, "#d84a3a")
+    box(s, m, -11.5, 2.2, -9.9, 34.2, C_PCB)
+    box(s, m, -9.9, 13.5, -1.9, 34, C_SW)
+    box(s, m, -9.9, 18.55, -3.9, 34.45, "#e8e6dc")
+    box(s, m, -9.9, 4.85, -1.4, 7.35, "#1c1d1f")
     # light box
-    poly(s, m, [(1.5, 34.5), (2.7, 34.5), (2.7, 12), (13.4, 12), (13.4, 10.8), (4.6, 10.8),
-                (4.6, -10.8), (13.4, -10.8), (13.4, -12), (3.4, -12), (3.4, 10.8), (1.5, 10.8)], C_WHITE, sw=1.8)
-    box(s, m, 4.65, 12.6, 6.25, 32.6, C_LOGIC)
-    box(s, m, 6.25, 19.3, 9.9, 25.7, C_SW)
+    poly(s, m, [(1.5, 34.5), (13.4, 34.5), (13.4, 10.8), (3.4, 10.8), (3.4, 24.6), (1.5, 26.5)], "#eceee9", sw=1.0)
+    box(s, m, 1.5, 33.3, 13.4, 34.5, C_WHITE)
+    box(s, m, 12.2, 21, 13.4, 24.5, C_WHITE)
+    poly(s, m, [(3.4, 12), (13.4, 12), (13.4, 10.8), (4.6, 10.8),
+                (4.6, -10.8), (13.4, -10.8), (13.4, -12), (3.4, -12)], C_WHITE, sw=1.8)
     box(s, m, 4.6, -5, 4.95, 5, "#d9dbd6", sw=1)
     box(s, m, 4.9, -2.5, 6.5, 2.5, "#ffd9a8", C_WARN, 1.6)
     for tx, ty in ((13.6, 9.6), (13.6, 0), (13.6, -9.6)):
@@ -271,9 +282,9 @@ def side():
     call(s, m(14.15, 14), R, 350, "White layer = the diffuser", ["0.4 mm, printed as part of the strip.", "Closes the back of every digit."])
     call(s, m(15.6, 0), R, 450, "Displayed digit", ["Centred at y = 0."])
     call(s, m(12.6, -15), R, 550, "Gear", ["Behind the solid part of the strip,", "2.5 mm below the digit."])
-    call(s, m(-6, 21), Lx, 250, "Driver chip", [], "l")
-    call(s, m(5.4, 30), Lx, 150, "Shift register board", ["In front of the light box shelf."], "l")
-    call(s, m(-10.7, 26), Lx, 200, "Driver board", [], "l")
+    call(s, m(-3, 16), Lx, 270, "Driver chip", [], "l")
+    call(s, m(-6, 31), Lx, 150, "Motor socket", ["12 mm of room for its wires."], "l")
+    call(s, m(-10.7, 24), Lx, 215, "Driver board", [], "l")
     call(s, m(5.7, 1.2), Lx, 330, "LED", ["In the centre of the light box,", "right behind the digit."], "l")
     call(s, m(-17.5, 5.5), Lx, 430, "Cable opening", ["Right through the back wall."], "l")
     call(s, m(-6, -17), Lx, 560, "Motor", ["Ears screw straight to the posts,", "no washers."], "l")
@@ -288,7 +299,7 @@ def homing():
             "down until the bump on its back presses the lever.")
     k = 10.5
     states = [("1  Bump still above the switch", "Any digit from 1 up: lever free,", "switch open.", -1.3, 14.0, "#1f8a7a"),
-              ("2  Switch clicks", "3.3 mm before digit 0 is centred.", "This is the home signal.", -28.0, 6.7, C_WARN),
+              ("2  Switch clicks", "About 2.9 mm before digit 0 is centred.", "This is the home signal.", -28.0, 6.7, C_WARN),
               ("3  Digit 0 centred", "The flat of the bump keeps the", "lever pressed.", -31.3, 4.1, "#1f8a7a")]
     for i, (t, l1, l2, yb, ang, col) in enumerate(states):
         ox, oy = 110 + i * 400, 255
@@ -296,8 +307,8 @@ def homing():
         s.text(ox, 118, t, "t", "start", col)
         s.text(ox, 138, l1, "s"); s.text(ox, 154, l2, "s")
         box(s, m, 0, -38.5, 10.65, -35.2, C_CASE)
-        box(s, m, 0, -35.2, 3.27, -21.5, C_CASE)
-        box(s, m, 3.27, -34.9, 9.77, -22.1, C_SW)
+        box(s, m, 0, -35.2, 3.52, -21.5, C_CASE)
+        box(s, m, 3.52, -35.0, 9.77, -22.5, C_SW)
         top = 4 if i else 8.0
         # strip, clipped to the drawing
         box(s, m, 13.95, -42, 14.35, 0.5, "#ffffff", sw=1)
@@ -321,9 +332,9 @@ def homing():
             x, y = m(12.9, -19.2); s.text(x - 14, y, "lever", "s", "end")
     s.text(110, 640, "The bump: on the back of the upper strip half, right-hand edge (seen from the front), next to digit 1. "
            "Flat 12 mm long, 3 mm proud, with a 5 mm ramp below and a 3 mm ramp above.", "s")
-    s.text(110, 662, "The switch: 12.8 x 5.8 x 6.5 mm lever type. Lever top about 3.5 mm above the body when free; "
+    s.text(110, 662, "The switch: 12.5 x 5.2 x 6.25 mm lever type, curled tip cut off. Lever top about 3.5 mm above the body when free; "
            "it must not stand more than about 4 mm above it, or it drags on the strip.", "s")
-    s.text(110, 684, "Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done in the firmware offset.", "s")
+    s.text(110, 684, "Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.", "s")
     s.save("assembly-homing.svg")
 
 
@@ -389,20 +400,26 @@ def open_box():
             s.circle(*m(x, 17), 6.5 * k, "#ffffff", C_EDGE, 1.2)
             s.circle(*m(x, 17), 3.6 * k, "#aab0b6", C_EDGE, 1)
         b(d, 5.5, 20, 15, "#ffffff", 7)
-        s.text(*m(d, 29), f"digit {i + 1}", "s", "middle")
+        b(d, 37, 31.2, 26, "#7a4bb0")
+        b(d, 55.5, 32, 10, "#e0b04a", 3)                   # plastic bar
+        s.text(*m(d, 38), "74HC595", "t", "middle", "#ffffff")
+        s.text(*m(d, 31), f"digit {i + 1}", "s", "middle", "#ffffff")
     for sx in (-80, 80):
         px, py = m(sx, 74)
         s.circle(px, py, 6.5 * k, "none", "#d7263d", 1.8, "5 4")
         s.circle(px, py, 2 * k, "#d7263d", "#d7263d", 1)
-    b(-86, -64, 34.3, 25.4, "#5b5fc7")
+    b(-100, -69.8, 23.9, 17.7, "#5b5fc7")
+    b(-94, -69.8, 10.4, 39, "#e0b04a", 3)
     b(-86, -24, 38, 22, "#4a78c4")
     b(74, -36, 70, 50, "#d8ad66")
     b(22.1, -46, 10, 20, "#39456b", 4)
-    b(0, -91.5, 28, 7, "#25272b")
+    b(0, -88, 36, 9, "#25272b")
+    b(0, -85.75, 10.4, 12.5, "#2f7a45")
     for x in (66, 88):
         b(x, -89, 9, 12, "#25272b")
     ce = "middle"
-    s.text(*m(-86, -66), "ESP32-S2", "t", ce, "#ffffff")
+    s.text(*m(-76, -69), "ESP32-", "t", "end")
+    s.text(*m(-76, -75), "S3-Zero", "t", "end")
     s.text(*m(-86, -26), "DS3231", "t", ce, "#ffffff")
     s.text(*m(74, -30), "Perfboard 50 x 70", "t", ce)
     s.text(*m(74, -38), "Level shifter, fuses", "s", ce)
@@ -413,9 +430,11 @@ def open_box():
     call(s, m(88, -94), L, 690, "Buttons", ["Outer: Wi-Fi setup.", "Inner: time or temperature."], "l")
     call(s, m(-92.5, 5.5), R, 330, "Cable hole", ["One behind each digit."])
     call(s, m(-104, -24), R, 480, "Clock module", ["The panel has a window here", "for changing the coin cell."])
-    call(s, m(-102, -64), R, 590, "Controller", ["Its own USB socket faces the", "middle. Use it with the back off."])
+    call(s, m(-108, -70), R, 640, "Controller", ["Its own USB socket faces the", "middle. Use it with the back off."])
+    call(s, m(-98, 38), R, 230, "Shift register board", ["One for each digit. Digit 1 is on", "this side when seen from behind."])
+    call(s, m(-96, 57), R, 150, "Plastic bar", ["Slides on and clicks."])
     s.path([m(0, -96), (ox, 745)], C_EDGE, 1.1)
-    s.text(ox, 765, "USB-C power socket, in its own small insert", "t", ce)
+    s.text(ox, 765, "USB-C power board, in its own small insert", "t", ce)
     s.text(*m(16, -48), "Capacitor", "t")
     s.text(*m(16, -54), "1000 \u00b5F, lying down", "s")
     s.save("assembly-box.svg")

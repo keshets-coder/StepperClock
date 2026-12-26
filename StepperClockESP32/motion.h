@@ -36,9 +36,9 @@ constexpr uint32_t HOME_PERIOD_US = 1500;
 constexpr uint8_t  TURNAROUND     = 50;     // steps to hold still before reversing
 
 // ---------------------------------------------------------------- homing
-// Coming down, the switch closes 3.3 mm before digit 0 is centred, and it stays
+// Coming down, the switch closes about 2.9 mm before digit 0 is centred, and it stays
 // closed at digit 0. The end stops are 2 mm beyond digit 0 and digit 9.
-constexpr int32_t HOME_TO_ZERO = steps(3.3);
+constexpr int32_t HOME_TO_ZERO = steps(2.9);
 constexpr int32_t CLEARANCE    = steps(1.5);    // go on this far once it has opened
 constexpr int32_t BACKOFF_MAX  = steps(12.0);   // it should open within 8 mm
 constexpr int32_t SEEK_MAX     = steps(279.0);  // one whole sweep and a little more

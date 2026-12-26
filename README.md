@@ -16,9 +16,9 @@ Covered in the press:
 
 ## Two versions
 
-| | **v1 — Arduino Nano + GPS** | **v2 — ESP32-S2 + DS3231** |
+| | **v1 — Arduino Nano + GPS** | **v2 — ESP32-S3-Zero + DS3231** |
 |---|---|---|
-| Controller | Arduino Nano (5 V) | ESP32-S2, e.g. LOLIN S2 Mini (3.3 V) |
+| Controller | Arduino Nano (5 V) | Waveshare ESP32-S3-Zero (3.3 V) |
 | Time source | NEO-6M GPS | Wi-Fi, with a DS3231 clock module (ZS-042) as backup |
 | Temperature | DS18B20 + 4.7 kΩ | DS3231's built-in sensor |
 | Homing switches | to +5 V, 6× 10 kΩ pull-downs | to GND, internal pull-ups |
@@ -28,7 +28,7 @@ Covered in the press:
 | Printed parts | [`Models/`](Models/) (original) | [`Models/v2/`](Models/v2/) |
 | Lit digit | the one below the middle | the middle one |
 | Firmware | [`ArduinoCode/`](ArduinoCode/) | [`StepperClockESP32/`](StepperClockESP32/) |
-| Build guide | **[Docs/v1-nano-gps.md](Docs/v1-nano-gps.md)** | **[Docs/v2-esp32s2-rtc.md](Docs/v2-esp32s2-rtc.md)** |
+| Build guide | **[Docs/v1-nano-gps.md](Docs/v1-nano-gps.md)** | **[Docs/v2-esp32s3-rtc.md](Docs/v2-esp32s3-rtc.md)** |
 
 v1 is the original design, documented as it was built. v2 is the one to build if
 you want a clock that keeps time indoors and starts the moment you switch it on.
@@ -155,25 +155,25 @@ What is still unsolved: **[Docs/open-issues.md](Docs/open-issues.md)**.
 |---|---|---|
 | 4 | 28BYJ-48 stepper, 5 V | The usual blue geared unipolar motor |
 | 4 | ULN2003 driver board | The board these motors are normally sold with |
-| 4 | 74HC595 shift register | DIP-16. See each guide for the supply voltage |
+| 4 | 74HC595 shift register | v1: DIP-16. v2: ready-made boards, 31.2 × 26 mm. See each guide for the supply voltage |
 | 4 | WS2812B LED | v2: single pixels cut from a 60 LEDs/m strip, one per digit. Eight for a more even light, [see the guide](Docs/assembly.md#5-fit-the-case-in-this-order) |
-| **4** | **Microswitch** | **Homing. v2: 12.8 × 5.8 × 6.5 mm lever type. Missing from the original parts list** |
+| **4** | **Microswitch** | **Homing. v2: 12.5 × 5.2 × 6.25 mm lever type. Missing from the original parts list** |
 | **2** | **Momentary pushbutton** | **v1: mode and DST. v2: mode and Wi-Fi setup. Missing from the original list** |
-| 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A. v2: USB-C, with a panel socket |
+| 1 | 5 V DC supply, 3 A | ~1.6 A peak, so don't go below 2 A. v2: USB-C charger |
 | 1 | 1000 µF electrolytic | Across the 5 V rail |
 | 4 | 100 nF ceramic | One per 74HC595, across VCC/GND |
 | 1 | 330 Ω resistor | In series with the WS2812B data line |
 | — | Perfboard, header, wire | |
 | 1 | Wooden cutting board | v1 only, ~400 × 200 mm. v2 uses the printed blue box |
-| — | Self-tapping screws, M2.5 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
+| — | Self-tapping screws, M2, M2.5 and M3 | v2 sizes are in the [assembly guide](Docs/assembly.md#2-buy-for-each-digit) |
 
 ### Version-specific
 
 **v1** adds: Arduino Nano · NEO-6M GPS · DS18B20 + 4.7 kΩ · **6 × 10 kΩ pull-downs**.
 
-**v2** adds: ESP32-S2 board · DS3231 (ZS-042) + cell · 3.3 V to 5 V level shifter ·
-USB-C socket · 4 resettable fuses · diode · resistors · 8 plugs. The full list is in the
-[v2 guide](Docs/v2-esp32s2-rtc.md#parts). No pull-down resistors, no DS18B20, no 4.7 kΩ.
+**v2** adds: ESP32-S3-Zero · DS3231 (ZS-042) + cell · 3.3 V to 5 V level shifter ·
+USB-C board set to 5 V · 4 resettable fuses · diode · resistors · 8 plugs. The full list is in the
+[v2 guide](Docs/v2-esp32s3-rtc.md#parts). No pull-down resistors, no DS18B20, no 4.7 kΩ.
 
 > **The limit switches really are required.** The original parts list has no
 > switches in it at all, and Hackaday mentions only one. The firmware homes **all
@@ -194,7 +194,10 @@ drives one motor from **QB–QE only** (IC pins 1–4):
 | U3 | U2 QH′ | QB QC QD QE → IN1 IN2 IN3 IN4 | digit 3 — minutes, tens |
 | U4 | U3 QH′ | QB QC QD QE → IN1 IN2 IN3 IN4 | digit 4 — minutes, units |
 
-On every chip: **pin 13 (OE)** to GND in v1, and to IO14 with 10 kΩ to 3.3 V in v2. **Pin 10 (SRCLR) to VCC**, pin 16 to VCC,
+v2 uses small boards with the pins labelled B, C, D and E, see the
+[v2 guide](Docs/v2-esp32s3-rtc.md#the-74hc595-boards).
+
+On every chip: **pin 13 (OE)** to GND in v1, and to pin 11 of the ESP32 with 10 kΩ to 3.3 V in v2. **Pin 10 (SRCLR) to VCC**, pin 16 to VCC,
 pin 8 to GND. SRCLK (pin 11) and RCLK (pin 12) are bussed to all four chips; SER
 (pin 14) goes to U1 only.
 
@@ -206,7 +209,7 @@ offsets are 0, 8, 16 and 24.
 
 ## First power-on
 
-This is for v1. For v2, see [its own guide](Docs/v2-esp32s2-rtc.md#first-power-on).
+This is for v1. For v2, see [its own guide](Docs/v2-esp32s3-rtc.md#first-power-on).
 
 1. **Before connecting the motors**, power the board alone and confirm nothing gets
    warm and the LEDs light.
@@ -243,7 +246,7 @@ One cycle in v1 is about 0.11 mm of strip travel.
    clock to your Wi-Fi. It then sets itself, also for summer time.
 
 No Wi-Fi? Choose **Set the time from this device** instead. The clock module keeps the
-time through power cuts. More in the [v2 guide](Docs/v2-esp32s2-rtc.md#set-the-time).
+time through power cuts. More in the [v2 guide](Docs/v2-esp32s3-rtc.md#set-the-time).
 
 ### v1 — nothing to set
 
@@ -271,7 +274,7 @@ Docs/
   open-issues.md        what is solved and what is left
   v1-nano-gps.md        v1 build guide
   v1-wiring-diagram.svg
-  v2-esp32s2-rtc.md     v2 build guide
+  v2-esp32s3-rtc.md     v2 build guide
   v2-wiring-diagram.svg
   tools/                scripts that generate the diagrams
 ```
@@ -280,7 +283,7 @@ Docs/
 
 Original design, firmware and models: **Luuk Esselbrugge** —
 [LuukEsselbrugge/StepperClock](https://github.com/LuukEsselbrugge/StepperClock).
-Wiring diagrams, completed parts list, build guides and the ESP32-S2 port were
+Wiring diagrams, completed parts list, build guides and the ESP32 port were
 added in this fork.
 
 The upstream repository carries no licence file, so no licence is granted by

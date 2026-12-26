@@ -1,8 +1,8 @@
 /*
- * StepperClock v2 - ESP32-S2 + DS3231
+ * StepperClock v2 - ESP32-S3-Zero + DS3231
  * ----------------------------------------------------------------------------
  * A port of Luuk Esselbrugge's StepperClock (v1: Arduino Nano + NEO-6M GPS)
- * to an ESP32-S2 board with a DS3231 real time clock and the v2 mechanics.
+ * to an ESP32-S3 board with a DS3231 real time clock and the v2 mechanics.
  *
  *   config.h      pins, number of LEDs, names: change things there
  *   motion.h      step maths, movement and homing, tested by test/motion_test.cpp
@@ -25,7 +25,7 @@
  *          SETUP  hold 3 s: Wi-Fi setup. Press again to leave it.
  *
  * Libraries: RTClib (Adafruit) + Adafruit BusIO, Adafruit NeoPixel.
- * Board:     LOLIN S2 Mini, esp32 core 3.x.
+ * Board:     Waveshare ESP32-S3-Zero, esp32 core 3.x.
  */
 
 #include <Wire.h>

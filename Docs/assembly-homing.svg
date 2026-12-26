@@ -13,12 +13,12 @@
 <rect width="1240" height="760" fill="#ffffff"/>
 <text x="40.0" y="48.0" text-anchor="start" class="h1">How the homing switch works</text>
 <text x="40.0" y="72.0" text-anchor="start" class="h2">Lower right corner of the case, seen from the side. The strip moves down until the bump on its back presses the lever.</text>
-<text x="110.0" y="118.0" text-anchor="start" class="t" fill="#1f8a7a">1  Bump still above the switch</text>
+<text x="110.0" y="118.0" text-anchor="start" class="t" style="fill:#1f8a7a">1  Bump still above the switch</text>
 <text x="110.0" y="138.0" text-anchor="start" class="s">Any digit from 1 up: lever free,</text>
 <text x="110.0" y="154.0" text-anchor="start" class="s">switch open.</text>
 <rect x="110.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="110.0" y="396.8" width="34.3" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="144.3" y="403.1" width="68.2" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="110.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="147.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="256.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="260.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
 <path d="M256.5 237.2 L225.2 184.6 L225.2 165.8 L256.5 165.8 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -30,14 +30,14 @@
 <text x="326.3" y="370.0" text-anchor="start" class="s">strip</text>
 <path d="M162.0 205.0 L227.6 194.1" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="158.0" y="210.0" text-anchor="end" class="t">bump</text>
-<text x="178.2" y="470.2" text-anchor="middle" class="bn" fill="#ffffff">switch</text>
+<text x="178.2" y="470.2" text-anchor="middle" class="bn" style="fill:#ffffff">switch</text>
 <text x="231.5" y="372.6" text-anchor="end" class="s">lever</text>
-<text x="510.0" y="118.0" text-anchor="start" class="t" fill="#d7263d">2  Switch clicks</text>
-<text x="510.0" y="138.0" text-anchor="start" class="s">3.3 mm before digit 0 is centred.</text>
+<text x="510.0" y="118.0" text-anchor="start" class="t" style="fill:#d7263d">2  Switch clicks</text>
+<text x="510.0" y="138.0" text-anchor="start" class="s">About 2.9 mm before digit 0 is centred.</text>
 <text x="510.0" y="154.0" text-anchor="start" class="s">This is the home signal.</text>
 <rect x="510.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="510.0" y="396.8" width="34.3" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="544.3" y="403.1" width="68.2" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="510.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="547.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="656.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="660.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
 <path d="M656.5 517.5 L625.2 465.0 L625.2 339.0 L656.5 307.5 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -47,12 +47,12 @@
 <path d="M714.8 330.0 L714.8 400.0" fill="none" stroke="#44515e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M714.8 400.0 L711.6 390.5 L717.9 390.5 Z" fill="#44515e" stroke="none"/>
 <text x="726.3" y="370.0" text-anchor="start" class="s">strip</text>
-<text x="910.0" y="118.0" text-anchor="start" class="t" fill="#1f8a7a">3  Digit 0 centred</text>
+<text x="910.0" y="118.0" text-anchor="start" class="t" style="fill:#1f8a7a">3  Digit 0 centred</text>
 <text x="910.0" y="138.0" text-anchor="start" class="s">The flat of the bump keeps the</text>
 <text x="910.0" y="154.0" text-anchor="start" class="s">lever pressed.</text>
 <rect x="910.0" y="540.6" width="111.8" height="34.6" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="910.0" y="396.8" width="34.3" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
-<rect x="944.3" y="403.1" width="68.2" height="134.4" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
+<rect x="910.0" y="396.8" width="37.0" height="143.9" rx="0" fill="#cfd5db" stroke="#44515e" stroke-width="1.4"/>
+<rect x="947.0" y="407.2" width="65.6" height="131.2" rx="0" fill="#3a3d42" stroke="#44515e" stroke-width="1.4"/>
 <rect x="1056.5" y="165.8" width="4.2" height="446.2" rx="0" fill="#ffffff" stroke="#44515e" stroke-width="1"/>
 <rect x="1060.7" y="165.8" width="26.8" height="446.2" rx="0" fill="#2a2c2f" stroke="#44515e" stroke-width="1.4"/>
 <path d="M1056.5 552.1 L1025.2 499.6 L1025.2 373.6 L1056.5 342.1 Z" fill="#fbfbf7" stroke="#d7263d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -63,6 +63,6 @@
 <path d="M1114.8 400.0 L1111.6 390.5 L1117.9 390.5 Z" fill="#44515e" stroke="none"/>
 <text x="1126.3" y="370.0" text-anchor="start" class="s">strip</text>
 <text x="110.0" y="640.0" text-anchor="start" class="s">The bump: on the back of the upper strip half, right-hand edge (seen from the front), next to digit 1. Flat 12 mm long, 3 mm proud, with a 5 mm ramp below and a 3 mm ramp above.</text>
-<text x="110.0" y="662.0" text-anchor="start" class="s">The switch: 12.8 x 5.8 x 6.5 mm lever type. Lever top about 3.5 mm above the body when free; it must not stand more than about 4 mm above it, or it drags on the strip.</text>
-<text x="110.0" y="684.0" text-anchor="start" class="s">Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done in the firmware offset.</text>
+<text x="110.0" y="662.0" text-anchor="start" class="s">The switch: 12.5 x 5.2 x 6.25 mm lever type, curled tip cut off. Lever top about 3.5 mm above the body when free; it must not stand more than about 4 mm above it, or it drags on the strip.</text>
+<text x="110.0" y="684.0" text-anchor="start" class="s">Too late or too early a click: shim under the switch, or bend the lever slightly. Final trimming is done on the web page of the clock.</text>
 </svg>

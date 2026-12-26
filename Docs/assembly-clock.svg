@@ -71,11 +71,11 @@
 <path d="M381.8 106.2 L391.8 106.2" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M381.8 933.8 L391.8 933.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M386.8 106.2 L386.8 933.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="381.8" y="520.0" text-anchor="middle" class="d" fill="#8b96a2" transform="rotate(-90 381.8 520.0)">strips sweep 627 mm between 0 and 9</text>
+<text x="381.8" y="520.0" text-anchor="middle" class="d" style="fill:#8b96a2" transform="rotate(-90 381.8 520.0)">strips sweep 627 mm between 0 and 9</text>
 <path d="M441.8 469.2 L451.8 469.2" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M441.8 570.8 L451.8 570.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M446.8 469.2 L446.8 570.8" fill="none" stroke="#8b96a2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="441.8" y="520.0" text-anchor="middle" class="d" fill="#8b96a2" transform="rotate(-90 441.8 520.0)">77</text>
+<text x="441.8" y="520.0" text-anchor="middle" class="d" style="fill:#8b96a2" transform="rotate(-90 441.8 520.0)">77</text>
 <path d="M882.0 166.0 L762.6 166.2" fill="none" stroke="#44515e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="762.6" cy="166.2" r="3.0" fill="#44515e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="890.0" y="170.0" text-anchor="start" class="t">Keep this area clear</text>
