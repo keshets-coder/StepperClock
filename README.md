@@ -51,7 +51,8 @@ Each of the four digit positions is an independent axis:
 
 - A **28BYJ-48** geared stepper turns a printed **pinion** (`Gear.stl`, 20.6 mm OD).
 - The pinion meshes with a **rack moulded into the back of the digit strip**.
-- The strip is printed in two halves, joined with a small key. It is **357 mm long
+- The strip is printed in two halves, joined with a small key. In v2 each half is a
+  black front and a white back, glued together. It is **357 mm long
   and carries ten digits, 30 mm apart**.
 - A front cover holds the strip in the case and frames the digit you read.
 - A **WS2812B** behind the window lights that digit.

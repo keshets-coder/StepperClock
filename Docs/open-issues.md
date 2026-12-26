@@ -9,7 +9,7 @@ page.
 |---|---|
 | The gear hid the middle digit, so the wrong digit was lit | Motor and gear moved to the lower half |
 | No fixed place for the LED | Light box with the LED in the centre of the digit |
-| No diffuser in the published files | 0.4 mm white layer inside the strip |
+| No diffuser in the published files | 0.4 mm white layer on the back of the strip |
 | No holder for the homing switch | Holder in the lower right corner |
 | Square bump could catch on the lever | Ramps at both ends |
 | Strip could run out of the gear and fall | A stop at each end, 2 mm past `0` and `9` |
@@ -37,15 +37,17 @@ See the [assembly guide](assembly.md) for all of these.
 3. **The click point of the switch is an estimate.** It
    depends on how high the switch sits. Test it by hand before you glue it (step 6 of
    the guide).
-4. **One LED may show a bright middle.** A rough simulation gives a brightest spot
+4. **The glued strips are untested.** The bars inside the digits are thin until the white
+   layer supports them, and too much glue makes the strip rub on the cover.
+5. **One LED may show a bright middle.** A rough simulation gives a brightest spot
    3.7 times the dimmest with one LED, and 2.0 times with two, before the white
    layer evens it out. The light box takes both. Try one digit first.
-5. **Little room for the switch at the top stop.** The
+6. **Little room for the switch at the top stop.** The
    lever stays pressed there. Check by hand that the strip still reaches the stop.
-6. **Some box parts were not measured.** The clock module, perfboard, buttons, fuses and
+7. **Some box parts were not measured.** The clock module, perfboard, buttons, fuses and
    the plug of the USB cable (up to 14 x 8 mm) use typical sizes, and so does the
    thickness of the ESP32-S3-Zero. Measure yours before printing the box.
-7. **The strength was only calculated,** with factors of 2.0 or more for a good print.
+8. **The strength was only calculated,** with factors of 2.0 or more for a good print.
    The threads and brass inserts in the plastic were not calculated. A poor print could break when somebody pulls hard on a digit or on the USB cable, so
    keep to the print settings, and do not pull on either.
 

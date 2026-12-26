@@ -21,7 +21,7 @@ size stays the same.
 |---|---|---|
 | Motor and gear | Upper half, gear behind the middle digit | Lower half, gear 2.5 mm below the digit |
 | LED | Loose, low in the case | In the centre of a light box, right behind the middle digit |
-| Diffuser | Not in the published files | 0.4 mm white layer printed into the strip |
+| Diffuser | Not in the published files | 0.4 mm white layer glued to the back of the strip |
 | Homing switch | Glued in the corner | Own holder, same corner |
 | Homing bump | Square ends | Ramped ends, same place |
 | End stops | None, the strip can fall out | A lip at each end of the strip |
@@ -42,8 +42,10 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 |---|---:|---|---|
 | `case.stl` | 4 | any | Open side up |
 | `light_box.stl` | 4 | **white** | White inside reflects the light |
-| `strip_upper.stl` | 4 | **black, then white** | 179 mm long. Digits 0 to 4, has the bump and the top stop |
-| `strip_lower.stl` | 4 | **black, then white** | 178 mm long. Digits 5 to 9, has the bottom stop |
+| `strip_upper_black.stl` | 4 | **black** | 179 mm long, digits 0 to 4 |
+| `strip_upper_white.stl` | 4 | **white** | Its back, with the bump and the top stop |
+| `strip_lower_black.stl` | 4 | **black** | 178 mm long, digits 5 to 9 |
+| `strip_lower_white.stl` | 4 | **white** | Its back, with the bottom stop |
 | `gear.stl` | 4 | any | Print slowly, clean the teeth |
 | `cover.stl` | 4 | any | 49.18 mm opening |
 | `splice_key.stl` | 4 | any | Joins the strip halves |
@@ -58,11 +60,17 @@ All v2 files are in **millimetres** and already lie the right way for printing.
 No supports are needed. The front and the back panel are large and flat, so use a
 brim and a clean, warm bed. The bed's surface shows on the blue front.
 
-**The strip colour change.** The strips print face down. Start in black and
-change to white at **Z = 2.55 mm** (2.6 mm with 0.2 mm layers). The next 0.4 mm
-closes the back of every digit and is the diffuser. The rack and the bump above
-it come out white too, which you never see. For more light, go thinner, but not
-below 0.2 mm.
+**The strip layers.** Each half of the strip is a black front and a white back, which
+you glue together in [step 3](#3-glue-the-strips). Print all four in 0.2 mm layers.
+
+- **Black:** front face down. The bars inside the digits are only 0.6 to 0.9 mm wide, so
+  take the print off the bed gently.
+- **White:** flat side down. The sheet is only 0.4 mm thick. It closes the back of every
+  digit and is the diffuser. Let the bed cool before you peel it off.
+
+The older strips in one piece, with a colour change, are in
+[`Models/v2/backup/`](../Models/v2/backup/). They still fit. Change them to white at
+**Z = 2.55 mm** (2.6 mm with 0.2 mm layers), and skip the gluing of the layers.
 
 **Stop stray light.** The light box walls are thin and will glow. Cover the outside
 of the four walls around the LED with **one** layer of thin black or aluminium tape
@@ -107,7 +115,25 @@ Test every screw in a printed case before you fit the electronics.
 
 ---
 
-## 3. Join the strip halves
+## 3. Glue the strips
+
+![The two layers of the upper half, seen from behind](assembly-strip-layers.png)
+
+**First the layers.** Glue each half by itself.
+
+1. Cut 12 pins of about 20 mm from 1.75 mm filament, as straight as you can.
+2. Lay the black layer face down on a flat board. The six guide holes are now on top.
+3. **Try it dry.** Put a pin in every hole and lower the white layer over them, rack up.
+   If the holes do not match, it is the wrong white layer, or it is turned round.
+4. Take the white layer off. Spread a **very thin** film of slow epoxy on the black, and
+   stay 1 mm away from the digits and the holes. Superglue sets too fast to line up the
+   layers.
+5. Lower the white layer over the pins. Cover it with baking paper and press it flat,
+   with an even weight beside the pins and the rack. The glue may be 0.2 mm thick at most.
+6. When it has set, pull out the pins, or cut them level. **Nothing may stick out behind
+   the strip.** It passes the case with only 0.3 mm of space.
+
+**Then the halves.**
 
 1. Lay both halves face down on a flat surface, `0` at the top and `9` at the
    bottom, with the pocketed ends together.
@@ -125,7 +151,7 @@ use the stops never touch.
 
 ![End stops](assembly-end-stops.png)
 
-*Shown in orange here. They print in white, as part of the strip.*
+*Shown in orange here. They print in white, as part of the white layer.*
 
 ## 4. Solder first, outside the case
 
@@ -356,7 +382,8 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 | Bump on the strip | 12 long flat, 3 high, 5 ramp below, 3 ramp above |
 | Switch clicks | about 4.2 before digit 0 is centred |
 | Driver board screws | (-15, 4.7) and (15, 4.7), M2.6 |
-| White layer | 0.4 |
+| Strip | black 2.4, glue up to 0.2, white 0.4 |
+| Guide holes | 2.0 wide, 6 in each half, 1.4 deep in the black |
 | Travel 0 to 9 | 270 |
 | End stops | 2.0 past digit 0 and 2.0 past digit 9 |
 | Blue box, outside | 250 x 190 x 17 |

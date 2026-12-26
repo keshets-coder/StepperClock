@@ -278,8 +278,8 @@ def side():
     R, Lx = 880, 370
     call(s, m(10.5, 41.6), Lx, 100, "End stop", ["Lands on the case 2 mm past digit 0."], "l")
     call(s, m(18.7, 32), R, 150, "Front cover", ["Unchanged: 49.18 mm opening."])
-    call(s, m(15.6, 20), R, 250, "Strip, black front", ["2.55 mm of black.", "The digits are cut through it."])
-    call(s, m(14.15, 14), R, 350, "White layer = the diffuser", ["0.4 mm, printed as part of the strip.", "Closes the back of every digit."])
+    call(s, m(15.6, 20), R, 250, "Strip, black front", ["2.4 mm of black.", "The digits are cut through it."])
+    call(s, m(14.15, 14), R, 350, "White layer = the diffuser", ["0.4 mm, glued to the black layer.", "Closes the back of every digit."])
     call(s, m(15.6, 0), R, 450, "Displayed digit", ["Centred at y = 0."])
     call(s, m(12.6, -15), R, 550, "Gear", ["Behind the solid part of the strip,", "2.5 mm below the digit."])
     call(s, m(-3, 16), Lx, 270, "Driver chip", [], "l")
