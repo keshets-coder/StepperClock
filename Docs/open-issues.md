@@ -36,7 +36,7 @@ See the [assembly guide](assembly.md) for all of these.
    first.
 2. **The driver board's parts were placed from a photo,** to about 0.5 mm. Its
    screws hold in printed slots: try one before you build four cases. The cap for the red
-   lights stands on four feet: check that they touch bare board, and that the parts just
+   lights stands on its two long sides: check that they touch bare board, and that the parts just
    below the lights are less than 1 mm high.
 3. **The click point of the switch is an estimate.** It
    depends on how high the switch sits. Test it by hand before you glue it (step 6 of

@@ -212,9 +212,10 @@ onto the blue box last, from inside the box.
    red tail to the LED's 5V, one black tail to its GND, and the other black tail to *C* of
    the switch. Cover each joint with heat-shrink tube.
 5. **Cap for the red lights.** Keep the case on its back. Set the black cap over the four
-   lights of the driver board, **taller end down, towards the motor**. It stands loose on
-   four small feet, which must touch bare board, not solder or parts. Trim a foot if
-   needed. Lead the motor cable to the left of it. The light box holds it in place.
+   lights of the driver board. It fits either way round. Its two long sides must stand on
+   bare board, not on solder or parts: file them a little if needed. Lead the motor cable
+   to the left of it. The light box holds it in place. If it rattles later, fix its right
+   side to the board with a bit of black tape.
 6. **Light box.** Lower it in, beside the upper left motor screw, and fix it with its two
    screws. Keep the motor's wires behind the bar across its front, and keep the LED's
    wires in front of the head of the motor screw, not beside it. If the box does not
@@ -405,7 +406,7 @@ Millimetres. Origin in the centre of the window: x right, y up, z towards you.
 | Displayed digit | centre (0, 0), 20.8 tall |
 | LED centre | one: (0.2, 0). Two: (0.2, 5.5) and (0.2, -5.5) |
 | Wire holes in the light box | 2.0 wide, at y 3, 0 and -3 on both sides |
-| Cap for the red lights | 8.0 x 21.7, 9.9 to 11.9 high |
+| Cap for the red lights | 8.0 x 21.7 x 11.0 |
 | Light box, inside | 17.0 wide, 21.6 tall |
 | Motor shaft | (-5.65, -23.06) |
 | Motor posts | (-12.37, -5.03) and (12.38, -29.78), 35.0 apart |
